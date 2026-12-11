@@ -224,7 +224,7 @@
                         <span id="tabLblGroups">Niveles y Grupos</span>
                         <span id="tabBadgeGroups" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
                     </button>
-                    <button type="button" onclick="selectTournamentTab('participants')" data-tab="participants"
+                    <button type="button" onclick="selectTournamentTab('participants')" data-tab="participants" style="display:none"
                         class="t-tab-btn py-2.5 border-b-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition">
                         <span id="tabLblParticipants">Inscritos</span>
                         <span id="tabBadgeParticipants" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
@@ -1445,11 +1445,15 @@
         // ===================================================================
         // NAVEGACIÓN ENTRE PORTADA Y CAMPEONATO
         // ===================================================================
+        function tournamentTabsForRole() {
+            return appState.isAdmin ? ['matches','groups','participants'] : ['matches','groups'];
+        }
+
         function enterSelectedTournament() {
             const t = getActiveTournament();
             if (!t) return;
             appState.currentView = 'tournament';
-            if (!['matches','groups','participants'].includes(appState.activeTab)) appState.activeTab = 'matches';
+            if (!tournamentTabsForRole().includes(appState.activeTab)) appState.activeTab = 'matches';
             editingCalendarId = null;
             window.scrollTo({ top: 0, behavior: 'smooth' });
             renderApp();
@@ -1463,6 +1467,7 @@
         }
 
         function selectTournamentTab(tabName) {
+            if (!tournamentTabsForRole().includes(tabName)) return;
             appState.activeTab = tabName;
             editingCalendarId = null;
             saveState();
@@ -2777,6 +2782,7 @@
                 document.getElementById('tabBadgeParticipants').textContent = t.participants.length;
 
                 document.querySelectorAll('.t-tab-btn').forEach(function(btn) {
+                    btn.style.display = tournamentTabsForRole().includes(btn.dataset.tab) ? '' : 'none';
                     const active = btn.getAttribute('data-tab') === appState.activeTab;
                     if (active) {
                         btn.className = 't-tab-btn py-2.5 border-b-2 border-[#d92b2b] text-slate-900 text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-1.5 transition';
@@ -3801,6 +3807,7 @@
         }
         function renderApp() {
             appState.lang = 'eu'; document.documentElement.lang = 'eu';
+            if (!tournamentTabsForRole().includes(appState.activeTab)) appState.activeTab = 'matches';
             renderTopBar();
             const t = getActiveTournament();
             const container = document.getElementById('appContent');
@@ -3828,7 +3835,6 @@
             } else if (appState.currentView === 'home' || !t) {
                 renderHomeMenu(container);
             } else {
-                if (!['matches','groups','participants'].includes(appState.activeTab)) appState.activeTab='matches';
                 if (appState.activeTab === 'matches') {
                     renderMatchesTab(t, container);
                 } else if (appState.activeTab === 'groups') {
@@ -3845,7 +3851,7 @@
 
         // Navegación táctil entre pestañas, sin interferir con tablas desplazables.
         (function installTournamentSwipe() {
-            const content=document.getElementById('appContent'), tabs=['matches','groups','participants'];
+            const content=document.getElementById('appContent');
             const renders=[renderMatchesTab,renderGroupsTab,renderParticipantsTab];
             let start=null, preview=null, direction=0, dx=0, animation=null;
             const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3855,14 +3861,14 @@
                 if(animation){animation.cancel();animation=null;} cancel();
                 if(appState.currentView!=='tournament'||e.touches.length!==1||e.target.closest('input,select,textarea,button,a,label,[contenteditable],.overflow-x-auto'))return;
                 const t=e.touches[0]; if(t.clientX<24||t.clientX>innerWidth-24)return;
-                start={x:t.clientX,y:t.clientY,tab:appState.activeTab,locked:false};
+                start={x:t.clientX,y:t.clientY,tab:appState.activeTab,admin:appState.isAdmin,locked:false};
             },{passive:true});
             content.addEventListener('touchmove',e=>{
-                if(!start||e.touches.length!==1||start.tab!==appState.activeTab||appState.currentView!=='tournament'){cancel();return;}
+                if(!start||e.touches.length!==1||start.tab!==appState.activeTab||start.admin!==appState.isAdmin||appState.currentView!=='tournament'){cancel();return;}
                 const t=e.touches[0], x=t.clientX-start.x,y=t.clientY-start.y;
                 if(!start.locked){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){cancel();return;}if(Math.abs(x)<12||Math.abs(x)<Math.abs(y)*1.5)return;start.locked=true;}
                 if(e.cancelable)e.preventDefault();
-                const d=x<0?1:-1, index=tabs.indexOf(start.tab)+d;
+                const tabs=tournamentTabsForRole(), d=x<0?1:-1, index=tabs.indexOf(start.tab)+d;
                 if(!tabs[index]||reduced()){clear();return;}
                 if(direction!==d||!preview){clear();direction=d;preview=document.createElement('div');
                     const rect=content.getBoundingClientRect();preview.className=content.className;preview.style.cssText=`position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;height:${Math.max(0,innerHeight-rect.top)}px;overflow:hidden;pointer-events:none;z-index:1;margin:0;`;
@@ -3872,8 +3878,8 @@
             },{passive:false});
             content.addEventListener('touchcancel',cancel,{passive:true});
             content.addEventListener('touchend',e=>{
-                const from=start;start=null;if(!from||appState.currentView!=='tournament'||from.tab!==appState.activeTab||e.touches.length){clear();return;}
-                const t=e.changedTouches[0],x=t.clientX-from.x,y=t.clientY-from.y,d=x<0?1:-1,next=tabs[tabs.indexOf(from.tab)+d];
+                const from=start;start=null;if(!from||appState.currentView!=='tournament'||from.tab!==appState.activeTab||from.admin!==appState.isAdmin||e.touches.length){clear();return;}
+                const tabs=tournamentTabsForRole(),t=e.changedTouches[0],x=t.clientX-from.x,y=t.clientY-from.y,d=x<0?1:-1,next=tabs[tabs.indexOf(from.tab)+d];
                 const width=content.offsetWidth, offset=dx;clear();
                 if(!next||Math.abs(x)<65||Math.abs(x)<Math.abs(y)*1.6){if(offset&&!reduced())animation=content.animate([{transform:`translateX(${offset}px)`},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});return;}
                 selectTournamentTab(next);window.scrollTo(0,0);
@@ -4423,7 +4429,7 @@ function renderImportPage(c){
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
-    <script src="proposamenak.js?v=20261211-2"></script>
+    <script src="proposamenak.js?v=20261211-3"></script>
     <script src="sync.js?v=20261211-2"></script>
     <script>
       if ("serviceWorker" in navigator) {

@@ -1,5 +1,5 @@
 /* Algortako Goxua — Partiduen proposamenak. No secrets persisted in browser. */
-const agp = {tid:'',token:'',enabled:null,data:null,settings:[],requests:[],adminTid:'',filter:'pending',busy:false,error:'',p1:'',mid:'',date:'',time:'',search1:'',search2:'',loading:false};
+const agp = {tid:'',token:'',enabled:null,data:null,settings:[],requests:[],adminTid:'',filter:'pending',busy:false,error:'',p1:'',mid:'',date:'',time:'',loading:false};
 const agpEsc = v => escapeHtml(String(v??''));
 const agpTime = n => String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const agpToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -28,7 +28,7 @@ function agpRpc(name,args={},write=false){return window.algortaProposalRpc(name,
 function agpActive(){return appState.currentView==='proposals';}
 function agpAdminActive(){return appState.currentView==='admin'&&adminSection==='proposals'&&appState.isAdmin;}
 function agpRender(){if(agpActive()||agpAdminActive())renderApp();}
-function agpResetSelection(){agp.p1='';agp.mid='';agp.search1='';agp.search2='';agp.time='';}
+function agpResetSelection(){agp.p1='';agp.mid='';agp.time='';}
 async function agpOpen(){
  agp.token='';agp.data=null;agp.enabled=null;agp.error='';agp.date=agpToday();agpResetSelection();
  appState.currentView='proposals';window.scrollTo(0,0);renderApp();
@@ -52,7 +52,7 @@ function agpRenderPublic(c){
   html+='<form onsubmit="agpLogin(event)" class="space-y-3"><p class="text-sm text-slate-600">Antolatzaileek emandako pasahitza sartu.</p><label class="block font-bold">Pasahitza<input id="agpPassword" type="password" maxlength="72" autocomplete="off" required class="'+agpInput+'"></label><button '+(agp.busy?'disabled':'')+' class="'+agpBtn+' w-full">'+(agp.busy?'Itxaron…':'Sartu')+'</button></form></div>';
  }else{
   html+='<div class="flex items-center justify-between"><span class="text-sm text-emerald-800 font-bold">Sarbidea baimenduta</span><button class="underline text-sm font-bold" onclick="agpChoose(agp.tid)">Saioa itxi</button></div></div>';
-  html+='<form onsubmit="agpSubmit(event)" class="bg-white rounded-2xl border p-4 space-y-4"><label class="block font-bold">Data<select id="agpDate" onchange="agpDateChange(this.value)" required class="'+agpInput+'"></select></label><p id="agpAvailabilityRange" class="text-sm text-slate-600"></p><div class="grid grid-cols-2 gap-3"><div class="min-w-0"><label class="font-bold text-red-700" for="agpSearch1">Zure izena / bikotea</label><input id="agpSearch1" type="search" placeholder="Bilatu..." autocomplete="off" class="'+agpInput+' text-sm my-1" value="'+agpEsc(agp.search1)+'" oninput="agpSearch(1,this.value)"><select id="agpP1" aria-label="Zure izena" required class="'+agpInput+' text-sm" onchange="agpP1Change(this.value)"></select></div><div class="min-w-0"><label class="font-bold text-blue-700" for="agpSearch2">Aurkaria</label><input id="agpSearch2" type="search" placeholder="Bilatu..." autocomplete="off" class="'+agpInput+' text-sm my-1" value="'+agpEsc(agp.search2)+'" oninput="agpSearch(2,this.value)"><select id="agpP2" aria-label="Aurkaria" required class="'+agpInput+' text-sm" onchange="agpMatchChange(this.value)"></select></div></div><p id="agpStage" class="text-center text-sm text-slate-600"></p><label class="block font-bold text-center">Ordua<select id="agpTime" required class="'+agpInput+' text-center" onchange="agp.time=this.value"></select></label><p id="agpSlotInfo" class="text-xs text-slate-500">30 minutuko tarteak · Hartuta dauden orduak ezin dira aukeratu.</p><label class="flex items-start gap-2 text-sm"><input id="agpConsent" type="checkbox" class="mt-1" required> Aurkariarekin adostu ditut data eta ordua.</label><button '+(agp.busy?'disabled':'')+' class="w-full bg-[#d92b2b] text-white rounded-xl p-3 font-extrabold">'+(agp.busy?'Bidaltzen…':'Proposatu')+'</button></form>';
+  html+='<form onsubmit="agpSubmit(event)" class="bg-white rounded-2xl border p-4 space-y-4"><label class="block font-bold">Data<select id="agpDate" onchange="agpDateChange(this.value)" required class="'+agpInput+'"></select></label><p id="agpAvailabilityRange" class="text-sm text-slate-600"></p><div class="grid grid-cols-2 gap-3"><div class="min-w-0"><label class="font-bold text-red-700" for="agpP1">Zure izena / bikotea</label><select id="agpP1" aria-label="Zure izena" required class="'+agpInput+' text-sm" onchange="agpP1Change(this.value)"></select></div><div class="min-w-0"><label class="font-bold text-blue-700" for="agpP2">Aurkaria</label><select id="agpP2" aria-label="Aurkaria" required class="'+agpInput+' text-sm" onchange="agpMatchChange(this.value)"></select></div></div><p id="agpStage" class="text-center text-sm text-slate-600"></p><label class="block font-bold text-center">Ordua<select id="agpTime" required class="'+agpInput+' text-center" onchange="agp.time=this.value"></select></label><p id="agpSlotInfo" class="text-xs text-slate-500">30 minutuko tarteak · Hartuta dauden orduak ezin dira aukeratu.</p><button '+(agp.busy?'disabled':'')+' class="w-full bg-[#d92b2b] text-white rounded-xl p-3 font-extrabold">'+(agp.busy?'Bidaltzen…':'Proposatu')+'</button></form>';
   html+='<div class="flex items-center justify-between"><h2 class="font-black text-lg text-[#0a3622]">Partiduen proposamenak</h2><button class="underline text-sm font-bold" onclick="agpRefreshPublic(true)">Berritu</button></div><div id="agpPublicRows">'+agpRows(agp.data.requests,false)+'</div>';
  }
  c.innerHTML='<section class="max-w-3xl mx-auto space-y-4">'+html+'</section>';
@@ -77,17 +77,16 @@ function agpParticipants(){
  const map=new Map();for(const m of agp.data?.matches||[]){map.set(m.p1_id,m.p1_name);map.set(m.p2_id,m.p2_name);}
  return [...map].map(([id,name])=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,'eu'));
 }
-function agpSearch(side,q){if(side===1){agp.search1=q;}else{agp.search2=q;}agpUpdateChoices();}
-function agpP1Change(value){agp.p1=value;agp.mid='';agp.search2='';const input=document.getElementById('agpSearch2');if(input)input.value='';agpUpdateChoices();}
+function agpP1Change(value){agp.p1=value;agp.mid='';agpUpdateChoices();}
 function agpMatchChange(value){agp.mid=value;agpUpdateChoices();}
 function agpDateChange(value){agp.date=value;agp.time='';agpUpdateChoices();}
 function agpUpdateChoices(){
  const p1=document.getElementById('agpP1'),p2=document.getElementById('agpP2'),time=document.getElementById('agpTime');
  if(!p1||!p2||!time||!agp.data)return;
- const first=agpParticipants().filter(x=>x.id===agp.p1||rankingKey(x.name).includes(rankingKey(agp.search1)));
+ const first=agpParticipants();
  if(!first.some(x=>x.id===agp.p1)){agp.p1='';agp.mid='';}
  p1.innerHTML='<option value="">Hautatu</option>'+agpSelectOptions(first,agp.p1);
- const choices=(agp.data.matches||[]).filter(m=>agp.p1&&(m.p1_id===agp.p1||m.p2_id===agp.p1)).map(m=>({id:m.id,name:(m.p1_id===agp.p1?m.p2_name:m.p1_name)+' · '+m.stage})).filter(x=>x.id===agp.mid||rankingKey(x.name).includes(rankingKey(agp.search2)));
+ const choices=(agp.data.matches||[]).filter(m=>agp.p1&&(m.p1_id===agp.p1||m.p2_id===agp.p1)).map(m=>({id:m.id,name:(m.p1_id===agp.p1?m.p2_name:m.p1_name)+' · '+m.stage})).sort((a,b)=>a.name.localeCompare(b.name,'eu'));
  if(!choices.some(x=>x.id===agp.mid))agp.mid='';
  p2.innerHTML='<option value="">Hautatu</option>'+agpSelectOptions(choices,agp.mid);p2.disabled=!agp.p1;
  const m=agp.data.matches.find(x=>x.id===agp.mid);document.getElementById('agpStage').textContent=m?m.stage:(!agp.data.matches.length?'Ez dago proposatzeko partidarik.':'');
