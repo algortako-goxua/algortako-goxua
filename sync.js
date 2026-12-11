@@ -31,7 +31,8 @@
     if (busy || pending || dirty) return;
     const { data, error } = await db.from('app_state').select('data,version').eq('id',1).single();
     if (error) { setStatus('Error al leer datos'); console.error(error); return; }
-    if (data.version !== revision || !loaded) { revision = data.version; apply(data.data); }
+    if (busy || pending || dirty) return;
+    if (Number(data.version) > Number(revision) || !loaded) { revision = data.version; apply(data.data); }
     loaded = true; setStatus(appState.isAdmin ? 'Administrador · conectado' : 'En directo');
   }
   async function flush() {
@@ -44,7 +45,9 @@
     if (error || !data?.ok) {
       dirty = true;
       setStatus('ERROR: cambios sin guardar');
-      alert('No se han guardado los cambios online. No cierres esta pestaña. Puede existir una edición simultánea o haberse perdido la conexión. Exporta una copia JSON antes de recargar.');
+      if(error?.message?.includes('AG_AVAIL_')) alert(agpError(error)+' Aldaketa ez da sarean gorde. Esportatu JSON babeskopia behar baduzu eta kargatu berriro.');
+      else if(error?.message?.includes('AG_SLOT_BUSY') || error?.message?.includes('AG_MATCH_BUSY')) alert('Ordutegia edo partida hartuta dago. Aldaketa ez da sarean gorde. Esportatu JSON babeskopia behar baduzu eta kargatu berriro.');
+      else alert('No se han guardado los cambios online. No cierres esta pestaña. Puede existir una edición simultánea o haberse perdido la conexión. Exporta una copia JSON antes de recargar.');
       console.error(error || data);
       return;
     }
@@ -53,6 +56,33 @@
     if (pending) flush();
   }
   window.algortaSave = () => { if (!loaded || !appState.isAdmin) return; pending = true; flush(); };
+  window.algortaProposalRpc = async (name, args = {}, changesState = false) => {
+    if (!db || !loaded) throw Error('AG_OFFLINE');
+    if (!changesState) {
+      const {data,error}=await db.rpc(name,args);
+      if(error) throw Error(error.message);
+      if(data?.error) throw Error(data.error);
+      return data;
+    }
+    if (!appState.isAdmin || busy || pending || dirty) throw Error('AG_SYNC_BUSY');
+    busy=true;
+    try {
+      const {data,error}=await db.rpc(name,args);
+      if(error) throw Error(error.message);
+      if(data?.error) throw Error(data.error);
+      if (pending && data?.version != null) {
+        dirty=true;
+        setStatus('ERROR: cambios sin guardar');
+        alert('Aldi bereko aldaketa: esportatu JSON babeskopia eta berriro kargatu. Ez dira tokiko aldaketak gainidatzi.');
+      }
+      return data;
+    } finally {
+      busy=false;
+      if(pending&&!dirty) flush();
+      else if(!dirty) await refresh();
+    }
+  };
+  window.algortaRefresh = refresh;
   async function checkAdmin() {
     const {data:{session},error:sessionError} = await db.auth.getSession();
     if (sessionError || !session) return false;

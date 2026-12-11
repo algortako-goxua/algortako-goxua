@@ -136,6 +136,9 @@
 .ag-admin-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ag-admin-top h1{font-size:clamp(1.2rem,5.5vw,1.65rem)}.ag-admin-top>div{display:flex;gap:6px}.ag-admin-top button{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#e2efe8;color:#0a3622}.ag-admin-top .ag-admin-logout{color:#b91c1c;background:#fbe7e7}.ag-import{max-width:760px;margin:auto;color:#123929}.ag-import-card{border:1px solid #dce5df;background:white;border-radius:16px;padding:14px;margin-top:12px}.ag-import label{font-weight:650;display:block;font-size:.8rem}.ag-import input:not([type=checkbox]),.ag-import textarea,.ag-import select{width:100%;border:1px solid #d0ddd5;border-radius:10px;padding:9px;font-size:14px;background:white;color:#18362a}.ag-import textarea{resize:vertical;min-height:110px}.ag-import-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}.ag-import-btn{padding:11px 14px;background:#0a3622;color:white;font-weight:750;border-radius:12px}.ag-import-btn:disabled{opacity:.45;cursor:not-allowed}.ag-import-row{border-top:1px solid #e1eae4;padding:12px 0;overflow-wrap:anywhere}.ag-import-row:first-of-type{border-top:0}.ag-import-tag{font-size:11px;font-weight:700;background:#e0efe5;color:#12432d;padding:3px 7px;border-radius:8px}.ag-import-tag.bad{background:#ffedd5;color:#9a3412}.ag-import-row label{margin-top:6px}.ag-import-note{font-size:12px;color:#5b7064}.ag-import-error{font-size:12px;color:#9a3412;font-weight:650}
 </style>
 <style>.ag-import-history-row{border:1px solid #dce5df;border-radius:12px;padding:12px;display:grid;gap:8px}.ag-import-undo{border:1px solid #fecaca;border-radius:10px;padding:11px 12px;color:#b91c1c;background:#fef2f2;font-weight:750}.ag-import-undo:hover{background:#fee2e2}</style>
+<style>
+.ag-quality{display:grid;gap:12px;color:#0a3622}.ag-quality-hero{padding:16px;border:1px solid #d5e7db;border-radius:16px;background:#edf7ef}.ag-quality-hero.error{background:#fff1f1;border-color:#fecaca}.ag-quality-hero.warning{background:#fff8e6;border-color:#fde68a}.ag-quality-hero h2{font-weight:850;font-size:1.15rem}.ag-quality-hero p{font-size:.77rem;color:#475569;margin-top:3px}.ag-quality-hero svg{flex-shrink:0;width:38px;height:38px}.ag-quality-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}.ag-quality-metrics span{display:grid;text-align:center;background:#fff;border-radius:10px;padding:8px 3px;font-size:.73rem;color:#475569}.ag-quality-metrics strong{font-size:1.45rem;color:#0a3622}.ag-quality-filters{display:flex;gap:7px}.ag-quality-filters button{flex:1;background:#e6ece9;border-radius:10px;padding:9px 5px;color:#234d36;font-size:.78rem;font-weight:750}.ag-quality-filters button.active{background:#0a3622;color:white}.ag-quality-category{background:white;border:1px solid #dce5df;border-radius:14px;overflow:hidden}.ag-quality-category summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none}.ag-quality-category summary::-webkit-details-marker{display:none}.ag-quality-icon{width:37px;height:37px;background:#edf4ef;border-radius:10px;display:grid;place-items:center;flex-shrink:0}.ag-quality-title{min-width:0;flex:1;display:grid;gap:3px}.ag-quality-title strong{font-size:.88rem}.ag-quality-title small{font-size:.7rem;color:#64748b;font-weight:400}.ag-quality-badge{border-radius:8px;min-width:28px;padding:4px 8px;font-size:.78rem;font-weight:850;text-align:center}.ag-quality-badge.ok{background:#e2f5e8;color:#166534}.ag-quality-badge.error{background:#fee2e2;color:#991b1b}.ag-quality-badge.warning{background:#fef3c7;color:#92400e}.ag-quality-issues{border-top:1px solid #edf2ee}.ag-quality-issue{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;padding:12px 13px;border-bottom:1px solid #edf2ee;overflow-wrap:anywhere}.ag-quality-issue:last-child{border-bottom:0}.ag-quality-issue>span{display:grid;gap:4px}.ag-quality-issue strong{font-size:.84rem}.ag-quality-issue span span{font-size:.73rem;color:#526357}.ag-quality-issue small{color:#92400e;font-size:.68rem;font-weight:800}.ag-quality-issue.error small{color:#b91c1c}.ag-quality-issue b{font-size:1.4rem;color:#537b61}.ag-quality-clean{font-size:.77rem;color:#166534;padding:9px 15px 13px}.ag-quality-focus{outline:3px solid #d92b2b!important;outline-offset:3px;scroll-margin-block:110px}
+</style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
@@ -335,6 +338,8 @@
                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-fronton-700">
                     </div>
                 </div>
+
+                <div id="ntAvailability"></div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" id="btnNtCancel" onclick="closeModal('newTournamentModal')"
@@ -543,7 +548,9 @@
                 </div>
 
                 <p class="text-xs text-slate-500">Ez aurkeztua: 0 puntu. Bi aldiz huts eginez gero, txapelketatik kanpo.</p>
-                <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div id="setAvailability"></div>
+                <div class="flex flex-wrap gap-2 items-center justify-between pt-3 border-t border-slate-100">
+                    <button type="button" class="text-sm font-bold text-[#0a3622] underline" onclick="agpOpenTournamentSettings()">Partiduen proposamenak</button>
                     <button type="button" id="btnDeleteTournament" onclick="deleteCurrentTournament()" class="text-xs font-bold text-[#d92b2b] hover:underline">
                         Eliminar campeonato
                     </button>
@@ -598,7 +605,7 @@
                     </button>
                 </div>
 
-<p class="text-xs text-slate-500">Bertsioa: 2026.12.09 · Inportazioak</p><button type="button" class="w-full rounded-xl bg-[#0a3622] text-white p-3 font-bold" onclick="closeModal('globalSettingsModal')">Itxi</button></div>
+<p class="text-xs text-slate-500">Bertsioa: 2026.12.10 · Abisuak</p><button type="button" class="w-full rounded-xl bg-[#0a3622] text-white p-3 font-bold" onclick="closeModal('globalSettingsModal')">Itxi</button></div>
       </div>
     </div>
     <!-- =================================================================== -->
@@ -1375,6 +1382,7 @@
         function globalSectionLogoControls(section) { return ""; }
         function openGlobalSection(section) {
             if (!['ranking','history','agenda','hub','players'].includes(section)) return;
+            if(appState.currentView==='proposals'){agp.token='';agp.data=null;}
             editingCalendarId = null;
             if(section==='agenda')agendaPlayerQuery='';
             if(section==='players')publicPlayerQuery='';
@@ -1582,6 +1590,7 @@
             document.getElementById('ntName').value = '';
             document.getElementById('ntYear').value = new Date().getFullYear();
             document.getElementById('ntLogoPreview').innerHTML = 'LOGO';
+            agavRenderEditor('ntAvailability',null);
             openModal('newTournamentModal');
         }
 
@@ -1597,6 +1606,9 @@
             const lossPoints = parseInt(document.getElementById('ntLossPoints').value, 10);
 
             if (!name) return;
+            let availability;
+            try { availability=agavReadEditor('ntAvailability'); }
+            catch(e){alert(e.message);return;}
 
             const defaultDivId = uid('div');
             const newT = {
@@ -1621,7 +1633,8 @@
                 ],
                 matches: [],
                 playoffs: {},
-                calendar: []
+                calendar: [],
+                ...(availability ? {availability} : {})
             };
 
             pendingNewTournamentLogo = null;
@@ -1657,9 +1670,10 @@
             document.getElementById('setTargetScore').value = t.targetScore;
             document.getElementById('setWinPoints').value = t.winPoints;
             document.getElementById('setLossPoints').value = t.lossPoints;
+            agavRenderEditor('setAvailability',t.availability||null);
             openModal('settingsModal');
         }
-        function saveTournamentSettings(event) {
+        async function saveTournamentSettings(event) {
             event.preventDefault();
             if (!appState.isAdmin) return;
             const t = settingsTournament(); if(!t)return;
@@ -1669,8 +1683,22 @@
             const ruleChange=target!==Number(t.targetScore)||win!==Number(t.winPoints)||loss!==Number(t.lossPoints);
             const hasResults=(t.matches||[]).some(m=>m.score1!=null&&m.score1!==''&&m.score2!=null&&m.score2!=='')||Object.values(t.playoffs||{}).some(p=>JSON.stringify(p).match(/"score[12]":\s*\d/));
             if(ruleChange&&hasResults&&!confirm('Emaitzak badaude. Arau berriek sailkapenean eragina izan dezakete; gordetako emaitzak ez dira aldatuko. Jarraitu?'))return;
+            let availability;
+            try{availability=agavReadEditor('setAvailability');}
+            catch(e){alert(e.message);return;}
+            if(!agavEqual(availability,t.availability||null)){
+                const form=event.currentTarget, btn=form?.querySelector('[type=submit]');
+                if(btn?.disabled)return;
+                if(btn)btn.disabled=true;
+                try{await agpRpc('agp_check_availability',{p_tid:t.id,p_availability:availability});}
+                catch(e){alert(agpError(e));return;}
+                finally{if(btn)btn.disabled=false;}
+                if(!appState.isAdmin||settingsTournament()!==t||document.getElementById('settingsModal').classList.contains('hidden'))return;
+            }
             if(!auditBase)auditBase=auditSnapshot();
             Object.assign(t,{name,year,targetScore:target,winPoints:win,lossPoints:loss});
+            if(availability)t.availability=availability;
+            else delete t.availability;
             saveState(); closeModal('settingsModal'); renderApp(); showToast(tr('toastSaved'));
         }
 
@@ -1772,7 +1800,7 @@
         // ===================================================================
         // FUNCIONES DE CALENDARIO / EGUTEGIA
         // ===================================================================
-        function saveCalendarEvent(event) {
+        async function saveCalendarEvent(event) {
             event.preventDefault();
             if (!appState.isAdmin) return;
             const t = getActiveTournament();
@@ -1797,12 +1825,25 @@
 
 
             if (!date || !time || !p1Name || !p2Name) return;
+            const form=event.currentTarget, editId=editingCalendarId;
+            const before=editId?t.calendar.find(x=>x.id===editId):null;
+            if(!before||before.date!==date||before.time!==time||before.p1Name!==p1Name||before.p2Name!==p2Name){
+                const submit=form?.querySelector('button[type="submit"]');
+                if(submit?.disabled)return;
+                if(submit)submit.disabled=true;
+                try {
+                    await agpRpc('agp_check_calendar',{p_tid:t.id,p_calendar_id:editId||'',p_date:date,p_time:time,p1:p1Name,p2:p2Name});
+                } catch(e){alert(agpError(e));return;}
+                finally{if(submit)submit.disabled=false;}
+                if(!appState.isAdmin||!form?.isConnected||getActiveTournament()!==t||editId!==editingCalendarId)return;
+            }
 
             if (editingCalendarId) {
                 const existing = t.calendar.find(function(item) { return item.id === editingCalendarId; });
                 if (existing) {
                     existing.date = date;
                     existing.time = time;
+                    if(existing.matchId && (existing.p1Name !== p1Name || existing.p2Name !== p2Name)){ delete existing.matchId; delete existing.p1Id; delete existing.p2Id; }
                     existing.p1Name = p1Name;
                     existing.p2Name = p2Name;
                     existing.court = court;
@@ -2688,7 +2729,7 @@
             const leftContainer = document.getElementById('topBarLeft');
             leftContainer.innerHTML = '<span class="font-black text-sm tracking-tight">ALGORTAKO GOXUA</span>';
             document.querySelectorAll('#bottomNav [data-dest]').forEach(btn => {
-                const active = btn.dataset.dest === (['ranking','history','hub','players','playerProfile'].includes(appState.currentView) ? 'hub' : appState.currentView === 'agenda' ? 'agenda' : appState.currentView === 'admin' ? 'admin' : 'home');
+                const active = btn.dataset.dest === (['ranking','history','hub','players','playerProfile'].includes(appState.currentView) ? 'hub' : ['agenda','proposals'].includes(appState.currentView) ? 'agenda' : appState.currentView === 'admin' ? 'admin' : 'home');
                 btn.classList.toggle('nav-active',active);
                 if(active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
             });
@@ -2932,6 +2973,7 @@
                     const isToday = dateKey === todayIso;
                     const rowsHtml = dayMatches.map(function(ev) {
                         const source = ev.source || t;
+                        ev=agpCalendarDisplay(ev,source);
                         const finished = ev.score1 !== null && ev.score1 !== undefined && ev.score2 !== null && ev.score2 !== undefined && ev.score1 !== '' && ev.score2 !== '';
                         const middle = finished
                             ? '<div class="text-lg sm:text-xl font-black tabular-nums text-slate-900">' + escapeHtml(String(ev.score1)) + ' - ' + escapeHtml(String(ev.score2)) + '</div><div class="text-[10px] font-bold text-emerald-700">' + (appState.lang === 'eu' ? 'Amaituta' : 'Finalizado') + '</div>'
@@ -2963,6 +3005,7 @@
                         '<h2 class="font-extrabold text-sm sm:text-base">' + escapeHtml(tr('calHeaderTitle')) + ' (<span id="agCalendarCount">' + sorted.length + '</span>)</h2>' +
                         (isAdmin ? '<button type="button" onclick="document.getElementById(\'calendarFormWrapper\').classList.toggle(\'hidden\')" class="text-xs font-bold text-[#0a3622] bg-fronton-100 px-3 py-2 rounded-lg">' + (appState.lang === 'eu' ? '+ Partida gehitu / editatu' : '+ Añadir / editar partido') + '</button>' : '') +
                     '</div>' +
+                    (global ? '<button type="button" class="w-full bg-[#0a3622] text-white rounded-xl py-3 font-extrabold flex items-center justify-center gap-2" onclick="agpOpen()">'+adminVisualIcon('calendar')+' Partidua proposatu</button>' : '') +
                     (isAdmin ? '<div class="' + (editingItem ? '' : 'hidden') + '" id="calendarFormWrapper">' + (global ? agendaSelector(t) : '') + adminFormHtml + '</div>' : '') +
                     (global ? '<div class="ag-public-search"><div class="ag-search-line">'+adminVisualIcon('search')+'<input id="agCalendarSearch" type="search" autocomplete="off" aria-label="Bilatu pilotaria" placeholder="Bilatu pilotaria..." value="'+escapeHtml(agendaPlayerQuery)+'"><button type="button" id="agCalendarClear" aria-label="Bilaketa garbitu">×</button></div></div>' : '') +
                     '<div class="space-y-3">' + scheduleCardsHtml + '</div>' +
@@ -3126,13 +3169,13 @@
                     '</div>';
                 }).join('');
 
-                const unassignedInDiv = divParticipants.filter(function(p) { return !p.groupId; });
+                const unassignedInDiv = divParticipants.filter(function(p) { return !div.groups.some(g=>g.id===p.groupId); });
                 const unassignedHtml = (isAdmin && unassignedInDiv.length > 0)
                     ? '<div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5">' +
                           '<div class="text-xs font-extrabold text-amber-950 mb-2">' + escapeHtml(tr('unassignedInDiv')) + ' (' + unassignedInDiv.length + '):</div>' +
                           '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
                           unassignedInDiv.map(function(p) {
-                              return '<div class="bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">' +
+                              return '<div data-quality-group="'+escapeHtml(p.id)+'" class="bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">' +
                                   '<span class="font-bold truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
                                   '<select onchange="assignParticipantGroup(\'' + p.id + '\', this.value)" class="text-[11px] bg-slate-100 rounded px-1.5 py-0.5 font-bold text-[#0a3622]">' +
                                       '<option value="">' + escapeHtml(tr('chooseGroupOption')) + '</option>' +
@@ -3182,7 +3225,7 @@
                       '<h3 class="font-extrabold text-sm text-slate-900 mb-3">' + escapeHtml(tr('assignDivTitle')) + '</h3>' +
                       '<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">' +
                       t.participants.map(function(p) {
-                          return '<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">' +
+                          return '<div data-quality-division="'+escapeHtml(p.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">' +
                               '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
                               '<select onchange="assignParticipantDivision(\'' + p.id + '\', this.value)" class="text-[11px] bg-white border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-700 max-w-[140px]">' +
                                   '<option value="">' + escapeHtml(tr('noDivOption')) + '</option>' +
@@ -3264,7 +3307,7 @@
                             '<option value="1" ' + (m.noShowSide === 1 ? 'selected' : '') + '>' + escapeHtml(p1Name) + (appState.lang === 'eu' ? ' · Ez da aurkeztu' : ' · No presentado') + '</option>' +
                             '<option value="2" ' + (m.noShowSide === 2 ? 'selected' : '') + '>' + escapeHtml(p2Name) + (appState.lang === 'eu' ? ' · Ez da aurkeztu' : ' · No presentado') + '</option></select></div>' : '';
 
-                        return '<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1">' + '<div class="flex items-center justify-between gap-2">' +
+                        return '<div data-quality-match="'+escapeHtml(m.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1">' + '<div class="flex items-center justify-between gap-2">' +
                             '<div class="flex items-center gap-2 flex-1 min-w-0 justify-end text-right">' +
                                 '<span class="text-xs sm:text-sm truncate ' + (p1Won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700') + '">' + (p1?rankedName(p1,t,true):escapeHtml(p1Name)) + '</span>' +
                                 '<span class="w-2.5 h-2.5 rounded-full bg-[#d92b2b] shrink-0"></span>' +
@@ -3347,7 +3390,7 @@
                 }
 
                 const championBannerHtml = championName
-                    ? '<div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">' +
+                    ? '<div data-quality-archive="'+escapeHtml(activeDiv.id)+'" class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">' +
                           '<div class="flex items-center gap-3.5">' +
                               '<span class="text-3xl">&#127942;</span>' +
                               '<div>' +
@@ -3393,7 +3436,7 @@
                                 opts + '</select>';
                         };
 
-                        return '<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">' +
+                        return '<div data-quality-match="'+escapeHtml(m.id)+'" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">' +
                             '<div class="bg-slate-50 px-3 py-1.5 border-b border-slate-100 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400">' +
                                 '<span>' + escapeHtml(tr('matchLabel')) + ' ' + (mIdx + 1) + '</span>' +
                                 (isByeMatch ? '<span class="text-fronton-700">' + escapeHtml(tr('byeBadge')) + '</span>' : '') +
@@ -3724,7 +3767,7 @@
             const heading=(gender==='all'&&modality==='all'&&category==='General')?(eu?'Sailkapen orokorra':'General histórica'):(eu?'Sailkapen iragazia':'Clasificación filtrada');
             container.innerHTML='<div class="w-full max-w-3xl mx-auto space-y-4"><div class="bg-[#0a3622] rounded-2xl p-6 text-center text-white"><div class="w-20 h-20 bg-white rounded-2xl mx-auto mb-3 p-2 flex items-center justify-center">'+globalSectionLogo('ranking')+'</div><h2 class="text-2xl font-black tracking-widest">SAILKAPEN OROKORRA</h2></div>'+filterBox+
               '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><div class="p-4 font-extrabold">'+heading+' <span class="text-xs font-medium text-slate-500">· '+rows.length+' '+(eu?'pilotari':'pelotaris')+'</span></div><div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="p-3">#</th><th class="p-3">'+(eu?'Pilotaria':'Pelotari')+'</th><th class="p-3 text-center">'+(eu?'Edizioak':'Ediciones')+'</th><th class="p-3 text-right">'+(eu?'Puntuak':'Puntos')+'</th></tr></thead><tbody>'+(tableRows||'<tr><td colspan="4" class="p-8 text-center text-sm text-slate-500">'+(eu?'Ez dago puntuaziorik iragazki hauekin.':'No hay puntuaciones con estos filtros.')+'</td></tr>')+'</tbody></table></div></div>'+
-              form+(admin?'<details class="bg-white border border-slate-200 rounded-2xl p-4"><summary class="font-extrabold cursor-pointer">'+(eu?'Kanporaketetako puntuak banatu':'Repartir puntos desde fase final')+'</summary><p class="text-xs text-slate-500 mt-2 mb-3">'+(eu?'Finala eta kanporaketa guztiak amaituta egon behar dira.':'Solo al terminar todos los cruces. Los puntos automáticos anteriores de la misma división se sustituyen, no se duplican.')+'</p>'+awardSelector+'<div class="flex flex-wrap gap-2">'+(awards||'<span class="text-xs text-slate-500">'+(eu?'Ez dago kanporaketarik.':'No hay eliminatorias para este campeonato.')+'</span>')+'</div></details>':'')+
+              form+(admin?'<details id="ag-quality-awards" class="bg-white border border-slate-200 rounded-2xl p-4"><summary class="font-extrabold cursor-pointer">'+(eu?'Kanporaketetako puntuak banatu':'Repartir puntos desde fase final')+'</summary><p class="text-xs text-slate-500 mt-2 mb-3">'+(eu?'Finala eta kanporaketa guztiak amaituta egon behar dira.':'Solo al terminar todos los cruces. Los puntos automáticos anteriores de la misma división se sustituyen, no se duplican.')+'</p>'+awardSelector+'<div class="flex flex-wrap gap-2">'+(awards||'<span class="text-xs text-slate-500">'+(eu?'Ez dago kanporaketarik.':'No hay eliminatorias para este campeonato.')+'</span>')+'</div></details>':'')+
               '</div>';
         }
 
@@ -3768,6 +3811,8 @@
 
             if (appState.currentView === 'admin') {
                 adminDashboard(container);
+            } else if (appState.currentView === 'proposals') {
+                agpRenderPublic(container);
             } else if (appState.currentView === 'agenda') {
                 if(t) renderCalendarTab(t,container,true); else container.innerHTML='<p class="text-center p-6">Ez dago txapelketarik.</p>';
             } else if (appState.currentView === 'hub') {
@@ -3855,17 +3900,132 @@ function logoFingerprint(value){if(!value)return 'Lehenetsia';let h=2166136261;f
 function auditSnapshot(){return JSON.parse(JSON.stringify({players:registry(),ranking:rankingEntries(),history:appState.history,tournaments:appState.tournaments,settings:[{id:'logos',menu:logoFingerprint(appState.customOrgLogo),ranking:logoFingerprint(appState.customRankingLogo),history:logoFingerprint(appState.customHistoryLogo)}]}));}
 let pendingImportSummary='',pendingImportRecord=null,pendingUndoSummary='';
 function auditChanges(){let next=auditSnapshot();if(auditBase){let changes=[];for(const k of Object.keys(next)){let a=new Map((auditBase[k]||[]).map(x=>[x.id,x])),b=new Map((next[k]||[]).map(x=>[x.id,x]));for(const id of new Set([...a.keys(),...b.keys()]))if(JSON.stringify(a.get(id))!==JSON.stringify(b.get(id)))changes.push({section:k,id,before:a.get(id)||null,after:b.get(id)||null});}if(changes.length||pendingImportRecord||pendingUndoSummary){(appState.auditLog ||= []).unshift({date:new Date().toISOString(),changes,...(pendingImportSummary?{importSummary:pendingImportSummary}:{}),...(pendingImportRecord?{importRecord:pendingImportRecord}:{}),...(pendingUndoSummary?{undoSummary:pendingUndoSummary}:{})});let ordinary=0;appState.auditLog=appState.auditLog.filter(a=>a.importRecord||ordinary++<100);}}auditBase=next;pendingImportSummary='';pendingImportRecord=null;pendingUndoSummary='';}
-function adminGo(section){if(section==='imports'&&adminSection!=='imports')resetSheetImport();adminSection=section;appState.currentView='admin';renderApp();}
+function adminGo(section){if(section==='warnings'&&adminSection!=='warnings')qualityFilter='all';if(section==='imports'&&adminSection!=='imports')resetSheetImport();adminSection=section;appState.currentView='admin';renderApp();}
 function playerEdit(id){if(!appState.isAdmin)return;let p=registry().find(x=>x.id===id);let name=prompt('Izen-abizenak',p?.name||'');if(!name?.trim())return;let g=prompt('Sexua: male / female',p?.gender||'male');if(!['male','female'].includes(g))return;if(registry().some(x=>x.id!==id&&rankingKey(x.name)===rankingKey(name)&&x.gender===g)){alert('Pilotaria badago');return;}if(p){p.aliases.push(p.name);p.name=name.trim();p.gender=g;}else identity(name,g);saveState();renderApp();}
 function playerMerge(id){if(!appState.isAdmin)return;let p=registry().find(x=>x.id===id);let name=prompt('Mantendu beharreko pilotariaren izen-abizenak');if(!name)return;let q=registry().find(x=>x.id!==id&&rankingKey(x.name)===rankingKey(name)&&x.gender===p.gender);if(!q||!confirm(p.name+' → '+q.name+'?'))return;q.aliases=[...new Set([...q.aliases,p.name,...p.aliases])];for(const e of rankingEntries())if(e.playerId===id)e.playerId=q.id;for(const t of appState.tournaments)for(const x of t.participants||[])if(x.playerIds)x.playerIds=x.playerIds.map(v=>v===id?q.id:v);for(const h of appState.history)for(const k of ['championPlayerIds','runnerPlayerIds'])if(h[k])h[k]=h[k].map(v=>v===id?q.id:v);appState.players=registry().filter(x=>x.id!==id);saveState();renderApp();}
-function warnings(){let out=[],seen=new Set();for(const e of rankingEntries()){let k=[e.playerId,e.year,e.modality,e.category,rankingKey(e.tournament)].join('|');if(seen.has(k))out.push('Puntuazio bikoiztua: '+e.name+' · '+e.year);seen.add(k);}for(const t of appState.tournaments){let dates=new Set();for(const c of t.calendar||[]){let k=[c.date,c.time].join('|');if(c.date&&c.time&&dates.has(k))out.push('Ordutegi gatazka: '+t.name+' '+k);dates.add(k);}}for(const p of registry())for(const q of registry())if(p.id<q.id&&p.gender===q.gender&&rankingKey(p.name)===rankingKey(q.name))out.push('Pilotari bikoiztua: '+p.name);return out;}
+// Read-only quality checks. No sporting data is modified by this panel.
+const qualityCategories=[
+ {id:'players',label:'Pilotari bikoiztuak',icon:'users',description:'Izen eta identitate errepikatuak'},
+ {id:'schedule',label:'Ordutegi-gatazkak',icon:'calendar',description:'Egun eta ordu bereko partidak'},
+ {id:'points',label:'Puntuazio bikoiztuak',icon:'ranking',description:'Edizio bereko puntuazio errepikatuak'},
+ {id:'division',label:'Mailarik gabeko pilotariak',icon:'users',description:'Maila esleitu gabeko izen-emateak'},
+ {id:'group',label:'Multzorik gabeko pilotariak',icon:'users',description:'Multzoa esleitu gabeko izen-emateak'},
+ {id:'scores',label:'Emaitza okerrak',icon:'alert',description:'Osatu gabeko edo arauekin bat ez datozen markagailuak'},
+ {id:'awards',label:'Banatu gabeko puntuak',icon:'ranking',description:'Amaitutako azken faseen Oilartegia'},
+ {id:'history',label:'Erregistratu gabeko txapeldunak',icon:'trophy',description:'Jokatutako finalen Palmaresa'}
+];
+const qualityNorm=v=>rankingKey(v);
+const qualityHasScore=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+function qualityScoreIssue(m,target,allowNoShow=false){
+ const a=qualityHasScore(m.score1),b=qualityHasScore(m.score2),x=Number(m.score1),y=Number(m.score2);
+ if(allowNoShow&&m.noShowSide!=null&&Number(m.noShowSide)!==0){
+  const side=Number(m.noShowSide);
+  if(![1,2].includes(side)||!a||!b||(side===1?x!==0||y!==target:y!==0||x!==target))return {severity:'error',reason:'Ez-agertzearen emaitza ez dator arauekin bat.'};
+  return null;
+ }
+ if(!a&&!b)return null;
+ if(!a||!b)return {severity:'warning',reason:'Bi markagailuetako bat falta da.'};
+ if(![x,y].every(v=>Number.isInteger(v)&&v>=0))return {severity:'error',reason:'Tantoek zenbaki oso eta positiboak izan behar dute (0 barne).'};
+ if(target>0&&(x>target||y>target||Math.max(x,y)!==target)||x===y)return {severity:'error',reason:'Emaitza ez dator partidaren tantoen helburuarekin bat.'};
+ return null;
+}
+function qualityFinal(m,target,participants){
+ return !!m&&m.p1Id&&m.p2Id&&m.p1Id!==m.p2Id&&m.p1Id!=='BYE'&&m.p2Id!=='BYE'&&participants.has(m.p1Id)&&participants.has(m.p2Id)&&qualityHasScore(m.score1)&&qualityHasScore(m.score2)&&!qualityScoreIssue(m,target);
+}
+function warnings(){
+ const out=[],add=(category,severity,title,detail,action)=>out.push({category,severity,title,detail,action});
+ const players=Array.isArray(appState.players)?appState.players:[],entries=Array.isArray(appState.rankingEntries)?appState.rankingEntries:[],history=appState.history||[],ts=appState.tournaments||[];
+ const plGroups=new Map(),aliasGroups=new Map();
+ for(const p of players){
+  const n=qualityNorm(p.name);if(!n)continue;
+  const key=p.gender+'|'+n;if(!plGroups.has(key))plGroups.set(key,[]);plGroups.get(key).push(p);
+  for(const name of new Set([p.name,...(p.aliases||[])].map(qualityNorm).filter(Boolean))){let k=p.gender+'|'+name;if(!aliasGroups.has(k))aliasGroups.set(k,[]);aliasGroups.get(k).push(p);}
+ }
+ const seenPairs=new Set();
+ for(const group of [...plGroups.values(),...aliasGroups.values()])if(group.length>1){let key=group.map(p=>p.id).sort().join('|');if(seenPairs.has(key))continue;seenPairs.add(key);add('players','error',group.map(p=>p.name).join(' / '),'Izen edo ezizen bera duten '+group.length+' erregistro. Egiaztatu pertsona bera den.',{type:'player',id:group[0].id});}
+ const rankGroups=new Map();
+ for(const e of entries){const candidates=players.filter(p=>p.gender===rankingGender(e)&&[p.name,...(p.aliases||[])].some(n=>qualityNorm(n)===qualityNorm(e.name)));const player=players.find(p=>p.id===e.playerId)||(!e.playerId&&candidates.length===1?candidates[0]:null);const n=qualityNorm(player?.name||e.name);if(!n)continue;const linked=e.tournamentId&&ts.find(t=>t.id===e.tournamentId);const edition=qualityNorm(linked?.name||e.tournament);const key=[e.playerId||player?.id||n,rankingGender(e),e.year,e.modality,e.category,edition].join('|');if(!rankGroups.has(key))rankGroups.set(key,[]);rankGroups.get(key).push(e);}
+ for(const rows of rankGroups.values())if(rows.length>1){const e=rows[0];add('points','error',e.name,[e.year,e.tournament,e.modality,e.category,rows.length+' erregistro'].filter(Boolean).join(' · '),{type:'points',id:e.playerId||'',name:e.name});}
+ const slots=new Map();
+ for(const t of ts){
+  const target=Number(t.targetScore)||22,parts=new Map((t.participants||[]).map(p=>[p.id,p])),divs=new Map((t.divisions||[]).map(d=>[d.id,d]));
+  const name=id=>parts.get(id)?.name||'—';
+  const scoreLabel=m=>[qualityHasScore(m.score1)?m.score1:'—',qualityHasScore(m.score2)?m.score2:'—'].join(' – ');
+  for(const ev of t.calendar||[]){
+   if(ev.date&&ev.time){const key=ev.date+' '+String(ev.time).slice(0,5);if(!slots.has(key))slots.set(key,[]);slots.get(key).push({t,ev});}
+   const issue=qualityScoreIssue(ev,target);if(issue)add('scores',issue.severity,ev.p1Name+' – '+ev.p2Name+' · '+scoreLabel(ev),t.name+' · Egutegia · '+issue.reason,{type:'calendar',tid:t.id,id:ev.id});
+  }
+  for(const p of parts.values()){
+   const d=divs.get(p.divisionId);
+   if(!d)add('division','warning',p.name,t.name+' · Maila esleitu behar da.',{type:'division',tid:t.id,id:p.id});
+   else if(!(d.groups||[]).some(g=>g.id===p.groupId))add('group','warning',p.name,t.name+' · '+d.name+' · Multzoa esleitu behar da.',{type:'group',tid:t.id,id:p.id,did:d.id});
+  }
+  for(const m of t.matches||[]){
+   const issue=qualityScoreIssue(m,target,true);if(issue)add('scores',issue.severity,name(m.p1Id)+' – '+name(m.p2Id)+' · '+scoreLabel(m),t.name+' · '+(divs.get(m.divisionId)?.name||'Ligaxka')+' · '+issue.reason,{type:'match',tid:t.id,did:m.divisionId,id:m.id});
+  }
+  for(const [did,bracket] of Object.entries(t.playoffs||{})){
+   const division=divs.get(did);if(!division)continue;
+   const rounds=bracket?.rounds||[],last=rounds[rounds.length-1],final=last?.matches?.length===1?last.matches[0]:null;
+   for(const round of rounds)for(const m of round.matches||[]){
+    if(m.p1Id==='BYE'||m.p2Id==='BYE')continue;
+    const issue=qualityScoreIssue(m,target);if(issue)add('scores',issue.severity,name(m.p1Id)+' – '+name(m.p2Id)+' · '+scoreLabel(m),t.name+' · '+division.name+' · Kanporaketa · '+issue.reason,{type:'match',tid:t.id,did,id:m.id});
+   }
+   if(!qualityFinal(final,target,parts))continue;
+   const category=historyCategory(division.name);
+   const completed=rounds.every(r=>(r.matches||[]).every(m=>m.p1Id==='BYE'||m.p2Id==='BYE'||qualityFinal(m,target,parts)));
+   if(completed&&category){
+    const sameEdition=e=>e.tournamentId===t.id&&e.divisionId===did||(!e.tournamentId&&Number(e.year)===Number(t.year)&&e.modality===t.modality&&e.category===category&&qualityNorm(e.tournament)===qualityNorm(t.name));
+    const recorded=entries.filter(sameEdition);
+    const expected=[...parts.values()].filter(p=>p.divisionId===did).flatMap(p=>rankingNames(p,t.modality).map((n,i)=>({name:n,id:p.playerIds?.[i]})));
+    const missing=expected.filter(p=>!recorded.some(e=>(p.id&&e.playerId===p.id)||qualityNorm(e.name)===qualityNorm(p.name)));
+    if(missing.length)add('awards','warning',t.name+' · '+division.name,missing.length+' pilotariren puntuak falta dira.'+(recorded.some(e=>e.source!=='auto')?' Eskuzko erregistroak daude: ez bikoiztu.':''),{type:'award',tid:t.id,did,category});
+   }
+   const champ=Number(final.score1)>Number(final.score2)?name(final.p1Id):name(final.p2Id),runner=Number(final.score1)>Number(final.score2)?name(final.p2Id):name(final.p1Id);
+   const archived=history.some(h=>(h.tournamentId===t.id&&h.divisionId===did||!h.tournamentId&&Number(h.year)===Number(t.year)&&h.modality===t.modality&&h.divisionName===category&&qualityNorm(h.tournamentName)===qualityNorm(t.name))&&qualityNorm(h.championName)===qualityNorm(champ)&&qualityNorm(h.runnerName)===qualityNorm(runner));
+   if(!archived)add('history','warning',t.name+' · '+division.name,'Finala amaituta: '+champ+' / '+runner+'. Palmaresa egiaztatu.',{type:'archive',tid:t.id,did});
+  }
+ }
+ for(const [key,events] of slots)if(events.length>1){add('schedule','error',key+' · '+events.length+' partida',events.map(({t,ev})=>t.name+': '+ev.p1Name+' – '+ev.p2Name+(ev.court?' ('+ev.court+')':'')).join(' · '),{type:'calendar',tid:events[0].t.id,id:events[0].ev.id});}
+ return out;
+}
+let qualityFilter='all',qualityRendered=[];
+function qualityBack(){adminGo('');}
+function qualitySetFilter(v){qualityFilter=v;renderApp();}
+function renderQualityPage(){
+ qualityRendered=warnings();const e=v=>escapeHtml(String(v??'')),list=qualityRendered,errors=list.filter(x=>x.severity==='error').length,notices=list.length-errors;
+ const rows=qualityCategories.map(cat=>{
+  const all=list.filter(x=>x.category===cat.id),issues=all.filter(x=>qualityFilter==='all'||x.severity===qualityFilter),hasError=all.some(x=>x.severity==='error');
+  if(qualityFilter!=='all'&&!issues.length)return '';
+  return '<details class="ag-quality-category" '+(issues.length&&issues.length<=3?'open':'')+'><summary><span class="ag-quality-icon">'+adminVisualIcon(cat.icon)+'</span><span class="ag-quality-title"><strong>'+e(cat.label)+'</strong><small>'+e(cat.description)+'</small></span><span class="ag-quality-badge '+(hasError?'error':all.length?'warning':'ok')+'">'+(all.length?all.length:'✓')+'</span></summary>'+ (issues.length?'<div class="ag-quality-issues">'+issues.map(x=>'<button type="button" class="ag-quality-issue '+x.severity+'" data-quality-action="'+list.indexOf(x)+'"><span><small>'+(x.severity==='error'?'Akatsa':'Abisua')+'</small><strong>'+e(x.title)+'</strong><span>'+e(x.detail)+'</span></span><b aria-hidden="true">›</b></button>').join('')+'</div>':'<p class="ag-quality-clean">✓ Ez da arazorik aurkitu.</p>')+'</details>';
+ }).join('');
+ const filter=(v,l)=>'<button type="button" class="'+(qualityFilter===v?'active':'')+'" aria-pressed="'+(qualityFilter===v)+'" data-quality-filter="'+v+'">'+l+'</button>';
+ return '<section class="ag-quality"><div class="ag-quality-hero '+(!list.length?'ok':errors?'error':'warning')+'"><div class="flex items-center gap-3">'+adminVisualIcon(list.length?'alert':'shield')+'<div><h2>'+(!list.length?'Dena ondo dago':errors?'Akatsak berrikusi':'Abisuak berrikusi')+'</h2><p>'+(!list.length?'Ez da arazorik aurkitu egindako egiaztapenetan.':'Aukeratu abisu bat dagokion atalera joateko.')+'</p></div></div><div class="ag-quality-metrics"><span><strong>'+errors+'</strong> akats</span><span><strong>'+notices+'</strong> abisu</span><span><strong>'+qualityCategories.filter(c=>!list.some(x=>x.category===c.id)).length+'/'+qualityCategories.length+'</strong> ondo</span></div></div><div class="ag-quality-filters">'+filter('all','Guztiak')+filter('error','Akatsak')+filter('warning','Abisuak')+'</div>'+rows+(!rows?'<p class="ag-quality-clean">Ez dago atal honetako abisurik.</p>':'')+'<p class="ag-import-note">Egiaztapen automatikoak dira; ez dute daturik aldatzen. Taldeak osatu arte, izen-emateen abisuak normalak dira.</p></section>';
+}
+function qualityScroll(node){if(!node)return;node.classList.add('ag-quality-focus');node.scrollIntoView?.({behavior:'smooth',block:'center',inline:'nearest'});}
+function qualityNavigate(index){
+ if(!appState.isAdmin)return;const item=qualityRendered[index];if(!item)return;const a=item.action;
+ if(a.type==='player'){adminGo('players');qualityScroll([...document.querySelectorAll('[data-quality-player]')].find(x=>x.dataset.qualityPlayer===a.id));return;}
+ if(a.type==='points'){let p=agPublicPlayers().find(p=>p.id===a.id)||agPublicPlayers().find(p=>qualityNorm(p.name)===qualityNorm(a.name));if(p){openPlayerProfile(p.id,p.name,'players');qualityScroll(document.getElementById('ag-quality-points'));}else adminGo('players');return;}
+ const t=appState.tournaments.find(t=>t.id===a.tid);if(!t)return;
+ appState.activeTournamentId=t.id;appState.selectedDivisionId=t.divisions.some(d=>d.id===a.did)?a.did:t.divisions[0]?.id||null;
+ if(a.type==='calendar'){appState.currentView='agenda';agendaPlayerQuery='';startAgendaEdit(encodeURIComponent(t.id),encodeURIComponent(a.id));return;}
+ editingCalendarId=null;
+ if(a.type==='award'){appState.currentView='ranking';appState.rankingAwardTournamentId=t.id;appState.rankingCategoryFilter=a.category||'General';appState.rankingModalityFilter=t.modality;appState.rankingGenderFilter='all';renderApp();const target=document.getElementById('ag-quality-awards');if(target)target.open=true;qualityScroll(target);return;}
+ appState.currentView='tournament';appState.activeTab=['division','group'].includes(a.type)?'groups':'matches';renderApp();
+ const spec=a.type==='division'?'data-quality-division':a.type==='group'?'data-quality-group':a.type==='archive'?'data-quality-archive':'data-quality-match';
+ const id=a.type==='archive'?a.did:a.id;
+ const node=[...document.querySelectorAll('['+spec+']')].find(x=>x.getAttribute(spec)===id);
+ if(node)qualityScroll(node);else window.scrollTo(0,0);
+}
+function bindQualityPage(c){c.querySelectorAll('[data-quality-filter]').forEach(b=>b.onclick=()=>qualitySetFilter(b.dataset.qualityFilter));c.querySelectorAll('[data-quality-action]').forEach(b=>b.onclick=()=>qualityNavigate(Number(b.dataset.qualityAction)));}
+
 function spectatorToggle(){if(spectator){spectator=false;appState.isAdmin=true;adminGo('');}else if(appState.isAdmin){spectator=true;appState.isAdmin=false;appState.currentView='home';renderApp();}}
 const adminOriginal=renderAdminPage;
 const adminVisualIcons={"alert": "<path d=\"M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/><path d=\"M12 9v4m0 4h.01\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "trophy": "<path d=\"M8 21h8m-4-4v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "ranking": "<path d=\"M3 21h18M5 21V12h4v9m2 0V3h4v18m2 0v-6h4v6\"/>", "stats": "<path d=\"M21 12a9 9 0 1 1-9-9v9Z\"/><path d=\"M16 3.5A9 9 0 0 1 20.5 8H16Z\"/>", "history": "<path d=\"M3 12a9 9 0 1 1 3 6.7M3 4v8h8m1-5v5l4 2\"/>", "backup": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/>", "settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m9 3-1 3-3 1-2 4 2 2v4l4 3 3-1 3 1 4-3v-4l2-2-2-4-3-1-1-3Z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m9 10 6-3m-6 7 6 3\"/>", "logout": "<path d=\"M10 3H4v18h6m4-14 5 5-5 5m-6-5h11\"/>"};
 Object.assign(adminVisualIcons,{shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',edit:'<path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/>',merge:'<path d="M6 3v5c0 4 12 4 12 8v5M18 3v5c0 4-12 4-12 8v5M14 17l4 4 4-4"/>'});
 adminVisualIcons.import='<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>';
 function adminVisualIcon(k){return `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${adminVisualIcons[k]||""}</svg>`;}
-function adminDashboard(c){if(!appState.isAdmin){if(spectator){c.innerHTML='<button class="bg-green-900 text-white p-4 rounded-xl" onclick="spectatorToggle()">Administraziora itzuli</button>';return;}return adminOriginal(c);}if(adminSection==='imports'){renderImportPage(c);return;}let btn=(label,action)=>`<button class="bg-white border rounded-xl p-4 text-left font-bold text-[#0a3622] shadow-sm" onclick="${action}">${label}</button>`;let head=`<div class="ag-admin-top"><h1 class="text-2xl font-black text-[#0a3622]">Administrazioa</h1><div><button title="Esteka partekatu" aria-label="Esteka partekatu" onclick="copySpectatorLink()">${adminVisualIcon('share')}</button><button title="Saioa itxi" aria-label="Saioa itxi" class="ag-admin-logout" onclick="handleRoleToggle()">${adminVisualIcon('logout')}</button></div></div>`;let body='';if(!adminSection){const tile=(k,label,desc,action)=>`<button class="ag-admin-row" onclick="${action}"><span class="ag-admin-icon">${adminVisualIcon(k)}</span><span class="ag-admin-row-text"><strong>${label}</strong><small>${desc}</small></span><b aria-hidden="true">›</b></button>`;const count=warnings().length;const metric=(k,n,label)=>`<div>${adminVisualIcon(k)}<strong>${n}</strong><small>${label}</small></div>`;body=`<div class="ag-admin-metrics">${metric('trophy',appState.tournaments.length,'Txapelketak')}${metric('users',registry().length,'Pilotariak')}${metric('calendar',appState.tournaments.reduce((n,t)=>n+(t.matches||[]).length,0),'Partidak')}</div><div class="ag-admin-menu">${tile(count?'alert':'shield','Abisuak eta akatsak',count?count+' abisu':'Ez dago abisurik',"adminGo('warnings')")}${tile('users','Pilotariak',registry().length+' pilotari',"adminGo('players')")}${tile('import','Inportazioak','CSV · Google Sheets',"adminGo('imports')")}${tile('history','Aldaketen historia','Egindako aldaketak',"adminGo('audit')")}${tile('settings','Ezarpenak','Konfigurazioa eta babeskopiak','openSettingsModal()')}</div><button class="ag-admin-view" onclick="spectatorToggle()">${adminVisualIcon('eye')} Ikusle modua</button>`;}else{body=btn('‹ Itzuli',"adminGo('')");if(adminSection==='players'||adminSection==='stats'){head=`<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" title="Itzuli" onclick="adminGo('')">${adminVisualIcon('back')}</button><h1>Pilotariak</h1><button class="ag-player-new" onclick="playerEdit()">+ Berria</button></div>`;body=`<div class="ag-player-search">${adminVisualIcon('search')}<input aria-label="Bilatu pilotaria" placeholder="Bilatu pilotaria..." oninput="document.querySelectorAll('[data-player-search]').forEach(x=>x.hidden=!x.dataset.playerSearch.includes(rankingKey(this.value)))"></div><p class="ag-player-count">${registry().length} pilotari · A–Z</p><div class="ag-player-list">`+registry().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div data-player-search="${escapeHtml(rankingKey([p.name,...p.aliases].join(' ')))}" class="ag-player-row"><span class="ag-player-avatar">${escapeHtml(p.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span><div class="ag-player-info"><strong>${escapeHtml(p.name)}</strong><small>${rankingEntries().filter(e=>e.playerId===p.id).reduce((n,e)=>n+Number(e.points||0),0)} puntu${p.aliases.length?' · '+escapeHtml(p.aliases.join(', ')):''}</small></div><button class="ag-player-action" title="Editatu" aria-label="Editatu ${escapeHtml(p.name)}" onclick="playerEdit('${p.id}')">${adminVisualIcon('edit')}</button><button class="ag-player-action" title="Bateratu" aria-label="Bateratu ${escapeHtml(p.name)}" onclick="playerMerge('${p.id}')">${adminVisualIcon('merge')}</button></div>`).join('')+'</div>';}if(adminSection==='warnings')body+=warnings().map(x=>'<p class="bg-amber-50 p-3 rounded-xl">'+escapeHtml(x)+'</p>').join('')||'<p>Ez dago abisurik.</p>';if(adminSection==='audit')body+=renderAuditHistory();}c.innerHTML='<section class="max-w-3xl mx-auto space-y-3">'+head+body+'</section>';}
+function adminDashboard(c){if(!appState.isAdmin){if(spectator){c.innerHTML='<button class="bg-green-900 text-white p-4 rounded-xl" onclick="spectatorToggle()">Administraziora itzuli</button>';return;}return adminOriginal(c);}if(adminSection==='imports'){renderImportPage(c);return;}if(adminSection==='proposals'){agpRenderAdmin(c);return;}let btn=(label,action)=>`<button class="bg-white border rounded-xl p-4 text-left font-bold text-[#0a3622] shadow-sm" onclick="${action}">${label}</button>`;let head=`<div class="ag-admin-top"><h1 class="text-2xl font-black text-[#0a3622]">Administrazioa</h1><div><button title="Esteka partekatu" aria-label="Esteka partekatu" onclick="copySpectatorLink()">${adminVisualIcon('share')}</button><button title="Saioa itxi" aria-label="Saioa itxi" class="ag-admin-logout" onclick="handleRoleToggle()">${adminVisualIcon('logout')}</button></div></div>`;let body='';if(!adminSection){const tile=(k,label,desc,action)=>`<button class="ag-admin-row" onclick="${action}"><span class="ag-admin-icon">${adminVisualIcon(k)}</span><span class="ag-admin-row-text"><strong>${label}</strong><small>${desc}</small></span><b aria-hidden="true">›</b></button>`;const issues=warnings(),count=issues.length,errors=issues.filter(x=>x.severity==='error').length;const metric=(k,n,label)=>`<div>${adminVisualIcon(k)}<strong>${n}</strong><small>${label}</small></div>`;body=`<div class="ag-admin-metrics">${metric('trophy',appState.tournaments.length,'Txapelketak')}${metric('users',registry().length,'Pilotariak')}${metric('calendar',appState.tournaments.reduce((n,t)=>n+(t.matches||[]).length,0),'Partidak')}</div><div class="ag-admin-menu">${tile(count?'alert':'shield','Abisuak eta akatsak',count?(errors+' akats · '+(count-errors)+' abisu'):'Ez dago abisurik',"adminGo('warnings')")}${tile('users','Pilotariak',registry().length+' pilotari',"adminGo('players')")}${tile('import','Inportazioak','CSV · Google Sheets',"adminGo('imports')")}${tile('calendar','Partiduen proposamenak','Eskaerak eta ordutegiak',"agpAdminOpen()")}${tile('history','Aldaketen historia','Egindako aldaketak',"adminGo('audit')")}${tile('settings','Ezarpenak','Konfigurazioa eta babeskopiak','openSettingsModal()')}</div><button class="ag-admin-view" onclick="spectatorToggle()">${adminVisualIcon('eye')} Ikusle modua</button>`;}else{body=btn('‹ Itzuli',"adminGo('')");if(adminSection==='players'||adminSection==='stats'){head=`<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" title="Itzuli" onclick="adminGo('')">${adminVisualIcon('back')}</button><h1>Pilotariak</h1><button class="ag-player-new" onclick="playerEdit()">+ Berria</button></div>`;body=`<div class="ag-player-search">${adminVisualIcon('search')}<input aria-label="Bilatu pilotaria" placeholder="Bilatu pilotaria..." oninput="document.querySelectorAll('[data-player-search]').forEach(x=>x.hidden=!x.dataset.playerSearch.includes(rankingKey(this.value)))"></div><p class="ag-player-count">${registry().length} pilotari · A–Z</p><div class="ag-player-list">`+registry().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div data-quality-player="${escapeHtml(p.id)}" data-player-search="${escapeHtml(rankingKey([p.name,...p.aliases].join(' ')))}" class="ag-player-row"><span class="ag-player-avatar">${escapeHtml(p.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span><div class="ag-player-info"><strong>${escapeHtml(p.name)}</strong><small>${rankingEntries().filter(e=>e.playerId===p.id).reduce((n,e)=>n+Number(e.points||0),0)} puntu${p.aliases.length?' · '+escapeHtml(p.aliases.join(', ')):''}</small></div><button class="ag-player-action" title="Editatu" aria-label="Editatu ${escapeHtml(p.name)}" onclick="playerEdit('${p.id}')">${adminVisualIcon('edit')}</button><button class="ag-player-action" title="Bateratu" aria-label="Bateratu ${escapeHtml(p.name)}" onclick="playerMerge('${p.id}')">${adminVisualIcon('merge')}</button></div>`).join('')+'</div>';}if(adminSection==='warnings'){head='<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" onclick="qualityBack()">'+adminVisualIcon('back')+'</button><h1>Abisuak eta akatsak</h1><span></span></div>';body=renderQualityPage();}if(adminSection==='audit')body+=renderAuditHistory();}c.innerHTML='<section class="max-w-3xl mx-auto space-y-3">'+head+body+'</section>';if(adminSection==='warnings')bindQualityPage(c);}
 function renderAuditHistory(){
  const esc=v=>escapeHtml(String(v??''));
  const entries=[];
@@ -4049,7 +4209,7 @@ function renderPlayerProfile(c){
         card('Mailaren arabera',breakdown(RANKING_CATEGORIES.slice(1),'category'),'')+
         card('Modalitatearen arabera',breakdown(['3 Muga','Banakakoa','Binakakoa'],'modality'),'')+
         card('Palmaresa',trophy,'Ez dago titulurik erregistratuta.')+
-        card('Puntuazioen historia',hist,'Ez dago puntuaziorik erregistratuta.')+
+        card('Puntuazioen historia',hist,'Ez dago puntuaziorik erregistratuta.').replace('<section ','<section id="ag-quality-points" ')+
         card('Txapelketak',enrolled,'Ez dago izen-ematerik erregistratuta.')+
         card('Hurrengo partidak',agenda,'Ez dago hurrengo partidarik.')+
         '</section>';
@@ -4263,7 +4423,8 @@ function renderImportPage(c){
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
-    <script src="sync.js?v=20261203-2"></script>
+    <script src="proposamenak.js?v=20261211-2"></script>
+    <script src="sync.js?v=20261211-2"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
