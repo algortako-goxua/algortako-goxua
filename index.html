@@ -141,6 +141,33 @@
 <style>
 .ag-quality{display:grid;gap:12px;color:#0a3622}.ag-quality-hero{padding:16px;border:1px solid #d5e7db;border-radius:16px;background:#edf7ef}.ag-quality-hero.error{background:#fff1f1;border-color:#fecaca}.ag-quality-hero.warning{background:#fff8e6;border-color:#fde68a}.ag-quality-hero h2{font-weight:850;font-size:1.15rem}.ag-quality-hero p{font-size:.77rem;color:#475569;margin-top:3px}.ag-quality-hero svg{flex-shrink:0;width:38px;height:38px}.ag-quality-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}.ag-quality-metrics span{display:grid;text-align:center;background:#fff;border-radius:10px;padding:8px 3px;font-size:.73rem;color:#475569}.ag-quality-metrics strong{font-size:1.45rem;color:#0a3622}.ag-quality-filters{display:flex;gap:7px}.ag-quality-filters button{flex:1;background:#e6ece9;border-radius:10px;padding:9px 5px;color:#234d36;font-size:.78rem;font-weight:750}.ag-quality-filters button.active{background:#0a3622;color:white}.ag-quality-category{background:white;border:1px solid #dce5df;border-radius:14px;overflow:hidden}.ag-quality-category summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none}.ag-quality-category summary::-webkit-details-marker{display:none}.ag-quality-icon{width:37px;height:37px;background:#edf4ef;border-radius:10px;display:grid;place-items:center;flex-shrink:0}.ag-quality-title{min-width:0;flex:1;display:grid;gap:3px}.ag-quality-title strong{font-size:.88rem}.ag-quality-title small{font-size:.7rem;color:#64748b;font-weight:400}.ag-quality-badge{border-radius:8px;min-width:28px;padding:4px 8px;font-size:.78rem;font-weight:850;text-align:center}.ag-quality-badge.ok{background:#e2f5e8;color:#166534}.ag-quality-badge.error{background:#fee2e2;color:#991b1b}.ag-quality-badge.warning{background:#fef3c7;color:#92400e}.ag-quality-issues{border-top:1px solid #edf2ee}.ag-quality-issue{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;padding:12px 13px;border-bottom:1px solid #edf2ee;overflow-wrap:anywhere}.ag-quality-issue:last-child{border-bottom:0}.ag-quality-issue>span{display:grid;gap:4px}.ag-quality-issue strong{font-size:.84rem}.ag-quality-issue span span{font-size:.73rem;color:#526357}.ag-quality-issue small{color:#92400e;font-size:.68rem;font-weight:800}.ag-quality-issue.error small{color:#b91c1c}.ag-quality-issue b{font-size:1.4rem;color:#537b61}.ag-quality-clean{font-size:.77rem;color:#166534;padding:9px 15px 13px}.ag-quality-focus{outline:3px solid #d92b2b!important;outline-offset:3px;scroll-margin-block:110px}
 </style>
+
+<style>
+.ag-home{width:100%;max-width:420px;min-width:0;margin-inline:auto;display:grid;gap:14px;align-content:start;color:#0a3622}
+.ag-home-card{background:white;border:1px solid #dfe5e2;border-radius:22px;padding:17px;text-align:center;box-shadow:0 2px 6px #0a36220a;min-width:0}
+.ag-home-logo{height:clamp(115px,36vw,190px);background:#f4f6f5;border-radius:15px;display:grid;place-items:center;overflow:hidden;padding:10px}
+.ag-home-logo>img,.ag-home-logo>svg{max-width:100%;max-height:100%;object-fit:contain}
+.ag-home-title{font-size:clamp(21px,5.4vw,27px);font-weight:900;line-height:1.2;overflow-wrap:anywhere;margin-top:12px}
+.ag-home-year{font-size:14px;color:#62776b;font-weight:600;margin:5px 0 13px}
+.ag-home-enter{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;color:white;background:#0a3622;border-radius:13px;font-weight:800}
+.ag-home-enter svg{width:19px;height:19px}
+.ag-home-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.ag-home-toolbar h2{font-size:17px;font-weight:900}
+.ag-home-plus{color:white;background:#0a3622;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px}
+.ag-history-row{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:white;border:1px solid #dfe5e2;border-radius:17px;padding:13px 15px;min-height:76px;color:#0a3622;box-shadow:0 1px 3px #0a362209}
+.ag-history-row>svg{flex:none;width:20px;height:20px}
+.ag-history-text{flex:1;min-width:0;display:grid;align-content:center;gap:3px;overflow-wrap:anywhere}.ag-history-text strong{font-size:17px;font-weight:850;line-height:1.25}.ag-history-text small{color:#64776c;font-size:13px}
+.ag-history-icon{width:52px;height:52px;flex:none;display:grid;place-items:center;background:#e2efe7;border-radius:13px}
+.ag-history-thumb{height:48px;width:66px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#f4f6f5;padding:3px;flex:none}
+.ag-history-thumb>img,.ag-history-thumb>svg{max-width:100%;max-height:100%}
+.ag-history-list{display:grid;gap:10px}.ag-archive-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:6px}.ag-archive-head h2{font-size:20px;font-weight:900}
+.ag-life-control{background:#f4f6f5;border:1px solid #dfe5e2;border-radius:13px;padding:13px;display:flex;align-items:center;flex-wrap:wrap;gap:9px;color:#0a3622}.ag-life-control>div{flex:1;min-width:100px}.ag-life-control small{display:block;color:#64776c;font-size:12px}.ag-life-button{display:flex;gap:5px;align-items:center;background:#0a3622;color:white;border-radius:9px;padding:9px;font-size:12px;font-weight:800}.ag-life-button svg{width:17px;height:17px}.ag-life-secondary{font-size:12px;text-decoration:underline;font-weight:700}
+.ag-life-button:disabled,.ag-life-secondary:disabled{opacity:.5}
+#bottomAdmin{position:relative}#agPendingBadge{position:absolute;top:3px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;background:#d92b2b;color:white;border:1.5px solid white;border-radius:999px;font-size:10px;font-weight:900;line-height:1}
+#agPendingBadge[hidden]{display:none!important}#bottomAdmin.nav-active #agPendingBadge{background:white;color:#d92b2b;border-color:#d92b2b}
+.ag-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-stat-layout{display:flex;align-items:center;gap:12px;margin:12px 0;min-width:0}.ag-stat-chart{width:108px;aspect-ratio:1;position:relative;flex:none;display:grid;place-items:center}.ag-stat-chart>svg{width:100%;height:100%;position:absolute;inset:0}.ag-stat-chart>div{position:relative;text-align:center}.ag-stat-chart strong{font-size:23px;font-weight:900;display:block;line-height:1.1}.ag-stat-chart small{font-size:10px;color:#64776b;font-weight:700}.ag-stat-lines{flex:1;min-width:0;display:grid;gap:8px}.ag-stat-line{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;font-weight:700;overflow-wrap:anywhere}.ag-stat-line strong{font-size:17px}.ag-stat-line.win strong{color:#198354}.ag-stat-line.loss strong{color:#c73c3c}.ag-stat-note{color:#64776b;font-size:11px;line-height:1.45}
+.ag-icon-inline{display:inline-flex;vertical-align:middle;align-items:center}.ag-icon-inline svg{width:18px;height:18px}.ag-hub-icon{width:26px;height:26px;flex:none;display:grid;place-items:center}.ag-hub-icon svg{width:24px;height:24px}.ag-fallback-icon svg{width:50px;height:50px}.ag-seed-icon svg{width:14px;height:14px;display:inline-block;vertical-align:middle}
+@media(min-width:640px){.ag-profile-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-stat-chart{width:122px}.ag-stat-line{font-size:14px}}
+</style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
@@ -190,7 +217,7 @@
         </div>
 
         <!-- SUB-CABECERA DEL TORNEO (CENTRADA SIMÉTRICAMENTE CON LOGO APAISADO/RECTANGULAR) -->
-        <div id="tournamentSubHeader" class="hidden bg-white text-slate-800 border-b border-slate-200">
+        <div id="tournamentSubHeader" class="hidden bg-white text-slate-800 border-b border-slate-200"><div class="max-w-3xl mx-auto flex items-center justify-between px-4 pt-2"><button type="button" id="agTournamentBack" class="flex items-center gap-1 text-xs font-bold text-[#0a3622]"></button><span id="agTournamentStage" class="text-xs font-bold text-slate-500" hidden></span></div>
             <div class="max-w-6xl mx-auto px-4 pt-4">
                 <div class="flex flex-col items-center justify-center text-center gap-2.5 pb-4">
                     <!-- Contenedor Apaisado/Rectangular del Logo de la Competición -->
@@ -254,7 +281,7 @@
     <footer class="border-t border-slate-200/80 bg-white/70 py-3 px-4 text-center text-[11px] font-semibold text-slate-400">
         Algortako Goxua Txapelketa · Esku Pilota
     </footer>
-<nav id="bottomNav" aria-label="Menu nagusia"><button type="button" data-dest="home" onclick="goHomeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4"/></svg><span>Txapelketak</span></button><button type="button" data-dest="agenda" onclick="openGlobalSection('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg><span>Egutegia</span></button><button type="button" data-dest="hub" onclick="openGlobalSection('hub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V13h4v7M10 20V4h4v16m2 0V9h4v11M2 20h20"/></svg><span>Oilartegia</span></button><button type="button" id="bottomAdmin" onclick="openBottomAdmin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Admin</span></button></nav>
+<nav id="bottomNav" aria-label="Menu nagusia"><button type="button" data-dest="home" onclick="goHomeMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4"/></svg><span>Txapelketak</span></button><button type="button" data-dest="agenda" onclick="openGlobalSection('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg><span>Egutegia</span></button><button type="button" data-dest="hub" onclick="openGlobalSection('hub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V13h4v7M10 20V4h4v16m2 0V9h4v11M2 20h20"/></svg><span>Oilartegia</span></button><button type="button" id="bottomAdmin" onclick="openBottomAdmin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Admin</span><b id="agPendingBadge" hidden></b></button></nav>
 
     <!-- =================================================================== -->
     <!-- MODAL 1: CREAR NUEVO CAMPEONATO (CON SUBIDA DE LOGO RECTANGULAR) -->
@@ -292,7 +319,7 @@
                         <label class="cursor-pointer">
                             <input type="radio" name="ntModality" value="Banakakoa" class="peer sr-only">
                             <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#0a3622] peer-checked:bg-fronton-50 transition text-center">
-                                <div class="font-extrabold text-xs sm:text-sm text-slate-900">Banakakoa</div>
+                                <div class="font-extrabold text-xs sm:text-sm text-slate-900">Pilpira</div>
                                 <div class="text-[10px] text-slate-500 mt-0.5">1 vs 1</div>
                             </div>
                         </label>
@@ -306,6 +333,7 @@
                     </div>
                 </div>
 
+                <label class="block text-xs font-bold">Egoera<select id="ntLifecycle" class="block w-full mt-1 border rounded-xl p-3 text-sm"><option value="draft">Prestaketa</option><option value="active">Martxan</option></select></label>
                 <!-- Subida opcional de logo rectangular al crear el torneo -->
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -550,7 +578,7 @@
                 </div>
 
                 <p class="text-xs text-slate-500">Ez aurkeztua: 0 puntu. Bi aldiz huts eginez gero, txapelketatik kanpo.</p>
-                <div id="setAvailability"></div>
+                <div id="setAvailability"></div><div id="setLifecycle"></div>
                 <div class="flex flex-wrap gap-2 items-center justify-between pt-3 border-t border-slate-100">
                     <button type="button" class="text-sm font-bold text-[#0a3622] underline" onclick="agpOpenTournamentSettings()">Partiduen proposamenak</button>
                     <button type="button" id="btnDeleteTournament" onclick="deleteCurrentTournament()" class="text-xs font-bold text-[#d92b2b] hover:underline">
@@ -607,7 +635,7 @@
                     </button>
                 </div>
 
-<p class="text-xs text-slate-500">Bertsioa: 2026.12.10 · Abisuak</p><button type="button" class="w-full rounded-xl bg-[#0a3622] text-white p-3 font-bold" onclick="closeModal('globalSettingsModal')">Itxi</button></div>
+<p class="text-xs text-slate-500">Bertsioa: 2026.12.16 · Historikoa</p><button type="button" class="w-full rounded-xl bg-[#0a3622] text-white p-3 font-bold" onclick="closeModal('globalSettingsModal')">Itxi</button></div>
       </div>
     </div>
     <!-- =================================================================== -->
@@ -651,7 +679,7 @@
                     '<rect width="240" height="100" rx="18" fill="#d92b2b"/>' +
                     '<circle cx="56" cy="50" r="23" fill="#ffffff" stroke="#0a3622" stroke-width="4.5"/>' +
                     '<path d="M 40 63 C 53 59 64 49 70 35" fill="none" stroke="#d92b2b" stroke-width="3.2" stroke-linecap="round"/>' +
-                    '<text x="158" y="47" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-weight="900" font-size="21">BANAKAKOA</text>' +
+                    '<text x="158" y="47" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-weight="900" font-size="21">PILPIRA</text>' +
                     '<text x="158" y="70" text-anchor="middle" fill="#fee2e2" font-family="Inter,sans-serif" font-weight="800" font-size="13">MANOMANISTA · 1 VS 1</text>' +
                 '</svg>';
             }
@@ -1296,7 +1324,7 @@
         }
 
         function getActiveTournament() {
-            return appState.tournaments.find(function(t) { return t.id === appState.activeTournamentId; }) || appState.tournaments[0] || null;
+            return agVisibleTournaments().find(t=>t.id===appState.activeTournamentId)||agLiveTournament()||agVisibleTournaments()[0]||null;
         }
 
         // ===================================================================
@@ -1379,14 +1407,14 @@
         function globalSectionLogo(section, sizeClass) {
             const logo = section === 'ranking' ? appState.customRankingLogo : appState.customHistoryLogo;
             if (logo) return '<img src="' + logo + '" alt="' + (section === 'ranking' ? 'Oilartegia' : 'Palmarés') + '" class="' + (sizeClass || 'w-full h-full') + ' object-contain">';
-            return '<span aria-hidden="true" class="text-4xl">' + (section === 'ranking' ? '🏆' : '🥇') + '</span>';
+            return '<span class="ag-fallback-icon">'+adminVisualIcon(section==='ranking'?'ranking':'medal')+'</span>';
         }
         function globalSectionLogoControls(section) { return ""; }
         function openGlobalSection(section) {
             if (!['ranking','history','agenda','hub','players'].includes(section)) return;
             if(appState.currentView==='proposals'){agp.token='';agp.data=null;}
             editingCalendarId = null;
-            if(section==='agenda')agendaPlayerQuery='';
+            if(section==='agenda'){agendaPlayerQuery='';appState.activeTournamentId=agLiveTournament()?.id||null;}
             if(section==='players')publicPlayerQuery='';
             appState.currentView = section;
             if (section === 'ranking') {
@@ -1597,6 +1625,7 @@
             document.getElementById('ntName').value = '';
             document.getElementById('ntYear').value = new Date().getFullYear();
             document.getElementById('ntLogoPreview').innerHTML = 'LOGO';
+            const status=document.getElementById('ntLifecycle');status.querySelector('[value=active]').disabled=!!agLiveTournament();status.value=agLiveTournament()?'draft':'active';
             agavRenderEditor('ntAvailability',null);
             openModal('newTournamentModal');
         }
@@ -1617,6 +1646,9 @@
             try { availability=agavReadEditor('ntAvailability'); }
             catch(e){alert(e.message);return;}
 
+            const lifecycle=document.getElementById('ntLifecycle').value==='active'?'active':'draft';
+            if(lifecycle==='active'&&agLiveTournament()){alert('Beste txapelketa bat dago martxan.');return;}
+            if(!auditBase)auditBase=auditSnapshot();agEnsureLifecycle();
             const defaultDivId = uid('div');
             const newT = {
                 id: uid('t'),
@@ -1624,6 +1656,7 @@
                 year: year,
                 modality: modality,
                 customLogo: pendingNewTournamentLogo,
+                lifecycle,
                 targetScore: targetScore,
                 winPoints: isNaN(winPoints) ? 2 : winPoints,
                 lossPoints: isNaN(lossPoints) ? 1 : lossPoints,
@@ -1677,7 +1710,7 @@
             document.getElementById('setTargetScore').value = t.targetScore;
             document.getElementById('setWinPoints').value = t.winPoints;
             document.getElementById('setLossPoints').value = t.lossPoints;
-            agavRenderEditor('setAvailability',t.availability||null);
+            agavRenderEditor('setAvailability',t.availability||null);agStateControls(t);
             openModal('settingsModal');
         }
         async function saveTournamentSettings(event) {
@@ -2688,7 +2721,7 @@
             const divisionName = document.getElementById('histDivision').value.trim();
             const championName = document.getElementById('histChampion').value.trim();
             const runnerName = document.getElementById('histRunner').value.trim();
-            const tournamentName = document.getElementById('histTournament').value.trim() || ('Algortako Goxua ' + modality + ' ' + year);
+            const tournamentName = document.getElementById('histTournament').value.trim() || ('Algortako Goxua ' + agModalityLabel(modality) + ' ' + year);
 
             if (!divisionName || !championName) return;
 
@@ -2746,10 +2779,10 @@
             const roleBtn = document.getElementById('roleToggleBtn');
             if (isAdmin) {
                 roleBtn.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-extrabold transition border shadow-sm bg-[#0e4a2f] hover:bg-fronton-700 text-white border-white/20';
-                roleBtn.innerHTML = '<span>&#128275;</span><span>' + escapeHtml(tr('adminMode')) + '</span>';
+                roleBtn.innerHTML = '<span>'+adminVisualIcon('shield')+'</span><span>' + escapeHtml(tr('adminMode')) + '</span>';
             } else {
                 roleBtn.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-extrabold transition border shadow-sm bg-amber-400 hover:bg-amber-300 text-slate-950 border-amber-300';
-                roleBtn.innerHTML = '<span>&#128065;</span><span>' + escapeHtml(tr('spectatorMode')) + '</span>';
+                roleBtn.innerHTML = '<span>'+adminVisualIcon('eye')+'</span><span>' + escapeHtml(tr('spectatorMode')) + '</span>';
             }
 
             document.getElementById('btnCopySpectatorLabel').textContent = tr('copySpectatorBtn');
@@ -2757,7 +2790,7 @@
 
             const specBanner = document.getElementById('spectatorBanner');
             specBanner.style.display = 'none';
-            document.getElementById('spectatorBannerText').innerHTML = '<span>&#128065;</span><span>' + tr('spectatorBanner') + '</span>';
+            document.getElementById('spectatorBannerText').innerHTML = '<span>'+adminVisualIcon('eye')+'</span><span>' + tr('spectatorBanner') + '</span>';
             document.getElementById('spectatorBannerBtn').textContent = tr('spectatorBannerBtn');
 
             const subHeader = document.getElementById('tournamentSubHeader');
@@ -2768,12 +2801,14 @@
 
                 // Renderizar logo rectangular adaptable centrado de esta competición
                 document.getElementById('innerTournamentLogoBox').innerHTML = renderTournamentLogoHtml(t);
+                const back=document.getElementById('agTournamentBack');if(back){back.innerHTML=adminVisualIcon('back')+' Itzuli';back.onclick=agBackFromTournament;}
+                const stage=document.getElementById('agTournamentStage');if(stage){stage.textContent=agTournamentState(t)==='active'?'':agLifecycleLabels[agTournamentState(t)];stage.hidden=agTournamentState(t)==='active';}
 
                 const quickUploadBtn = document.getElementById('quickUploadLogoBtn');
                 quickUploadBtn.classList.toggle('hidden', !isAdmin);
                 quickUploadBtn.classList.toggle('flex', isAdmin);
 
-                document.getElementById('innerTournamentTitle').textContent = t.name;
+                document.getElementById('innerTournamentTitle').textContent = agTournamentLabel(t);
                 document.getElementById('innerRulesText').textContent = ['Partidak ' + t.targetScore + ' tantora', 'Garaipena: ' + t.winPoints + ' puntu', 'Porrota: ' + t.lossPoints + ' puntu', 'Ez aurkeztua: 0 puntu'].join('\n');
 
                 document.getElementById('tabLblMatches').textContent = tr('tabMatches');
@@ -2801,72 +2836,22 @@
                 }
             }
 
-            syncStaticModalTranslations();
+            syncStaticModalTranslations();agPendingTop();
         }
 
         // ===================================================================
         // RENDER PORTADA / PÁGINA PRINCIPAL
         // ===================================================================
         function renderHomeMenu(container) {
-            const t = getActiveTournament();
-            const isAdmin = appState.isAdmin;
-
-            const selectorOptions = appState.tournaments.map(function(item) {
-                return '<option value="' + item.id + '" ' + (t && item.id === t.id ? 'selected' : '') + '>' +
-                    escapeHtml(item.name) + '</option>';
-            }).join('');
-
-            const orgLogoAdminControls = '';
-
-            container.innerHTML =
-                '<div class="max-w-md sm:max-w-lg w-full mx-auto space-y-3 py-2">' +
-                    // TARJETA 1: LOGOTIPO OFICIAL DE LA ORGANIZACIÓN
-                    '<div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm text-center">' +
-                        '<div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-white border border-slate-100 shadow-md p-3 flex items-center justify-center mb-3 overflow-hidden">' +
-                            renderOrgLogoHtml() +
-                        '</div>' +
-                        orgLogoAdminControls +
-                        '<span class="inline-block bg-[#d92b2b] text-white text-[10px] sm:text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full mb-2.5 shadow-sm">' +
-                            'ESKU PILOTA' +
-                        '</span>' +
-                        '<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-tight">' +
-                            escapeHtml(tr('orgName')) +
-                        '</h1>' +
-                    '</div>' +
-
-                    // TARJETA 2: SELECTOR DE CAMPEONATO + BOTÓN ENTRAR + CREAR NUEVO CAMPEONATO
-                    '<div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-4">' +
-                        '<div class="flex items-center justify-between gap-2">' +
-                            '<label for="homeTournamentSelect" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">' +
-                                escapeHtml(tr('selectTournamentLabel')) +
-                            '</label>' +
-                        '</div>' +
-
-                        '<div class="relative">' +
-                            '<select id="homeTournamentSelect" onchange="switchTournament(this.value)" ' +
-                                'class="w-full appearance-none bg-white hover:bg-slate-50 text-slate-900 text-sm sm:text-base font-extrabold rounded-2xl pl-4 pr-10 py-3.5 border-2 border-slate-300 focus:border-[#0a3622] focus:outline-none transition">' +
-                                selectorOptions +
-                            '</select>' +
-                            '<div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500">' +
-                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">' +
-                                    '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>' +
-                                '</svg>' +
-                            '</div>' +
-                        '</div>' +
-
-                        '<div class="flex gap-2 pt-0.5">' +
-                            '<button type="button" onclick="enterSelectedTournament()" ' +
-                                'class="flex-1 min-w-0 bg-[#d92b2b] hover:bg-colorado-700 active:scale-[0.99] text-white text-sm sm:text-base font-extrabold py-3 rounded-2xl shadow-sm transition">' +
-                                escapeHtml(tr('enterBtn')) +
-                            '</button>' +
-                            (isAdmin
-                                ? '<button type="button" onclick="openNewTournamentModal()" title="' + escapeHtml(tr('createTournamentBtn')) + '" aria-label="' + escapeHtml(tr('createTournamentBtn')) + '" ' +
-                                      'class="shrink-0 w-12 bg-slate-200 hover:bg-slate-300 text-slate-800 text-2xl font-black rounded-2xl transition">+</button>'
-                                : '') +
-                        '</div>' +
-
-                    '</div>' +
-                '</div>';
+            const t=agLiveTournament();
+            const enc=t?encodeURIComponent(t.id).replace(/'/g,'%27'):'';
+            const draft=appState.isAdmin?appState.tournaments.filter(x=>agTournamentState(x)==='draft'):[];
+            container.innerHTML='<section class="ag-home">'+
+                (appState.isAdmin?'<div class="ag-home-toolbar"><h2>Txapelketak</h2><button class="ag-home-plus" type="button" onclick="openNewTournamentModal()">'+adminVisualIcon('plus')+' Berria</button></div>':'')+
+                (t?'<div class="ag-home-card"><div class="ag-home-logo">'+renderTournamentLogoHtml(t)+'</div><h1 class="ag-home-title">'+escapeHtml(agTournamentLabel(t))+'</h1><p class="ag-home-year">'+escapeHtml(t.year||'')+'</p><button type="button" class="ag-home-enter" onclick="agOpenTournament(decodeURIComponent(\''+enc+'\'))">Sartu '+adminVisualIcon('arrow')+'</button></div>':
+                '<div class="ag-home-card"><div class="ag-home-logo">'+renderOrgLogoHtml()+'</div><p class="ag-home-title">Ez dago txapelketarik martxan.</p></div>')+
+                '<button type="button" class="ag-history-row" onclick="agOpenArchive()"><span class="ag-history-icon">'+adminVisualIcon('archive')+'</span><span class="ag-history-text"><strong>Txapelketen historikoa</strong></span>'+adminVisualIcon('chevron')+'</button>'+
+                (draft.length?'<h2 class="text-sm font-extrabold">Prestaketa</h2><div class="ag-history-list">'+draft.map(x=>agArchiveRow(x,'home')).join('')+'</div>':'')+'</section>';
         }
 
         // ===================================================================
@@ -2899,7 +2884,7 @@
             const adminFormHtml = isAdmin
                 ? '<div id="calendarAdminFormBox" class="bg-white rounded-2xl border ' + (editingItem ? 'border-amber-400 ring-2 ring-amber-100' : 'border-slate-200') + ' p-5 shadow-sm">' +
                       '<h2 class="font-extrabold text-base text-slate-900 mb-3.5 flex items-center gap-2">' +
-                          '<span class="text-[#d92b2b]">&#128197;</span> ' + escapeHtml(editingItem ? tr('calFormEditTitle') : tr('calFormTitle')) +
+                          '<span class="text-[#d92b2b]">'+adminVisualIcon('calendar')+'</span> ' + escapeHtml(editingItem ? tr('calFormEditTitle') : tr('calFormTitle')) +
                       '</h2>' +
                       datalistHtml +
                       '<form onsubmit="saveCalendarEvent(event)" class="space-y-3.5">' +
@@ -2957,7 +2942,7 @@
                   '</div>'
                 : '';
 
-            const sorted = (global ? appState.tournaments.flatMap(source => (source.calendar || []).map(ev => ({...ev, source}))) : calendarList.slice()).sort(function(a, b) {
+            const sorted = (global ? agVisibleTournaments().flatMap(source => (source.calendar || []).map(ev => ({...ev, source}))) : calendarList.slice()).sort(function(a, b) {
                 const keyA = (a.date || '') + ' ' + (a.time || '');
                 const keyB = (b.date || '') + ' ' + (b.time || '');
                 return keyA.localeCompare(keyB);
@@ -2997,7 +2982,7 @@
                                 '<div class="w-1 sm:w-[5px] h-14 bg-[#1674bd]"></div>' +
                                 '<div class="min-w-0 text-left text-sm sm:text-base font-semibold leading-snug break-words ' + (finished && Number(ev.score2) > Number(ev.score1) ? 'text-slate-950 font-extrabold' : 'text-slate-800') + '">' + rankedCalendarName(ev.p2Name,source) + '</div>' +
                             '</div>' +
-                            ((global || ev.stage || ev.court) ? '<div class="text-center text-[10px] text-slate-500 -mt-2 mb-2">' + escapeHtml([global ? source.name : '', ev.stage, ev.court].filter(Boolean).join(' · ')) + '</div>' : '') +
+                            ((global || ev.stage || ev.court) ? '<div class="text-center text-[10px] text-slate-500 -mt-2 mb-2">' + escapeHtml([global ? agTournamentLabel(source) : '', ev.stage, ev.court].filter(Boolean).join(' · ')) + '</div>' : '') +
                             adminActions + '</div>';
                     }).join('');
                     return '<section '+(global?'data-ag-calendar-day ':'')+'class="bg-white border border-slate-200 rounded-2xl px-3 sm:px-5 shadow-sm overflow-hidden">' +
@@ -3039,7 +3024,7 @@
                 ? '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">' +
                       '<div class="flex items-center justify-between gap-2 mb-4">' +
                           '<h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2">' +
-                              '<span class="text-[#0a3622]">&#128100;</span> ' + escapeHtml(isPair ? tr('addPair') : tr('addPelotari')) +
+                              '<span class="text-[#0a3622]">'+adminVisualIcon('user')+'</span> ' + escapeHtml(isPair ? tr('addPair') : tr('addPelotari')) +
                           '</h2>' +
                           '<button type="button" onclick="toggleBulkForm()" class="text-xs font-extrabold text-[#0a3622] underline hover:text-fronton-700">' +
                               escapeHtml(tr('pasteBulk')) +
@@ -3077,7 +3062,7 @@
                               '<input type="checkbox" id="inpSeed" class="w-4 h-4 mt-0.5 rounded accent-amber-500">' +
                               '<div>' +
                                   '<div class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-1">' +
-                                      '<span class="text-amber-500">&#9733;</span> ' + escapeHtml(tr('seedTitle')) +
+                                      '<span class="text-amber-500"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span> ' + escapeHtml(tr('seedTitle')) +
                                   '</div>' +
                                   '<p class="text-[11px] text-amber-800/90 mt-0.5 leading-snug">' + escapeHtml(tr('seedDesc')) + '</p>' +
                               '</div>' +
@@ -3101,8 +3086,8 @@
                           '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
                               '<span class="text-xs font-extrabold text-slate-400 w-5 text-right shrink-0">' + (idx + 1) + '.</span>' +
                               (isAdmin
-                                  ? '<button type="button" onclick="toggleSeed(\'' + p.id + '\')" class="text-lg leading-none transition ' + (p.seed ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400') + '">&#9733;</button>'
-                                  : (p.seed ? '<span class="text-amber-500 text-base leading-none">&#9733;</span>' : '')) +
+                                  ? '<button type="button" onclick="toggleSeed(\'' + p.id + '\')" class="text-lg leading-none transition ' + (p.seed ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400') + '"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></button>'
+                                  : (p.seed ? '<span class="text-amber-500 text-base leading-none"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span>' : '')) +
                               '<div class="min-w-0 flex-1">' +
                                   (isAdmin
                                       ? '<input type="text" value="' + escapeHtml(p.name) + '" onchange="updateParticipantName(\'' + p.id + '\', this.value)" class="w-full bg-transparent font-extrabold text-sm text-slate-900 focus:outline-none focus:bg-slate-50 rounded">'
@@ -3156,7 +3141,7 @@
                         ? '<div class="text-center py-4 text-xs text-slate-400">' + escapeHtml(tr('emptyGroup')) + '</div>'
                         : '<div class="space-y-1.5">' + grpMembers.map(function(p) {
                             return '<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 text-xs">' +
-                                '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
+                                '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span>' : '') + rankedName(p,t,true) + '</span>' +
                                 (isAdmin
                                     ? '<select onchange="assignParticipantGroup(\'' + p.id + '\', this.value)" class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 font-bold text-slate-600 shrink-0">' +
                                           '<option value="">' + escapeHtml(tr('noGroupOption')) + '</option>' +
@@ -3184,7 +3169,7 @@
                           '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
                           unassignedInDiv.map(function(p) {
                               return '<div data-quality-group="'+escapeHtml(p.id)+'" class="bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">' +
-                                  '<span class="font-bold truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
+                                  '<span class="font-bold truncate">' + (p.seed ? '<span class="text-amber-500 mr-1"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span>' : '') + rankedName(p,t,true) + '</span>' +
                                   '<select onchange="assignParticipantGroup(\'' + p.id + '\', this.value)" class="text-[11px] bg-slate-100 rounded px-1.5 py-0.5 font-bold text-[#0a3622]">' +
                                       '<option value="">' + escapeHtml(tr('chooseGroupOption')) + '</option>' +
                                       div.groups.map(function(gOpt) {
@@ -3234,7 +3219,7 @@
                       '<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">' +
                       t.participants.map(function(p) {
                           return '<div data-quality-division="'+escapeHtml(p.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">' +
-                              '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
+                              '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span>' : '') + rankedName(p,t,true) + '</span>' +
                               '<select onchange="assignParticipantDivision(\'' + p.id + '\', this.value)" class="text-[11px] bg-white border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-700 max-w-[140px]">' +
                                   '<option value="">' + escapeHtml(tr('noDivOption')) + '</option>' +
                                   t.divisions.map(function(d) {
@@ -3282,7 +3267,7 @@
                     return '<tr class="border-t border-slate-100 ' + (row.excluded ? 'bg-red-50/70 opacity-75' : (idx < 2 ? 'bg-fronton-50/50' : '')) + '">' +
                         '<td class="py-2 px-2.5 font-extrabold text-xs text-slate-500">' + (idx + 1) + '</td>' +
                         '<td class="py-2 px-2.5 font-bold text-xs sm:text-sm text-slate-900">' +
-                            (row.participant.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(row.participant,t,true) + (row.excluded ? '<span class="ml-1 text-[10px] text-red-700">' + (appState.lang === 'eu' ? 'KANPORATUA' : 'EXCLUIDO') + '</span>' : row.absences ? '<span class="ml-1 text-[10px] text-amber-700">' + row.absences + ' NP</span>' : '') +
+                            (row.participant.seed ? '<span class="text-amber-500 mr-1"><span class="ag-seed-icon">'+adminVisualIcon('star')+'</span></span>' : '') + rankedName(row.participant,t,true) + (row.excluded ? '<span class="ml-1 text-[10px] text-red-700">' + (appState.lang === 'eu' ? 'KANPORATUA' : 'EXCLUIDO') + '</span>' : row.absences ? '<span class="ml-1 text-[10px] text-amber-700">' + row.absences + ' NP</span>' : '') +
                         '</td>' +
                         '<td class="py-2 px-1.5 text-center text-xs font-semibold text-slate-600">' + row.pj + '</td>' +
                         '<td class="py-2 px-1.5 text-center text-xs font-bold text-fronton-700">' + row.pg + '</td>' +
@@ -3378,7 +3363,7 @@
             if (!bracket) {
                 playoffSectionHtml =
                     '<div id="playoffSectionAnchor" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center shadow-sm">' +
-                        '<div class="w-12 h-12 rounded-2xl bg-fronton-100 text-[#0a3622] flex items-center justify-center mx-auto mb-3 text-xl">&#127942;</div>' +
+                        '<div class="w-12 h-12 rounded-2xl bg-fronton-100 text-[#0a3622] flex items-center justify-center mx-auto mb-3 text-xl">'+adminVisualIcon('trophy')+'</div>' +
                         '<h3 class="font-extrabold text-base sm:text-lg text-slate-900 mb-1.5">' + escapeHtml(tr('playoffTitle')) + ' · ' + escapeHtml(activeDiv.name) + '</h3>' +
                         '<p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto mb-5">' +
                             (isAdmin ? tr('playoffEmptyAdmin') : tr('playoffEmptyPublic')) +
@@ -3400,7 +3385,7 @@
                 const championBannerHtml = championName
                     ? '<div data-quality-archive="'+escapeHtml(activeDiv.id)+'" class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">' +
                           '<div class="flex items-center gap-3.5">' +
-                              '<span class="text-3xl">&#127942;</span>' +
+                              '<span class="text-3xl">'+adminVisualIcon('trophy')+'</span>' +
                               '<div>' +
                                   '<div class="text-[11px] font-black uppercase tracking-widest text-amber-950">' + escapeHtml(tr('championLabel')) + ' · ' + escapeHtml(activeDiv.name) + '</div>' +
                                   '<div class="text-xl sm:text-2xl font-black tracking-tight">' + escapeHtml(championName) + '</div>' +
@@ -3409,7 +3394,7 @@
                           (isAdmin
                               ? '<button type="button" onclick="archiveChampionToHistory(\'' + activeDiv.id + '\')" ' +
                                     'class="bg-[#062215] hover:bg-[#0a3622] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">' +
-                                    '<span>&#128218;</span><span>' + escapeHtml(tr('archiveChampBtn')) + '</span>' +
+                                    '<span>'+adminVisualIcon('archive')+'</span><span>' + escapeHtml(tr('archiveChampBtn')) + '</span>' +
                                 '</button>'
                               : '<span class="text-xs font-extrabold bg-black/10 px-3 py-1 rounded-full">' + escapeHtml(tr('championLabel')) + '</span>') +
                       '</div>'
@@ -3571,7 +3556,7 @@
             const mod = modalities.includes(appState.historyModalityFilter) ? appState.historyModalityFilter : (t && modalities.includes(t.modality) ? t.modality : '3 Muga');
             const category = categories.includes(appState.historyCategoryFilter) ? appState.historyCategoryFilter : '1. Maila';
             const modButtons = modalities.map(function(m) {
-                return '<button type="button" onclick="setHistoryFilter(\'' + m + '\')" class="w-full min-w-0 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (mod === m ? 'bg-[#0a3622] text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50') + '">' + escapeHtml(m) + '</button>';
+                return '<button type="button" onclick="setHistoryFilter(\'' + m + '\')" class="w-full min-w-0 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (mod === m ? 'bg-[#0a3622] text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50') + '">' + escapeHtml(agModalityLabel(m)) + '</button>';
             }).join('');
             const categoryButtons = categories.map(function(c) {
                 return '<button type="button" onclick="setHistoryCategory(\'' + c + '\')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition ' + (category === c ? 'bg-[#b62e32] text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50') + '">' + escapeHtml(c) + '</button>';
@@ -3591,7 +3576,7 @@
             const manualForm = isAdmin ? '<details class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer font-extrabold text-sm text-[#0a3622]">+ ' + escapeHtml(tr('addHistoryTitle')) + '</summary>' +
                 '<form onsubmit="addManualHistoryEntry(event)" class="space-y-3 mt-4">' +
                 '<div class="grid grid-cols-2 gap-3"><label class="text-xs font-bold">' + escapeHtml(tr('histYearLabel')) + '<input id="histYear" type="number" min="1900" max="2100" required value="' + ((t && t.year) || new Date().getFullYear()) + '" class="mt-1 w-full border rounded-lg px-3 py-2"></label>' +
-                '<label class="text-xs font-bold">' + escapeHtml(tr('histModalityLabel')) + '<select id="histModality" class="mt-1 w-full border rounded-lg px-3 py-2 bg-white">' + modalities.map(function(m){return '<option value="' + m + '" ' + (m === mod ? 'selected' : '') + '>' + m + '</option>';}).join('') + '</select></label></div>' +
+                '<label class="text-xs font-bold">' + escapeHtml(tr('histModalityLabel')) + '<select id="histModality" class="mt-1 w-full border rounded-lg px-3 py-2 bg-white">' + modalities.map(function(m){return '<option value="' + m + '" ' + (m === mod ? 'selected' : '') + '>' + agModalityLabel(m) + '</option>';}).join('') + '</select></label></div>' +
                 '<label class="block text-xs font-bold">' + (eu ? 'Maila *' : 'Categoría *') + '<select id="histDivision" class="mt-1 w-full border rounded-lg px-3 py-2 bg-white">' + categories.map(function(c){return '<option value="' + c + '" ' + (c === category ? 'selected' : '') + '>' + c + '</option>';}).join('') + '</select></label>' +
                 '<label class="block text-xs font-bold">' + escapeHtml(tr('histChampLabel')) + '<input id="histChampion" type="text" required placeholder="' + escapeHtml(tr('histChampPlaceholder')) + '" class="mt-1 w-full border rounded-lg px-3 py-2"></label>' +
                 '<label class="block text-xs font-bold">' + (eu ? 'Txapeldunordea(k) (aukerakoa)' : 'Subcampeón/es (opcional)') + '<input id="histRunner" type="text" class="mt-1 w-full border rounded-lg px-3 py-2"></label>' +
@@ -3600,7 +3585,7 @@
             container.innerHTML = '<div class="w-full min-w-0 max-w-3xl mx-auto space-y-4">' +
                 '<div class="bg-[#0a3622] text-white rounded-2xl p-6 text-center shadow-sm"><h2 class="font-black tracking-widest text-2xl">TXAPELDUNAK</h2>' + globalSectionLogoControls('history') + '</div>' +
                 '<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"><div class="text-xs uppercase tracking-wider font-black text-slate-500">' + (eu ? 'Modalitatea' : 'Modalidad') + '</div><div class="grid grid-cols-3 gap-2 w-full">' + modButtons + '</div><div class="text-xs uppercase tracking-wider font-black text-slate-500 pt-2">' + (eu ? 'Maila' : 'Categoría') + '</div><div class="flex flex-wrap gap-2">' + categoryButtons + '</div></div>' +
-                '<div class="w-full min-w-0 rounded-2xl border-[3px] border-[#23543e] bg-[#f8f6ec] shadow-sm p-3 sm:p-6"><div class="border border-[#a2b5a0] p-4 sm:p-6"><div class="text-center border-b border-[#b6c4b2] pb-4 mb-2"><h3 class="font-black text-[#b62e32] text-xl sm:text-2xl tracking-wide">' + escapeHtml(mod.toUpperCase()) + '</h3><p class="font-black text-[#23543e] text-sm mt-1">' + escapeHtml(category) + ' · TXAPELDUNAK</p></div>' +
+                '<div class="w-full min-w-0 rounded-2xl border-[3px] border-[#23543e] bg-[#f8f6ec] shadow-sm p-3 sm:p-6"><div class="border border-[#a2b5a0] p-4 sm:p-6"><div class="text-center border-b border-[#b6c4b2] pb-4 mb-2"><h3 class="font-black text-[#b62e32] text-xl sm:text-2xl tracking-wide">' + escapeHtml(agModalityLabel(mod).toUpperCase()) + '</h3><p class="font-black text-[#23543e] text-sm mt-1">' + escapeHtml(category) + ' · TXAPELDUNAK</p></div>' +
                 '<div class="grid grid-cols-[2.6rem_minmax(0,1fr)_minmax(0,0.9fr)] gap-x-2 sm:gap-x-4 py-2 border-b-2 border-[#23543e] text-xs font-black"><span class="text-[#b62e32] min-w-0">' + (eu ? 'URTEA' : 'AÑO') + '</span><span class="text-[#23543e] min-w-0">TXAPELDUNA</span><span class="text-[#687d6d] min-w-0 text-[9px] sm:text-xs break-words">TXAPELDUNORDEA</span></div>' + rows +
                 '<p class="text-center text-[#6d806f] text-[11px] mt-5">' + entries.length + ' ' + (eu ? 'edizio' : (entries.length === 1 ? 'edición' : 'ediciones')) + '</p></div></div>' + manualForm + '</div>';
         }
@@ -3751,9 +3736,9 @@
             const fmt=n=>Number(n).toLocaleString(eu?'eu-ES':'es-ES',{maximumFractionDigits:2});
             const makeSelect=(id,kind,value,options)=>'<select id="'+id+'" onchange="setRankingFilter(\''+kind+'\',this.value)" class="mt-1 block w-full min-w-0 border border-slate-200 bg-white rounded-xl p-2.5 text-sm font-bold text-slate-800">'+options.map(([v,label])=>'<option value="'+escapeHtml(v)+'" '+(value===v?'selected':'')+'>'+escapeHtml(label)+'</option>').join('')+'</select>';
             const genderOptions=[['all',eu?'Guztiak':'Todos'],['male',eu?'Gizonak':'Hombres'],['female',eu?'Emakumeak':'Mujeres']];
-            const modalityOptions=[['all',eu?'Modalitate guztiak':'Todas las modalidades'],['3 Muga','3 Muga'],['Banakakoa','Banakakoa'],['Binakakoa','Binakakoa']];
+            const modalityOptions=[['all',eu?'Modalitate guztiak':'Todas las modalidades'],['3 Muga','3 Muga'],['Banakakoa','Pilpira'],['Binakakoa','Binakakoa']];
             const categoryOptions=RANKING_CATEGORIES.map(c=>[c,c==='General'?(eu?'Maila guztiak':'Todas las divisiones'):c]);
-            const filterBox='<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"><div class="flex justify-between items-center gap-2"><h3 class="font-extrabold text-slate-800">⚙ '+(eu?'Sailkapen-iragazkiak':'Filtros de clasificación')+'</h3><button type="button" onclick="resetRankingFilters()" class="text-xs font-extrabold text-[#0a3622] underline">'+(eu?'Garbitu':'Limpiar filtros')+'</button></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">'+
+            const filterBox='<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"><div class="flex justify-between items-center gap-2"><h3 class="font-extrabold text-slate-800 flex items-center gap-2">'+adminVisualIcon('settings')+' '+(eu?'Sailkapen-iragazkiak':'Filtros de clasificación')+'</h3><button type="button" onclick="resetRankingFilters()" class="text-xs font-extrabold text-[#0a3622] underline">'+(eu?'Garbitu':'Limpiar filtros')+'</button></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">'+
                 '<label class="text-xs font-bold text-slate-600">1. '+(eu?'Sexua':'Sexo')+makeSelect('rkFilterGender','gender',gender,genderOptions)+'</label>'+
                 '<label class="text-xs font-bold text-slate-600">2. '+(eu?'Modalitatea':'Modalidad')+makeSelect('rkFilterModality','modality',modality,modalityOptions)+'</label>'+
                 '<label class="text-xs font-bold text-slate-600">3. '+(eu?'Maila':'División')+makeSelect('rkFilterCategory','category',category,categoryOptions)+'</label></div></div>';
@@ -3764,14 +3749,14 @@
               '<label class="text-xs font-bold">'+(eu?'Pilotaria':'Pelotari')+' *<input id="rkName" required maxlength="100" class="mt-1 block w-full border rounded-lg p-2" placeholder="Ander"></label>'+
               '<label class="text-xs font-bold">'+(eu?'Urtea':'Año')+' *<input id="rkYear" type="number" required min="1900" max="2100" value="'+((t&&t.year)||new Date().getFullYear())+'" class="mt-1 block w-full border rounded-lg p-2"></label>'+
               '<label class="text-xs font-bold">'+(eu?'Sexua':'Sexo')+' *<select id="rkGender" class="mt-1 block w-full border rounded-lg p-2 bg-white"><option value="male">'+(eu?'Gizona':'Hombre')+'</option><option value="female" '+(category==='Emakumezkoak'?'selected':'')+'>'+(eu?'Emakumea':'Mujer')+'</option></select></label>'+
-              '<label class="text-xs font-bold">'+(eu?'Modalitatea':'Modalidad')+' *<select id="rkModality" class="mt-1 block w-full border rounded-lg p-2 bg-white">'+['3 Muga','Banakakoa','Binakakoa'].map(m=>'<option>'+m+'</option>').join('')+'</select></label>'+
+              '<label class="text-xs font-bold">'+(eu?'Modalitatea':'Modalidad')+' *<select id="rkModality" class="mt-1 block w-full border rounded-lg p-2 bg-white">'+['3 Muga','Banakakoa','Binakakoa'].map(m=>'<option value="'+m+'">'+agModalityLabel(m)+'</option>').join('')+'</select></label>'+
               '<label class="text-xs font-bold">'+(eu?'Maila':'División')+' *<select id="rkCategory" class="mt-1 block w-full border rounded-lg p-2 bg-white">'+RANKING_CATEGORIES.slice(1).map(c=>'<option '+(category===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'+
               '<label class="text-xs font-bold">'+(eu?'Txapelketa / Edizioa':'Campeonato / Edición')+' *<input id="rkTournament" required value="'+escapeHtml(t?t.name:'')+'" class="mt-1 block w-full border rounded-lg p-2"></label>'+
               '<label class="text-xs font-bold">'+(eu?'Puntuak':'Puntos')+' *<input id="rkPoints" required type="number" min="0" step="0.5" class="mt-1 block w-full border rounded-lg p-2" placeholder="17"></label>'+
               '<button type="submit" class="sm:col-span-2 bg-[#0a3622] text-white font-extrabold rounded-xl p-3">'+(eu?'Gorde puntuazioa':'Guardar puntuación')+'</button></form></details>':'';
             const awardTournament=appState.tournaments.find(x=>x.id===appState.rankingAwardTournamentId)||t;
-            const awards=admin&&awardTournament?awardTournament.divisions.filter(d=>awardTournament.playoffs&&awardTournament.playoffs[d.id]).map(d=>'<button onclick="awardRankingFromPlayoffs(\''+d.id+'\',\''+awardTournament.id+'\')" class="text-left text-xs font-extrabold bg-[#e9f5ed] border border-[#a6c8b1] text-[#0a3622] px-3 py-2 rounded-xl">🏆 '+escapeHtml(d.name)+'</button>').join(''):'';
-            const awardSelector=admin?'<label class="block text-xs font-bold mb-3">'+(eu?'Txapelketa':'Campeonato')+'<select onchange="appState.rankingAwardTournamentId=this.value;renderApp()" class="mt-1 w-full border rounded-lg p-2 bg-white">'+appState.tournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(awardTournament&&x.id===awardTournament.id?'selected':'')+'>'+escapeHtml(x.name)+'</option>').join('')+'</select></label>':'';
+            const awards=admin&&awardTournament?awardTournament.divisions.filter(d=>awardTournament.playoffs&&awardTournament.playoffs[d.id]).map(d=>'<button onclick="awardRankingFromPlayoffs(\''+d.id+'\',\''+awardTournament.id+'\')" class="text-left text-xs font-extrabold bg-[#e9f5ed] border border-[#a6c8b1] text-[#0a3622] px-3 py-2 rounded-xl"><span class="ag-icon-inline">'+adminVisualIcon('trophy')+'</span> '+escapeHtml(d.name)+'</button>').join(''):'';
+            const awardSelector=admin?'<label class="block text-xs font-bold mb-3">'+(eu?'Txapelketa':'Campeonato')+'<select onchange="appState.rankingAwardTournamentId=this.value;renderApp()" class="mt-1 w-full border rounded-lg p-2 bg-white">'+appState.tournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(awardTournament&&x.id===awardTournament.id?'selected':'')+'>'+escapeHtml(agTournamentLabel(x))+'</option>').join('')+'</select></label>':'';
             const heading=(gender==='all'&&modality==='all'&&category==='General')?(eu?'Sailkapen orokorra':'General histórica'):(eu?'Sailkapen iragazia':'Clasificación filtrada');
             container.innerHTML='<div class="w-full max-w-3xl mx-auto space-y-4"><div class="bg-[#0a3622] rounded-2xl p-6 text-center text-white"><h2 class="text-2xl font-black tracking-widest">SAILKAPEN OROKORRA</h2></div>'+filterBox+
               '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><div class="p-4 font-extrabold">'+heading+' <span class="text-xs font-medium text-slate-500">· '+rows.length+' '+(eu?'pilotari':'pelotaris')+'</span></div><div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="p-3">#</th><th class="p-3">'+(eu?'Pilotaria':'Pelotari')+'</th><th class="p-3 text-center">'+(eu?'Edizioak':'Ediciones')+'</th><th class="p-3 text-right">'+(eu?'Puntuak':'Puntos')+'</th></tr></thead><tbody>'+(tableRows||'<tr><td colspan="4" class="p-8 text-center text-sm text-slate-500">'+(eu?'Ez dago puntuaziorik iragazki hauekin.':'No hay puntuaciones con estos filtros.')+'</td></tr>')+'</tbody></table></div></div>'+
@@ -3799,17 +3784,18 @@
         }
 
         function agendaSelector(t) {
-            return '<label class="block mb-3 font-bold">Txapelketa<select class="block w-full border rounded-xl p-3 mt-1" onchange="chooseAgendaTournament(this.value)">'+appState.tournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(x.id===t.id?'selected':'')+'>'+escapeHtml(x.name)+'</option>').join('')+'</select></label>';
+            return '<label class="block mb-3 font-bold">Txapelketa<select class="block w-full border rounded-xl p-3 mt-1" onchange="chooseAgendaTournament(this.value)">'+appState.tournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(x.id===t.id?'selected':'')+'>'+escapeHtml(agTournamentLabel(x))+'</option>').join('')+'</select></label>';
         }
         function chooseAgendaTournament(id) { if(!appState.isAdmin)return; appState.activeTournamentId=id; editingCalendarId=null; renderApp(); document.getElementById('calendarFormWrapper')?.classList.remove('hidden'); }
         function startAgendaEdit(tid,id) { if(!appState.isAdmin)return; appState.activeTournamentId=decodeURIComponent(tid); startEditCalendarEvent(decodeURIComponent(id)); }
         function deleteAgendaEvent(tid,id) { if(!appState.isAdmin)return; if(!confirm('Partida ezabatu nahi duzu?'))return; appState.activeTournamentId=decodeURIComponent(tid); deleteCalendarEvent(decodeURIComponent(id)); }
         function renderOilartegiaHub(container) {
-            container.innerHTML='<div class="ag-oilartegia-hub mx-auto space-y-4"><div class="bg-[#0a3622] rounded-2xl p-4 sm:p-6 text-center text-white"><div class="w-full max-w-[320px] h-40 sm:h-48 bg-white rounded-2xl mx-auto p-2 flex items-center justify-center overflow-hidden">'+globalSectionLogo('ranking')+'</div>'+globalSectionLogoControls('ranking')+'</div>'+[['ranking','Sailkapen Orokorra','▥'],['history','Palmaresa','🏅'],['players','Pilotariak','👤']].map(x=>'<button class="w-full bg-white border border-slate-200 rounded-2xl p-6 text-left font-black text-lg text-[#0a3622] flex items-center gap-4 shadow-sm" onclick="openGlobalSection(\''+x[0]+'\')"><span aria-hidden="true">'+x[2]+'</span><span class="flex-1">'+x[1]+'</span><span>›</span></button>').join('')+'</div>';
+            container.innerHTML='<div class="ag-oilartegia-hub mx-auto space-y-4"><div class="bg-[#0a3622] rounded-2xl p-4 sm:p-6 text-center text-white"><div class="w-full max-w-[320px] h-40 sm:h-48 bg-white rounded-2xl mx-auto p-2 flex items-center justify-center overflow-hidden">'+globalSectionLogo('ranking')+'</div>'+globalSectionLogoControls('ranking')+'</div>'+[['ranking','Sailkapen Orokorra','ranking'],['history','Palmaresa','medal'],['players','Pilotariak','users']].map(x=>'<button class="w-full bg-white border border-slate-200 rounded-2xl p-6 text-left font-black text-lg text-[#0a3622] flex items-center gap-4 shadow-sm" onclick="openGlobalSection(\''+x[0]+'\')"><span class="ag-hub-icon">'+adminVisualIcon(x[2])+'</span><span class="flex-1">'+x[1]+'</span>'+adminVisualIcon('chevron')+'</button>').join('')+'</div>';
         }
         function renderApp() {
             appState.lang = 'eu'; document.documentElement.lang = 'eu';
             if (!tournamentTabsForRole().includes(appState.activeTab)) appState.activeTab = 'matches';
+            if(appState.currentView==='tournament'&&!agVisibleTournaments().some(x=>x.id===appState.activeTournamentId))appState.currentView='home';
             renderTopBar();
             const t = getActiveTournament();
             const container = document.getElementById('appContent');
@@ -3824,6 +3810,8 @@
                 agpRenderPublic(container);
             } else if (appState.currentView === 'agenda') {
                 if(t) renderCalendarTab(t,container,true); else container.innerHTML='<p class="text-center p-6">Ez dago txapelketarik.</p>';
+            } else if (appState.currentView === 'archive') {
+                renderTournamentArchive(container);
             } else if (appState.currentView === 'hub') {
                 renderOilartegiaHub(container);
             } else if (appState.currentView === 'players') {
@@ -4031,9 +4019,10 @@ function spectatorToggle(){if(spectator){spectator=false;appState.isAdmin=true;a
 const adminOriginal=renderAdminPage;
 const adminVisualIcons={"alert": "<path d=\"M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/><path d=\"M12 9v4m0 4h.01\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "trophy": "<path d=\"M8 21h8m-4-4v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "ranking": "<path d=\"M3 21h18M5 21V12h4v9m2 0V3h4v18m2 0v-6h4v6\"/>", "stats": "<path d=\"M21 12a9 9 0 1 1-9-9v9Z\"/><path d=\"M16 3.5A9 9 0 0 1 20.5 8H16Z\"/>", "history": "<path d=\"M3 12a9 9 0 1 1 3 6.7M3 4v8h8m1-5v5l4 2\"/>", "backup": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/>", "settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m9 3-1 3-3 1-2 4 2 2v4l4 3 3-1 3 1 4-3v-4l2-2-2-4-3-1-1-3Z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m9 10 6-3m-6 7 6 3\"/>", "logout": "<path d=\"M10 3H4v18h6m4-14 5 5-5 5m-6-5h11\"/>"};
 Object.assign(adminVisualIcons,{shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',edit:'<path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/>',merge:'<path d="M6 3v5c0 4 12 4 12 8v5M18 3v5c0 4-12 4-12 8v5M14 17l4 4 4-4"/>'});
+Object.assign(adminVisualIcons,{archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v12h14V9M9 13h6"/>',chevron:'<path d="m9 18 6-6-6-6"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="m8 5 12 7-12 7Z"/>',medal:'<circle cx="12" cy="15" r="6"/><path d="m8 10-4-7h6l2 5 2-5h6l-4 7m-6 5 1 1 2-2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>'});
 adminVisualIcons.import='<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>';
 function adminVisualIcon(k){return `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${adminVisualIcons[k]||""}</svg>`;}
-function adminDashboard(c){if(!appState.isAdmin){if(spectator){c.innerHTML='<button class="bg-green-900 text-white p-4 rounded-xl" onclick="spectatorToggle()">Administraziora itzuli</button>';return;}return adminOriginal(c);}if(adminSection==='imports'){renderImportPage(c);return;}if(adminSection==='proposals'){agpRenderAdmin(c);return;}let btn=(label,action)=>`<button class="bg-white border rounded-xl p-4 text-left font-bold text-[#0a3622] shadow-sm" onclick="${action}">${label}</button>`;let head=`<div class="ag-admin-top"><h1 class="text-2xl font-black text-[#0a3622]">Administrazioa</h1><div><button title="Esteka partekatu" aria-label="Esteka partekatu" onclick="copySpectatorLink()">${adminVisualIcon('share')}</button><button title="Saioa itxi" aria-label="Saioa itxi" class="ag-admin-logout" onclick="handleRoleToggle()">${adminVisualIcon('logout')}</button></div></div>`;let body='';if(!adminSection){const tile=(k,label,desc,action)=>`<button class="ag-admin-row" onclick="${action}"><span class="ag-admin-icon">${adminVisualIcon(k)}</span><span class="ag-admin-row-text"><strong>${label}</strong><small>${desc}</small></span><b aria-hidden="true">›</b></button>`;const issues=warnings(),count=issues.length,errors=issues.filter(x=>x.severity==='error').length;const metric=(k,n,label)=>`<div>${adminVisualIcon(k)}<strong>${n}</strong><small>${label}</small></div>`;body=`<div class="ag-admin-metrics">${metric('trophy',appState.tournaments.length,'Txapelketak')}${metric('users',registry().length,'Pilotariak')}${metric('calendar',appState.tournaments.reduce((n,t)=>n+(t.matches||[]).length,0),'Partidak')}</div><div class="ag-admin-menu">${tile(count?'alert':'shield','Abisuak eta akatsak',count?(errors+' akats · '+(count-errors)+' abisu'):'Ez dago abisurik',"adminGo('warnings')")}${tile('users','Pilotariak',registry().length+' pilotari',"adminGo('players')")}${tile('import','Inportazioak','CSV · Google Sheets',"adminGo('imports')")}${tile('calendar','Partiduen proposamenak','Eskaerak eta ordutegiak',"agpAdminOpen()")}${tile('history','Aldaketen historia','Egindako aldaketak',"adminGo('audit')")}${tile('settings','Ezarpenak','Konfigurazioa eta babeskopiak','openSettingsModal()')}</div><button class="ag-admin-view" onclick="spectatorToggle()">${adminVisualIcon('eye')} Ikusle modua</button>`;}else{body=btn('‹ Itzuli',"adminGo('')");if(adminSection==='players'||adminSection==='stats'){head=`<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" title="Itzuli" onclick="adminGo('')">${adminVisualIcon('back')}</button><h1>Pilotariak</h1><button class="ag-player-new" onclick="playerEdit()">+ Berria</button></div>`;body=`<div class="ag-player-search">${adminVisualIcon('search')}<input aria-label="Bilatu pilotaria" placeholder="Bilatu pilotaria..." oninput="document.querySelectorAll('[data-player-search]').forEach(x=>x.hidden=!x.dataset.playerSearch.includes(rankingKey(this.value)))"></div><p class="ag-player-count">${registry().length} pilotari · A–Z</p><div class="ag-player-list">`+registry().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div data-quality-player="${escapeHtml(p.id)}" data-player-search="${escapeHtml(rankingKey([p.name,...p.aliases].join(' ')))}" class="ag-player-row"><span class="ag-player-avatar">${escapeHtml(p.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span><div class="ag-player-info"><strong>${escapeHtml(p.name)}</strong><small>${rankingEntries().filter(e=>e.playerId===p.id).reduce((n,e)=>n+Number(e.points||0),0)} puntu${p.aliases.length?' · '+escapeHtml(p.aliases.join(', ')):''}</small></div><button class="ag-player-action" title="Editatu" aria-label="Editatu ${escapeHtml(p.name)}" onclick="playerEdit('${p.id}')">${adminVisualIcon('edit')}</button><button class="ag-player-action" title="Bateratu" aria-label="Bateratu ${escapeHtml(p.name)}" onclick="playerMerge('${p.id}')">${adminVisualIcon('merge')}</button></div>`).join('')+'</div>';}if(adminSection==='warnings'){head='<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" onclick="qualityBack()">'+adminVisualIcon('back')+'</button><h1>Abisuak eta akatsak</h1><span></span></div>';body=renderQualityPage();}if(adminSection==='audit')body+=renderAuditHistory();}c.innerHTML='<section class="max-w-3xl mx-auto space-y-3">'+head+body+'</section>';if(adminSection==='warnings')bindQualityPage(c);}
+function adminDashboard(c){if(!appState.isAdmin){if(spectator){c.innerHTML='<button class="bg-green-900 text-white p-4 rounded-xl" onclick="spectatorToggle()">Administraziora itzuli</button>';return;}return adminOriginal(c);}if(adminSection==='imports'){renderImportPage(c);return;}if(adminSection==='proposals'){agpRenderAdmin(c);return;}let btn=(label,action)=>`<button class="bg-white border rounded-xl p-4 text-left font-bold text-[#0a3622] shadow-sm" onclick="${action}">${label}</button>`;let head=`<div class="ag-admin-top"><h1 class="text-2xl font-black text-[#0a3622]">Administrazioa</h1><div><button title="Esteka partekatu" aria-label="Esteka partekatu" onclick="copySpectatorLink()">${adminVisualIcon('share')}</button><button title="Saioa itxi" aria-label="Saioa itxi" class="ag-admin-logout" onclick="handleRoleToggle()">${adminVisualIcon('logout')}</button></div></div>`;let body='';if(!adminSection){const tile=(k,label,desc,action)=>`<button class="ag-admin-row" onclick="${action}"><span class="ag-admin-icon">${adminVisualIcon(k)}</span><span class="ag-admin-row-text"><strong>${label}</strong><small>${desc}</small></span><b aria-hidden="true">›</b></button>`;const issues=warnings(),count=issues.length,errors=issues.filter(x=>x.severity==='error').length;const metric=(k,n,label)=>`<div>${adminVisualIcon(k)}<strong>${n}</strong><small>${label}</small></div>`;body=`<div class="ag-admin-metrics">${metric('trophy',appState.tournaments.length,'Txapelketak')}${metric('users',registry().length,'Pilotariak')}${metric('calendar',appState.tournaments.reduce((n,t)=>n+(t.matches||[]).length,0),'Partidak')}</div><div class="ag-admin-menu">${tile(count?'alert':'shield','Abisuak eta akatsak',count?(errors+' akats · '+(count-errors)+' abisu'):'Ez dago abisurik',"adminGo('warnings')")}${tile('users','Pilotariak',registry().length+' pilotari',"adminGo('players')")}${tile('import','Inportazioak','CSV · Google Sheets',"adminGo('imports')")}${tile('calendar','Partiduen proposamenak','<span id="agPendingDescription">'+(agPendingCount?agPendingCount+' eskaera onartzeke':'Eskaerak eta ordutegiak')+'</span>',"agpAdminOpen()")}${tile('history','Aldaketen historia','Egindako aldaketak',"adminGo('audit')")}${tile('settings','Ezarpenak','Konfigurazioa eta babeskopiak','openSettingsModal()')}</div><button class="ag-admin-view" onclick="spectatorToggle()">${adminVisualIcon('eye')} Ikusle modua</button>`;}else{body=btn('‹ Itzuli',"adminGo('')");if(adminSection==='players'||adminSection==='stats'){head=`<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" title="Itzuli" onclick="adminGo('')">${adminVisualIcon('back')}</button><h1>Pilotariak</h1><button class="ag-player-new" onclick="playerEdit()">+ Berria</button></div>`;body=`<div class="ag-player-search">${adminVisualIcon('search')}<input aria-label="Bilatu pilotaria" placeholder="Bilatu pilotaria..." oninput="document.querySelectorAll('[data-player-search]').forEach(x=>x.hidden=!x.dataset.playerSearch.includes(rankingKey(this.value)))"></div><p class="ag-player-count">${registry().length} pilotari · A–Z</p><div class="ag-player-list">`+registry().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div data-quality-player="${escapeHtml(p.id)}" data-player-search="${escapeHtml(rankingKey([p.name,...p.aliases].join(' ')))}" class="ag-player-row"><span class="ag-player-avatar">${escapeHtml(p.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span><div class="ag-player-info"><strong>${escapeHtml(p.name)}</strong><small>${rankingEntries().filter(e=>e.playerId===p.id).reduce((n,e)=>n+Number(e.points||0),0)} puntu${p.aliases.length?' · '+escapeHtml(p.aliases.join(', ')):''}</small></div><button class="ag-player-action" title="Editatu" aria-label="Editatu ${escapeHtml(p.name)}" onclick="playerEdit('${p.id}')">${adminVisualIcon('edit')}</button><button class="ag-player-action" title="Bateratu" aria-label="Bateratu ${escapeHtml(p.name)}" onclick="playerMerge('${p.id}')">${adminVisualIcon('merge')}</button></div>`).join('')+'</div>';}if(adminSection==='warnings'){head='<div class="ag-player-head"><button class="ag-player-action" aria-label="Itzuli" onclick="qualityBack()">'+adminVisualIcon('back')+'</button><h1>Abisuak eta akatsak</h1><span></span></div>';body=renderQualityPage();}if(adminSection==='audit')body+=renderAuditHistory();}c.innerHTML='<section class="max-w-3xl mx-auto space-y-3">'+head+body+'</section>';if(adminSection==='warnings')bindQualityPage(c);}
 function renderAuditHistory(){
  const esc=v=>escapeHtml(String(v??''));
  const entries=[];
@@ -4056,6 +4045,7 @@ function renderAuditHistory(){
     for(const key of ['participants','matches','calendar']){const old=new Map((b[key]||[]).map(x=>[x.id,x])),next=new Map((d[key]||[]).map(x=>[x.id,x]));for(const id of new Set([...old.keys(),...next.keys()])){const x=old.get(id),y=next.get(id);if(JSON.stringify(x)===JSON.stringify(y))continue;const z=y||x;if(key==='participants'){if(!x||!y)add(date,'tournaments',y?'Izen-emate berria':'Izen-ematea ezabatuta',t.name+' · '+z.name);else if(x.name!==y.name)add(date,'tournaments','Partaidea eguneratuta',x.name+' → '+y.name);}else if(key==='matches'){const score=m=>m?(m.score1??'—')+'–'+(m.score2??'—'):'—';if(x&&y&&(score(x)!==score(y)||x.noShowSide!==y.noShowSide))add(date,'tournaments','Emaitza aldatuta',t.name+' · '+name(z.p1Id)+' / '+name(z.p2Id)+' · '+score(x)+' → '+score(y));}else{add(date,'tournaments','Egutegia eguneratuta',t.name+' · '+[x?.date,x?.time].filter(Boolean).join(' ')+' → '+[y?.date,y?.time].filter(Boolean).join(' '));}}}
     for(const [k,label] of [['name','Izena'],['year','Urtea'],['targetScore','Tantoak'],['winPoints','Garaipeneko puntuak'],['lossPoints','Porroteko puntuak']])if(b[k]!==d[k])add(date,'tournaments',label+' aldatuta',t.name+' · '+b[k]+' → '+d[k]);
     if(b.customLogo!==d.customLogo)add(date,'tournaments','Logoa aldatuta',t.name);
+    if(b.lifecycle!==d.lifecycle)add(date,'tournaments','Egoera aldatuta',agTournamentLabel(t)+' · '+(agLifecycleLabels[b.lifecycle]||'Egoera zehaztu gabe')+' → '+(agLifecycleLabels[d.lifecycle]||'Egoera zehaztu gabe'));
     if(entries.length===count)add(date,'tournaments','Txapelketa eguneratuta',b.name===d.name?t.name:b.name+' → '+d.name);
    }
   }
@@ -4180,7 +4170,7 @@ function getAgProfileData(p){
     titles.sort((a,b)=>Number(b.year)-Number(a.year));
     const participations=[];
     const calendar=[];
-    for(const t of appState.tournaments||[]){
+    for(const t of agVisibleTournaments()){
         const ps=(t.participants||[]).filter(x=>agParticipantMatches(p,x,t));
         for(const x of ps)participations.push({t,division:t.divisions?.find(d=>d.id===x.divisionId)?.name||'',name:x.name});
         for(const ev of t.calendar||[]){
@@ -4205,15 +4195,15 @@ function renderPlayerProfile(c){
     const rank=index+1;
     const row=(label,detail,value)=>'<div class="ag-profile-line"><div><strong>'+escapeHtml(label)+'</strong>'+(detail?'<small>'+escapeHtml(detail)+'</small>':'')+'</div><strong class="shrink-0">'+escapeHtml(value)+'</strong></div>';
     const card=(heading,body,empty)=>'<section class="ag-profile-card"><h3>'+heading+'</h3>'+(body||'<p class="ag-empty">'+empty+'</p>')+'</section>';
-    const breakdown=(keys,field)=>keys.map(k=>row(k,'',agFmt(entries.filter(e=>e[field]===k).reduce((s,e)=>s+(Number(e.points)||0),0))+' p.')).join('');
+    const breakdown=(keys,field)=>keys.map(k=>row(field==='modality'?agModalityLabel(k):k,'',agFmt(entries.filter(e=>e[field]===k).reduce((s,e)=>s+(Number(e.points)||0),0))+' p.')).join('');
     const metric=(label,value)=>'<div><strong>'+escapeHtml(value)+'</strong><small>'+label+'</small></div>';
-    const hist=entries.map((e,i)=>'<div class="ag-profile-line"><div><strong>'+escapeHtml(e.tournament||e.year)+'</strong><small>'+escapeHtml([e.year,e.modality,e.category].filter(Boolean).join(' · '))+'</small></div><strong>+'+agFmt(e.points)+'</strong>'+(appState.isAdmin?'<div class="flex gap-2 shrink-0"><button type="button" class="underline text-xs" data-ag-edit="'+i+'">Editatu</button><button type="button" class="text-red-700 text-xs" data-ag-delete="'+i+'" aria-label="Puntuazioa ezabatu">×</button></div>':'')+'</div>').join('');
-    const trophy=titles.map(h=>row(h.tournamentName||h.year,[h.year,h.modality,h.divisionName].filter(Boolean).join(' · '),h.side==='champion'?'🏆 Txapelduna':'🥈 Txapeldunordea')).join('');
-    const enrolled=participations.slice().sort((a,b)=>Number(b.t.year)-Number(a.t.year)).map(({t,division,name})=>row(t.name,[t.year,t.modality,division,t.modality==='Binakakoa'?name:''].filter(Boolean).join(' · '),'')).join('');
+    const hist=entries.map((e,i)=>'<div class="ag-profile-line"><div><strong>'+escapeHtml(agDisplayName(e.tournament||e.year))+'</strong><small>'+escapeHtml([e.year,agModalityLabel(e.modality),e.category].filter(Boolean).join(' · '))+'</small></div><strong>+'+agFmt(e.points)+'</strong>'+(appState.isAdmin?'<div class="flex gap-2 shrink-0"><button type="button" class="underline text-xs" data-ag-edit="'+i+'">Editatu</button><button type="button" class="text-red-700 text-xs" data-ag-delete="'+i+'" aria-label="Puntuazioa ezabatu">×</button></div>':'')+'</div>').join('');
+    const trophy=titles.map(h=>row(agDisplayName(h.tournamentName||h.year),[h.year,agModalityLabel(h.modality),h.divisionName].filter(Boolean).join(' · '),h.side==='champion'?'Txapelduna':'Txapeldunordea')).join('');
+    const enrolled=participations.slice().sort((a,b)=>Number(b.t.year)-Number(a.t.year)).map(({t,division,name})=>row(agTournamentLabel(t),[t.year,agModalityLabel(t.modality),division,t.modality==='Binakakoa'?name:''].filter(Boolean).join(' · '),'')).join('');
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
     const upcoming=calendar.filter(e=>e.date>=today&&(e.score1==null||e.score1===''||e.score2==null||e.score2===''));
-    const agenda=upcoming.map(e=>row([e.p1Name,e.p2Name].join(' – '),[e.t.name,e.stage,formatCalendarDateHeading(e.date)].filter(Boolean).join(' · '),e.time||'')).join('');
-    c.innerHTML='<section class="ag-profile"><div class="ag-profile-header"><button type="button" class="ag-profile-back" onclick="agProfileBack()">'+adminVisualIcon('back')+' Itzuli</button><h2 class="text-lg font-black">Pilotariaren fitxa</h2><span></span></div><div class="ag-profile-hero"><div class="ag-profile-avatar">'+escapeHtml(agInitials(p.name))+'</div><h2>'+escapeHtml(p.name)+'</h2><p>'+ (p.gender==='female'?'Emakumeak':p.gender==='male'?'Gizonak':'Pilotaria')+'</p></div><div class="ag-profile-metrics">'+metric('Puntuak',agFmt(total))+metric('Sailkapena',rank||'—')+metric('Txapelak',titles.filter(h=>h.side==='champion').length)+'</div>'+
+    const agenda=upcoming.map(e=>row([e.p1Name,e.p2Name].join(' – '),[agTournamentLabel(e.t),e.stage,formatCalendarDateHeading(e.date)].filter(Boolean).join(' · '),e.time||'')).join('');
+    c.innerHTML='<section class="ag-profile"><div class="ag-profile-header"><button type="button" class="ag-profile-back" onclick="agProfileBack()">'+adminVisualIcon('back')+' Itzuli</button><h2 class="text-lg font-black">Pilotariaren fitxa</h2><span></span></div><div class="ag-profile-hero"><div class="ag-profile-avatar">'+escapeHtml(agInitials(p.name))+'</div><h2>'+escapeHtml(p.name)+'</h2><p>'+ (p.gender==='female'?'Emakumeak':p.gender==='male'?'Gizonak':'Pilotaria')+'</p></div><div class="ag-profile-metrics">'+metric('Puntuak',agFmt(total))+metric('Sailkapena',rank||'—')+metric('Txapelak',titles.filter(h=>h.side==='champion').length)+metric('Txapeldunordeak',titles.filter(h=>h.side==='runner').length)+'</div>'+agStatsCard(p)+
         card('Mailaren arabera',breakdown(RANKING_CATEGORIES.slice(1),'category'),'')+
         card('Modalitatearen arabera',breakdown(['3 Muga','Banakakoa','Binakakoa'],'modality'),'')+
         card('Palmaresa',trophy,'Ez dago titulurik erregistratuta.')+
@@ -4416,8 +4406,8 @@ function renderImportPage(c){
  if(d.notice)html+='<div class="ag-import-card" role="status"><strong>✓ '+e(d.notice)+'</strong></div>';
  html+=renderImportHistory();
  if(d.done)html+='<div class="ag-import-card" role="status"><strong>✓ Inportazioa eginda</strong><p>'+e(d.done)+'</p><button class="ag-import-btn mt-3" onclick="adminGo(\'players\')">Pilotariak ikusi</button></div>';
- html+='<div class="ag-import-card space-y-3"><h2 class="font-black">1. Datuak kargatu</h2><p class="ag-import-note">Google Sheets dokumentutik kopiatu eta itsatsi, edo CSV/TSV fitxategia igo. Datuak ez dira gordeko baieztatu arte.</p><label>Modalitatea<select onchange="sheetChange(\'mode\',this.value)">'+opt('single','Banakakoa / 3 Muga',d.mode)+opt('pair','Binakakoa',d.mode)+'</select></label><label>CSV edo TSV fitxategia<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" onchange="sheetFile(event)"></label><label>Edo itsatsi hemen<textarea placeholder="'+(d.mode==='pair'?'Nombre 1, Apellido 1, Nombre 2, Apellido 2, Género, División':'Nombre, Apellido, Género, División')+'" oninput="sheetImport.text=this.value;sheetImport.table=null;sheetImport.review=null;document.getElementById(\'sheetReview\').innerHTML=\'\'">'+e(d.text)+'</textarea></label><label><input type="checkbox" '+(d.header?'checked':'')+' onchange="sheetChange(\'header\',this.checked)"> Lehen lerroa zutabeen izenak dira</label><button class="ag-import-btn w-full" onclick="sheetAnalyze()">Aztertu datuak</button>'+(d.error?'<p class="ag-import-error">'+e(d.error)+'</p>':'')+'</div><div id="sheetReview">';
- if(d.table){const headers=d.table[0];html+='<div class="ag-import-card space-y-3"><h2 class="font-black">2. Zutabeak lotu</h2><div class="ag-import-grid">'+sheetFields().map(f=>'<label>'+sheetFieldLabels[f]+'<select onchange="sheetMap(\''+f+'\',this.value)">'+opt(-1,'Hautatu zutabea',d.map[f])+headers.map((h,i)=>opt(i,(i+1)+'. '+(d.header?h:'Zutabea '+(i+1)),d.map[f])).join('')+'</select></label>').join('')+'</div><label>Inportazioaren helburua<select onchange="sheetChange(\'target\',this.value)">'+opt('','Pilotarien erregistroa bakarrik',d.target)+appState.tournaments.filter(sheetCompatible).map(t=>opt(t.id,t.name+' · '+t.year,d.target)).join('')+'</select></label><p class="ag-import-note">Txapelketa aukeratuz gero, maila falta bada sortuko da eta pilotariak multzorik gabe inskribatuko dira. Ez dira partidak automatikoki sortuko. Emakumeak Emakumezkoak mailan inskribatuko dira.</p></div>';
+ html+='<div class="ag-import-card space-y-3"><h2 class="font-black">1. Datuak kargatu</h2><p class="ag-import-note">Google Sheets dokumentutik kopiatu eta itsatsi, edo CSV/TSV fitxategia igo. Datuak ez dira gordeko baieztatu arte.</p><label>Modalitatea<select onchange="sheetChange(\'mode\',this.value)">'+opt('single','Pilpira / 3 Muga',d.mode)+opt('pair','Binakakoa',d.mode)+'</select></label><label>CSV edo TSV fitxategia<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" onchange="sheetFile(event)"></label><label>Edo itsatsi hemen<textarea placeholder="'+(d.mode==='pair'?'Nombre 1, Apellido 1, Nombre 2, Apellido 2, Género, División':'Nombre, Apellido, Género, División')+'" oninput="sheetImport.text=this.value;sheetImport.table=null;sheetImport.review=null;document.getElementById(\'sheetReview\').innerHTML=\'\'">'+e(d.text)+'</textarea></label><label><input type="checkbox" '+(d.header?'checked':'')+' onchange="sheetChange(\'header\',this.checked)"> Lehen lerroa zutabeen izenak dira</label><button class="ag-import-btn w-full" onclick="sheetAnalyze()">Aztertu datuak</button>'+(d.error?'<p class="ag-import-error">'+e(d.error)+'</p>':'')+'</div><div id="sheetReview">';
+ if(d.table){const headers=d.table[0];html+='<div class="ag-import-card space-y-3"><h2 class="font-black">2. Zutabeak lotu</h2><div class="ag-import-grid">'+sheetFields().map(f=>'<label>'+sheetFieldLabels[f]+'<select onchange="sheetMap(\''+f+'\',this.value)">'+opt(-1,'Hautatu zutabea',d.map[f])+headers.map((h,i)=>opt(i,(i+1)+'. '+(d.header?h:'Zutabea '+(i+1)),d.map[f])).join('')+'</select></label>').join('')+'</div><label>Inportazioaren helburua<select onchange="sheetChange(\'target\',this.value)">'+opt('','Pilotarien erregistroa bakarrik',d.target)+appState.tournaments.filter(sheetCompatible).map(t=>opt(t.id,agTournamentLabel(t)+' · '+t.year,d.target)).join('')+'</select></label><p class="ag-import-note">Txapelketa aukeratuz gero, maila falta bada sortuko da eta pilotariak multzorik gabe inskribatuko dira. Ez dira partidak automatikoki sortuko. Emakumeak Emakumezkoak mailan inskribatuko dira.</p></div>';
   const p=sheetPlan();d.review=JSON.stringify(p);const bad=p.rows.filter(r=>r.errors.length).length,skip=p.rows.filter(r=>r.status!=='ready').length;
   html+='<div class="ag-import-card space-y-2"><h2 class="font-black">3. Berrikusi eta baieztatu</h2><div class="ag-import-grid"><span class="ag-import-tag">'+p.newPlayers.length+' pilotari berri</span><span class="ag-import-tag">'+p.enrollments.length+' izen-emate</span><span class="ag-import-tag">'+skip+' baztertuta / errepikatuta</span><span class="ag-import-tag '+(bad?'bad':'')+'">'+bad+' berrikusteko</span></div>'+p.errors.map(x=>'<p class="ag-import-error">'+e(x)+'</p>').join('')+(p.divisions.length?'<p class="ag-import-note">Maila berriak: '+e(p.divisions.map(x=>x.name).join(', '))+'</p>':'');
   html+=p.rows.map(r=>'<div class="ag-import-row"><div class="flex justify-between gap-2"><strong>'+e((r.i+1)+'. '+r.names.join(' / '))+'</strong><span class="ag-import-tag '+(r.errors.length?'bad':'')+'">'+(r.errors.length?'Berrikusi':({ready:'Prest',skip:'Baztertuta',already:'Izena emanda',duplicate:'Errepikatuta'})[r.status])+'</span></div><p class="ag-import-note">'+e([r.gender==='female'?'Emakumeak':r.gender==='male'?'Gizonak':'',r.division,r.divisionNote].filter(Boolean).join(' · '))+'</p>'+r.people.map((x,j)=>x.error?'<p class="ag-import-error">'+e(x.error)+'</p>'+((x.candidates?.length||x.allowNew)?'<label>'+e(r.names[j])+'<select onchange="sheetChoice(\''+r.i+':'+j+'\',this.value)">'+opt('','Hautatu',d.choices[r.i+':'+j])+(x.candidates||[]).map(q=>opt(q.id,q.name,d.choices[r.i+':'+j])).join('')+(x.allowNew?opt('new','Pilotari berria da',d.choices[r.i+':'+j]):'')+'</select></label>':''):'<p class="ag-import-note">'+e(x.name)+' · '+(x.status==='new'?'Berria':'Erregistroan dago')+(d.choices[r.i+':'+j]?' <button type="button" class="underline" onclick="sheetChoice(\''+r.i+':'+j+'\',\'\')">Aldatu</button>':'')+'</p>').join('')+r.errors.map(x=>'<p class="ag-import-error">'+e(x)+'</p>').join('')+'<label><input type="checkbox" '+(d.skip[r.i]?'checked':'')+' onchange="sheetSkip('+r.i+',this.checked)"> Lerro hau baztertu</label></div>').join('');
@@ -4427,11 +4417,172 @@ function renderImportPage(c){
  c.querySelectorAll('[data-import-undo]').forEach(b=>b.onclick=()=>undoSheetImport(b.dataset.importUndo));
 }
 
+// Campeonato visible en portada y campeonato abierto son conceptos independientes.
+// Los identificadores internos (incluido Banakakoa) nunca se modifican.
+const agModalities=['Banakakoa','3 Muga','Binakakoa'];
+const agModalityLabel=m=>m==='Banakakoa'?'Pilpira':String(m||'');
+const agDisplayName=name=>String(name||'').replace(/\bBanakakoa\b/gi,'Pilpira');
+const agTournamentLabel=t=>agDisplayName(t?.name);
+const agLifecycleLabels={draft:'Prestaketa',active:'Martxan',archived:'Amaituta'};
+let agArchiveMod='',agTournamentReturn='home',agLifecycleBusy=false;
+function agLiveTournament(){
+ const ts=appState.tournaments||[];
+ const explicit=ts.find(t=>t.lifecycle==='active');
+ if(explicit)return explicit;
+ // En copias antiguas sin estados, la edición más reciente es la protagonista.
+ return ts.filter(t=>!Object.hasOwn(agLifecycleLabels,t.lifecycle)).sort((a,b)=>Number(b.year||0)-Number(a.year||0)||ts.indexOf(b)-ts.indexOf(a))[0]||null;
+}
+function agTournamentState(t){
+ if(!t)return 'draft';
+ if(t===agLiveTournament())return 'active';
+ if(t.lifecycle==='draft'||t.lifecycle==='active')return 'draft';
+ return 'archived';
+}
+function agEnsureLifecycle(){
+ const states=appState.tournaments.map(t=>[t,agTournamentState(t)]);
+ for(const [t,state] of states)t.lifecycle=state;
+}
+function agVisibleTournaments(){return appState.tournaments.filter(t=>appState.isAdmin||agTournamentState(t)!=='draft');}
+function agIsLive(t){return !!t&&t.id===agLiveTournament()?.id;}
+function agHistoryIcon(m){
+ const paths={
+ 'Banakakoa':'<path d="M22 25C12 28 11 39 19 48C25 56 34 61 39 58C49 52 54 37 47 25C45 21 43 20 40 20"/><path d="M23 27C18 23 19 17 22 13L19 6L25 3L29 12L33 13L34 5H40L40 15C44 16 48 20 50 23"/><path d="M21 29C30 31 33 25 36 18C39 11 47 6 52 9C57 12 57 16 52 19C43 23 36 34 37 44"/><path d="M49 10C46 13 49 17 52 19M17 29L10 19L16 14L21 19"/>',
+ '3 Muga':'<path d="M6 42V15L39 7.5L57 19.5V46.5L39 34.5L6 42L24 54L57 46.5"/><path d="M39 7.5V34.5M21 35V39"/><text x="21" y="31" font-size="16" font-weight="500" text-anchor="middle" fill="currentColor" stroke="none">3</text>',
+ 'Binakakoa':'<circle cx="21" cy="17" r="9"/><path d="M5 53v-7a16 16 0 0 1 32 0v7M40 8a9 9 0 0 1 0 18M45 31a15 15 0 0 1 14 15v7"/>'
+ };
+ return '<svg class="ag-mod-icon" viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[m]||'')+'</svg>';
+}
+function agOpenTournament(id,from='home'){
+ const t=agVisibleTournaments().find(t=>t.id===id);if(!t)return;
+ agTournamentReturn=from;appState.activeTournamentId=t.id;appState.selectedDivisionId=t.divisions?.[0]?.id||null;
+ appState.activeTab='matches';enterSelectedTournament();
+}
+function agOpenArchive(mod=''){
+ agArchiveMod=agModalities.includes(mod)?mod:'';appState.currentView='archive';renderApp();window.scrollTo(0,0);
+}
+function agBackFromTournament(){
+ if(agTournamentReturn==='archive')agOpenArchive(agArchiveMod);else goHomeMenu();
+}
+function agArchiveRow(t,from){
+ const enc=encodeURIComponent(t.id).replace(/'/g,'%27');
+ return '<button type="button" class="ag-history-row" onclick="agOpenTournament(decodeURIComponent(\''+enc+'\'),\''+from+'\')"><span class="ag-history-thumb">'+renderTournamentLogoHtml(t)+'</span><span class="ag-history-text"><strong>'+escapeHtml(agTournamentLabel(t))+'</strong><small>'+escapeHtml(t.year||'Urtea zehaztu gabe')+'</small></span>'+adminVisualIcon('chevron')+'</button>';
+}
+function renderTournamentArchive(c){
+ const archived=appState.tournaments.filter(t=>agTournamentState(t)==='archived');
+ const heading='<div class="ag-archive-head"><button type="button" aria-label="Itzuli" onclick="'+(agArchiveMod?'agOpenArchive()':'goHomeMenu()')+'" class="ag-player-action">'+adminVisualIcon('back')+'</button><h2>'+escapeHtml(agArchiveMod?agModalityLabel(agArchiveMod):'Txapelketen historikoa')+'</h2><span></span></div>';
+ const body=agArchiveMod
+ ? archived.filter(t=>t.modality===agArchiveMod).sort((a,b)=>Number(b.year||0)-Number(a.year||0)||appState.tournaments.indexOf(b)-appState.tournaments.indexOf(a)).map(t=>agArchiveRow(t,'archive')).join('')||'<p class="ag-empty">Ez dago ediziorik artxibatuta.</p>'
+ : agModalities.map(m=>'<button type="button" class="ag-history-row" onclick="agOpenArchive(\''+m+'\')"><span class="ag-history-icon">'+agHistoryIcon(m)+'</span><span class="ag-history-text"><strong>'+agModalityLabel(m)+'</strong></span>'+adminVisualIcon('chevron')+'</button>').join('');
+ c.innerHTML='<section class="ag-home">'+heading+'<div class="ag-history-list">'+body+'</div></section>';
+}
+function agStateControls(t){
+ const el=document.getElementById('setLifecycle');if(!el)return;
+ const s=agTournamentState(t);
+ el.innerHTML='<div class="ag-life-control"><div><strong>Txapelketaren egoera</strong><small>'+agLifecycleLabels[s]+'</small></div>'+
+ (s==='active'?'<button type="button" onclick="agChangeLifecycle(\'archived\')" class="ag-life-button">'+adminVisualIcon('archive')+' Artxibatu</button><button type="button" onclick="agChangeLifecycle(\'draft\')" class="ag-life-secondary">Prestaketara</button>':
+ '<button type="button" onclick="agChangeLifecycle(\'active\')" class="ag-life-button">'+adminVisualIcon('play')+' Aktibatu</button>'+
+ (s==='draft'?'<button type="button" onclick="agChangeLifecycle(\'archived\')" class="ag-life-secondary">Artxibatu</button>':'<button type="button" onclick="agChangeLifecycle(\'draft\')" class="ag-life-secondary">Prestaketara</button>'))+'</div>';
+}
+async function agChangeLifecycle(next){
+ if(!appState.isAdmin||agLifecycleBusy||!Object.hasOwn(agLifecycleLabels,next))return;
+ const initial=settingsTournament();if(!initial||agTournamentState(initial)===next)return;
+ const tid=initial.id;
+ if(next==='active'&&agLiveTournament()&&agLiveTournament().id!==tid){alert('Lehenik, artxibatu edo prestaketara itzuli martxan dagoen txapelketa.');return;}
+ if(!confirm(agTournamentLabel(initial)+' → '+agLifecycleLabels[next]+'?'+(next==='active'?'':'\nProposamenak itxiko dira. Emaitzak, puntuak eta historia mantenduko dira.')))return;
+ agLifecycleBusy=true;
+ const buttons=[...document.querySelectorAll('#setLifecycle button')];buttons.forEach(b=>b.disabled=true);
+ try{
+  if(next!=='active'){
+   const [settings,list]=await Promise.all([agpRpc('agp_settings'),agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true})]);
+   const hasPending=rows=>rows.some(r=>r.tournament_id===tid&&r.status==='pending');
+   if(hasPending(list.requests||[])){alert('Onartzeke dauden proposamenak kudeatu behar dira lehenik.');return;}
+   const current=settings.find(s=>s.tid===tid);
+   if(current?.enabled){
+    // Existing server RPC closes and revokes sessions under the same lock as submit.
+    await agpRpc('agp_config',{p_tid:tid,p_enabled:false,p_password:'',p_start:current.start_min??0,p_end:current.end_min??1440});
+    const check=await agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true});
+    agPendingFromRows(check.requests);
+    if(hasPending(check.requests||[])){alert('Bitartean eskaera bat iritsi da. Proposamenak itxita daude; kudeatu eskaera eta saiatu berriro.');return;}
+   }
+  }
+  const t=appState.tournaments.find(x=>x.id===tid);
+  if(!appState.isAdmin||!t||settingsTournament()?.id!==tid||document.getElementById('settingsModal').classList.contains('hidden'))return;
+  if(next==='active'&&agLiveTournament()&&agLiveTournament().id!==tid){alert('Beste txapelketa bat dago martxan.');return;}
+  if(!auditBase)auditBase=auditSnapshot();
+  agEnsureLifecycle();t.lifecycle=next;
+  saveState();closeModal('settingsModal');goHomeMenu();showToast(agLifecycleLabels[next]+' · '+tr('toastSaved'));
+ }catch(e){alert(agpError(e));}
+ finally{agLifecycleBusy=false;buttons.forEach(b=>b.disabled=false);}
+}
+
+// Only administrators request the counter; no participant data or secrets in the badge.
+let agPendingCount=null,agPendingBusy=false,agPendingChecked=0,agPendingEpoch=0,agPendingRole=false;
+function agPendingFromRows(rows){
+ if(!appState.isAdmin)return;
+ agPendingCount=(rows||[]).filter(r=>r.status==='pending'&&!r.change_pending).length;agPendingChecked=Date.now();agPaintPending();
+}
+function agPaintPending(){
+ const n=appState.isAdmin?agPendingCount:null;
+ const b=document.getElementById('agPendingBadge');
+ if(b){b.hidden=!n;b.textContent=n>99?'99+':String(n||'');}
+ const admin=document.getElementById('bottomAdmin');
+ if(admin)admin.setAttribute('aria-label',n?'Admin · '+n+' eskaera onartzeke':'Admin');
+ const d=document.getElementById('agPendingDescription');if(d)d.textContent=n?n+' eskaera onartzeke':'Eskaerak eta ordutegiak';
+}
+async function agRefreshPending(force=false){
+ if(!appState.isAdmin||typeof window.algortaProposalRpc!=='function'||agPendingBusy||(!force&&Date.now()-agPendingChecked<15000))return;
+ agPendingBusy=true;agPendingChecked=Date.now();const epoch=agPendingEpoch;
+ try{const list=await agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true});if(epoch===agPendingEpoch&&appState.isAdmin)agPendingFromRows(list.requests);}
+ catch(e){if(epoch===agPendingEpoch){agPendingCount=null;agPaintPending();}}
+ finally{agPendingBusy=false;}
+}
+function agPendingTop(){
+ if(agPendingRole!==appState.isAdmin){agPendingRole=appState.isAdmin;agPendingEpoch++;agPendingCount=null;agPendingChecked=0;}
+ agPaintPending();
+ if(appState.isAdmin)agRefreshPending();
+}
+setInterval(()=>{if(document.visibilityState==='visible')agRefreshPending();},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')agRefreshPending(true);});
+
+// Sporting statistics: played league and playoff matches, never duplicate calendar rows.
+function agPlayerMatchStats(p){
+ const s={played:0,wins:0,losses:0};
+ for(const t of agVisibleTournaments()){
+  if(agTournamentState(t)==='draft')continue;
+  const ps=new Map((t.participants||[]).map(x=>[x.id,x]));
+  const mine=new Set([...ps.values()].filter(x=>agParticipantMatches(p,x,t)).map(x=>x.id));
+  const seen=new Set(), excluded=new Map();
+  function count(m,group){
+   if(!m||!m.p1Id||!m.p2Id||m.p1Id===m.p2Id||!ps.has(m.p1Id)||!ps.has(m.p2Id))return;
+   const a=mine.has(m.p1Id),b=mine.has(m.p2Id);if(a===b)return;
+   if(m.id&&seen.has(m.id))return;if(m.id)seen.add(m.id);
+   if(m.noShowSide||m.score1==null||m.score2==null||m.score1===''||m.score2==='')return;
+   const x=Number(m.score1),y=Number(m.score2);if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x===y)return;
+   if(group){
+    const key=JSON.stringify([m.divisionId,m.groupId]);
+    if(!excluded.has(key))excluded.set(key,getNoShowStatus(t,m.divisionId,m.groupId));
+    const status=excluded.get(key);if((status[m.p1Id]||0)>=2||(status[m.p2Id]||0)>=2)return;
+   }
+   s.played++;if(a?x>y:y>x)s.wins++;else s.losses++;
+  }
+  for(const m of t.matches||[])count(m,true);
+  for(const bracket of Object.values(t.playoffs||{}))for(const r of bracket?.rounds||[])for(const m of r.matches||[])count(m,false);
+ }
+ return s;
+}
+function agStatsCard(p){
+ const s=agPlayerMatchStats(p);
+ const pct=s.played?Math.round(s.wins/s.played*100):null;
+ const dash=s.played?(s.wins/s.played*100).toFixed(3):0;
+ const metric=(label,value,type)=>'<div class="ag-stat-line '+type+'"><span>'+label+'</span><strong>'+value+'</strong></div>';
+ return '<section class="ag-profile-card"><h3>Partiden estatistikak</h3><div class="ag-stat-layout"><div class="ag-stat-chart" role="img" aria-label="'+(pct===null?'Ez dago jokatutako partidarik':pct+'% garaipen')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" stroke="'+(s.played?'#c73c3c':'#dce5df')+'" stroke-width="9" fill="none"/><circle cx="50" cy="50" r="41" stroke="#198354" stroke-width="9" fill="none" pathLength="100" stroke-dasharray="'+dash+' 100" transform="rotate(-90 50 50)"/></svg><div><strong>'+(pct===null?'—':pct+'%')+'</strong><small>Garaipenak</small></div></div><div class="ag-stat-lines">'+metric('Jokatutakoak',s.played,'')+metric('Irabazitakoak',s.wins,'win')+metric('Galdutakoak',s.losses,'loss')+'</div></div><p class="ag-stat-note">'+(s.played?'Ligaxkako eta kanporaketetako baliozko emaitzak. Ez-agertzeak eta baliogabetutako partidak kanpo.':'Ez dago jokatutako partidarik erregistratuta.')+'</p></section>';
+}
+
 // Inicialización asíncrona gestionada por sync.js
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
-    <script src="proposamenak.js?v=20261216-4"></script>
+    <script src="proposamenak.js?v=20261216-5"></script>
     <script src="sync.js?v=20261211-2"></script>
     <script>
       if ("serviceWorker" in navigator) {
