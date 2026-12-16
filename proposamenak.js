@@ -17,6 +17,9 @@ const agpMessages = {
  AG_PASSWORD_LENGTH:'Pasahitzak gutxienez 10 karaktere eta gehienez 72 byte behar ditu.', AG_HOURS:'Egiaztatu ordutegia.',
  AG_AVAIL_REQUIRED:'Lehenik, txapelketaren datak eta frontoiaren ordutegia konfiguratu.', AG_AVAIL_INVALID:'Egiaztatu txapelketaren datak eta ordutegiak.',
  AG_AVAIL_CLOSED:'Frontoi itxita dago data edo ordu horretan.', AG_AVAIL_CONFLICT:'Ordutegi berriak dagoeneko erreserbatutako partida bat ukitzen du. Lehenik, aldatu egutegiko partida edo baztertu proposamena.',
+ AG_CHANGE_BUSY:'Partida honen data aldatzeko eskaera bat onartzeke dago.',
+ AG_CHANGE_STALE:'Jatorrizko erreserba aldatu egin da. Berritu zerrenda eta saiatu berriro.',
+ AG_CHANGE_SAME:'Aukeratu jatorrizkoaz bestelako data edo ordua.',
  AG_ADMIN:'Administratzailearen baimena behar da.', AG_TOURNAMENT:'Txapelketa ez dago erabilgarri.'
 };
 function agpError(e){
@@ -67,12 +70,13 @@ async function agpLogin(event){
 async function agpRefreshPublic(redraw){
  if(!agpActive()||!agp.token||agp.loading)return;agp.loading=true;
  const token=agp.token,tid=agp.tid;
- try{const data=await agpRpc('agp_list',{p_tid:tid,p_token:token,p_admin:false});if(!agpActive()||agp.token!==token||agp.tid!==tid)return;agp.data=data;
+ try{const data=await agpRpc('agp_list_v2',{p_tid:tid,p_token:token,p_admin:false});if(!agpActive()||agp.token!==token||agp.tid!==tid)return;agp.data=data;
  if(redraw){agp.error='';agpRender();}
  else if(document.getElementById('agpPublicRows')){document.getElementById('agpPublicRows').innerHTML=agpRows(data.requests,false);agpUpdateChoices();}
  }catch(e){if(agp.token===token){agp.error=agpError(e);if(!agp.token||redraw)agpRender();}}
  finally{agp.loading=false;}
 }
+function agpSlotLabel(slot){const x=String(slot||'');return agavDateLabel(x.slice(0,10))+' · '+x.slice(11,16);}
 function agpParticipants(){
  const map=new Map();for(const m of agp.data?.matches||[]){map.set(m.p1_id,m.p1_name);map.set(m.p2_id,m.p2_name);}
  return [...map].map(([id,name])=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,'eu'));
@@ -86,10 +90,10 @@ function agpUpdateChoices(){
  const first=agpParticipants();
  if(!first.some(x=>x.id===agp.p1)){agp.p1='';agp.mid='';}
  p1.innerHTML='<option value="">Hautatu</option>'+agpSelectOptions(first,agp.p1);
- const choices=(agp.data.matches||[]).filter(m=>agp.p1&&(m.p1_id===agp.p1||m.p2_id===agp.p1)).map(m=>({id:m.id,name:(m.p1_id===agp.p1?m.p2_name:m.p1_name)+' · '+m.stage})).sort((a,b)=>a.name.localeCompare(b.name,'eu'));
+ const choices=(agp.data.matches||[]).filter(m=>agp.p1&&(m.p1_id===agp.p1||m.p2_id===agp.p1)).map(m=>({id:m.id,name:(m.p1_id===agp.p1?m.p2_name:m.p1_name)+' · '+m.stage+(m.reservation_id?' · Aldatzeko':'')})).sort((a,b)=>a.name.localeCompare(b.name,'eu'));
  if(!choices.some(x=>x.id===agp.mid))agp.mid='';
  p2.innerHTML='<option value="">Hautatu</option>'+agpSelectOptions(choices,agp.mid);p2.disabled=!agp.p1;
- const m=agp.data.matches.find(x=>x.id===agp.mid);document.getElementById('agpStage').textContent=m?m.stage:(!agp.data.matches.length?'Ez dago proposatzeko partidarik.':'');
+ const m=agp.data.matches.find(x=>x.id===agp.mid);document.getElementById('agpStage').textContent=m?(m.stage+(m.reservation_id?' · Oraingo data: '+agpSlotLabel(m.old_slot):'')):(!agp.data.matches.length?'Ez dago proposatzeko partidarik.':'');
  const now=agavNow();
  const avail=agp.data.availability;
  const dateSelect=document.getElementById('agpDate');
@@ -119,19 +123,33 @@ function agpUpdateChoices(){
 }
 async function agpSubmit(e){
  e.preventDefault();if(agp.busy||!agp.token||!agp.mid||!agp.date||!agp.time)return;
+ const match=agp.data?.matches?.find(m=>m.id===agp.mid);
+ if(!match){agp.error=agpMessages.AG_MATCH;agpRender();return;}
  const args={p_tid:agp.tid,p_token:agp.token,p_match:agp.mid,p_date:agp.date,p_time:agp.time};
+ const changing=!!match.reservation_id;
+ if(changing){
+  const msg='Partida honek data bat dauka. Aldaketa proposatu?\n\n'+match.p1_name+' – '+match.p2_name+
+   '\nOraingo data: '+agpSlotLabel(match.old_slot)+'\nData berria: '+agpSlotLabel(agp.date+'T'+agp.time)+
+   '\n\nAdministratzaileak onartzen duenean bakarrik aldatuko da data eta aurreko ordutegia libre geratuko da.';
+  if(!confirm(msg))return;
+  args.p_request=match.reservation_id;args.p_old_slot=match.old_slot;
+ }
  agp.busy=true;agp.error='';agpRender();
- try{await agpRpc('agp_submit',args);agpResetSelection();showToast('Proposamena bidali da.');}
+ try{await agpRpc(changing?'agp_change_submit':'agp_submit',args);agpResetSelection();showToast(changing?'Data aldatzeko eskaera bidali da.':'Proposamena bidali da.');}
  catch(e){agp.error=agpError(e);}
  finally{if(agp.token)await agpRefreshPublic(false);agp.busy=false;agpRender();}
 }
 function agpRows(rows,admin){
- if(!rows?.length)return '<div class="bg-white border rounded-xl p-5 text-slate-500 text-sm text-center">Ez dago proposamenik.</div>';
+ // En público mostrar una sola ficha vigente por partido; el historial completo
+ // de cambios aprobados queda en administración.
+ rows=(rows||[]).filter(r=>!(r.change_pending&&(!admin||r.status==='pending'))&&(admin||r.kind!=='change'||r.status!=='approved'));
+ if(!rows.length)return '<div class="bg-white border rounded-xl p-5 text-slate-500 text-sm text-center">Ez dago proposamenik.</div>';
  let prev='';return rows.map(r=>{
   const day=String(r.slot).slice(0,10),hm=String(r.slot).slice(11,16);
   const header=!admin&&day!==prev?'<h3 class="font-extrabold text-sm mt-4 mb-2">'+agpEsc(formatCalendarDateHeading(day))+'</h3>':'';prev=day;
+  const change=r.kind==='change';
   const actions=admin&&r.status==='pending'?'<div class="grid grid-cols-2 gap-2 mt-3"><button '+(agp.busy?'disabled':'')+' class="'+agpBtn+'" onclick="agpDecide(\''+agpEsc(r.id)+'\',true)">Onartu</button><button '+(agp.busy?'disabled':'')+' class="rounded-xl bg-red-600 text-white font-bold p-3" onclick="agpReject(\''+agpEsc(r.id)+'\')">Baztertu</button></div>':'';
-  return header+'<article class="bg-white border border-slate-200 rounded-xl p-4 mb-2"><div class="flex items-center justify-between gap-2"><span class="font-black text-[#0a3622]">'+(admin?agpEsc(day)+' · ':'')+agpEsc(hm)+'</span><span class="text-xs font-bold rounded-full px-2 py-1 '+(agpColors[r.status]||'')+'">'+agpEsc(agpStatus[r.status]||r.status)+'</span></div><div class="font-bold mt-2 break-words"><span class="text-red-700">'+agpEsc(r.p1_name)+'</span> · <span class="text-blue-700">'+agpEsc(r.p2_name)+'</span></div><p class="text-xs text-slate-500 mt-1">'+(admin?agpEsc(r.tournament_name)+' · ':'')+agpEsc(r.stage)+'</p>'+(admin?'<p class="text-xs text-slate-500">Eskaera: '+agpEsc(new Date(r.created_at).toLocaleString('eu-ES',{timeZone:'Europe/Madrid'}))+'</p>':'')+(r.reason?'<p class="text-sm text-red-800 mt-2 break-words">Arrazoia: '+agpEsc(r.reason)+'</p>':'')+actions+'</article>';
+  return header+'<article class="bg-white border border-slate-200 rounded-xl p-4 mb-2"><div class="flex items-center justify-between gap-2"><span class="font-black text-[#0a3622]">'+(admin?agpEsc(day)+' · ':'')+agpEsc(hm)+'</span><span class="text-xs font-bold rounded-full px-2 py-1 '+(agpColors[r.status]||'')+'">'+agpEsc(agpStatus[r.status]||r.status)+'</span></div>'+(change?'<p class="font-extrabold text-sm text-[#0a3622] mt-2">Data aldatzeko eskaera</p><div class="mt-1 text-sm text-slate-600"><div>Jatorrizko data: '+agpEsc(agpSlotLabel(r.old_slot))+' ('+agpEsc(agpStatus[r.old_status]||r.old_status)+')</div><div class="font-bold text-[#0a3622]">Data berria: '+agpEsc(agpSlotLabel(r.slot))+'</div></div>':'')+'<div class="font-bold mt-2 break-words"><span class="text-red-700">'+agpEsc(r.p1_name)+'</span> · <span class="text-blue-700">'+agpEsc(r.p2_name)+'</span></div><p class="text-xs text-slate-500 mt-1">'+(admin?agpEsc(r.tournament_name)+' · ':'')+agpEsc(r.stage)+'</p>'+(admin?'<p class="text-xs text-slate-500">Eskaera: '+agpEsc(new Date(r.created_at).toLocaleString('eu-ES',{timeZone:'Europe/Madrid'}))+'</p>':'')+(r.reason?'<p class="text-sm text-red-800 mt-2 break-words">Arrazoia: '+agpEsc(r.reason)+'</p>':'')+actions+'</article>';
  }).join('');
 }
 function agpOpenTournamentSettings(){if(!appState.isAdmin)return;const id=settingsTournament()?.id;closeModal('settingsModal');agpAdminOpen(id);}
@@ -141,7 +159,7 @@ async function agpAdminOpen(tid){
 }
 async function agpRefreshAdmin(){
  if(!agpAdminActive())return;
- try{const [settings,list]=await Promise.all([agpRpc('agp_settings'),agpRpc('agp_list',{p_tid:'',p_token:'',p_admin:true})]);agp.settings=settings;agp.requests=list.requests;agp.adminReady=true;}
+ try{const [settings,list]=await Promise.all([agpRpc('agp_settings'),agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true})]);agp.settings=settings;agp.requests=list.requests;agp.adminReady=true;}
  catch(e){agp.error=agpError(e);}
  agpRender();
 }
@@ -152,7 +170,7 @@ function agpRenderAdmin(c){
  const s=agp.settings.find(x=>x.tid===agp.adminTid);
  const t=appState.tournaments.find(t=>t.id===agp.adminTid);
  const av=t?.availability;
- const pending=agp.requests.filter(r=>r.status==='pending').length;
+ const pending=agp.requests.filter(r=>r.status==='pending'&&!r.change_pending).length;
  const rows=agp.requests.filter(r=>agp.filter==='all'||r.status===agp.filter);
  c.innerHTML='<section class="max-w-3xl mx-auto space-y-4">'+head+agpNotice()+'<form class="bg-white rounded-2xl border p-4 space-y-3" onsubmit="agpSaveConfig(event)"><h2 class="font-black text-[#0a3622]">Ezarpenak</h2><label class="block font-bold">Txapelketa<select class="'+agpInput+'" onchange="agp.adminTid=this.value;agpRender()">'+agpSelectOptions(appState.tournaments,agp.adminTid)+'</select></label><label class="flex items-center gap-2 font-bold"><input id="agpEnable" type="checkbox" '+(s?.enabled?'checked':'')+'> Proposamenak aktibatu</label><label class="block font-bold">Pasahitza<input id="agpNewPassword" class="'+agpInput+'" type="password" autocomplete="new-password" minlength="10" maxlength="72" placeholder="'+(s?'Hutsik: mantendu oraingoa':'Gutxienez 10 karaktere')+'"></label><div class="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">'+(av?.start&&av?.end?'Frontoiaren erabilgarritasuna: <strong>'+agpEsc(agavDateLabel(av.start))+' – '+agpEsc(agavDateLabel(av.end))+'</strong>':'<strong>Frontoiaren erabilgarritasuna ez dago konfiguratuta.</strong>')+'<p class="mt-1">Txapelketaren engranajean datak, asteko ordutegia eta salbuespenak ezarri.</p><button type="button" onclick="agavOpenFromAdmin()" class="text-[#0a3622] underline font-bold mt-2">Frontoiaren erabilgarritasuna editatu</button></div><p class="text-xs text-slate-500">30 minutuko tarteak. Pasahitza aldatzeak aurreko saioak itxiko ditu.</p><button '+(agp.busy||!agp.adminTid?'disabled':'')+' class="'+agpBtn+' w-full">Gorde ezarpenak</button></form><div class="flex justify-between items-center"><h2 class="font-black text-lg text-[#0a3622]">Eskaerak · '+pending+' onartzeke</h2><button class="underline font-bold text-sm" onclick="agpRefreshAdmin()">Berritu</button></div><select aria-label="Egoera" class="'+agpInput+'" onchange="agp.filter=this.value;agpRender()">'+Object.entries({...agpStatus,all:'Guztiak'}).map(([v,n])=>'<option value="'+v+'" '+(agp.filter===v?'selected':'')+'>'+n+'</option>').join('')+'</select>'+agpRows(rows,true)+'</section>';
 }
@@ -166,9 +184,11 @@ async function agpSaveConfig(e){
 }
 function agpReject(id){const reason=prompt('Baztertzeko arrazoia (pilotari guztiek ikusiko dute):');if(reason===null)return;if(!reason.trim()||reason.length>300){agp.error=agpMessages.AG_REASON;agpRender();return;}agpDecide(id,false,reason);}
 async function agpDecide(id,accept,reason=''){
- if(!agpAdminActive()||agp.busy)return;if(accept&&!confirm('Partida egutegi ofizialean gehitu?'))return;
+ if(!agpAdminActive()||agp.busy)return;
+ const changing=agp.requests.find(r=>r.id===id)?.kind==='change';
+ if(accept&&!confirm(changing?'Data berria egutegi ofizialean gorde eta aurreko ordutegia askatu?':'Partida egutegi ofizialean gehitu?'))return;
  agp.busy=true;agp.error='';agpRender();
- try{await agpRpc('agp_decide',{p_id:id,p_accept:accept,p_reason:reason},accept);showToast(accept?'Partida onartuta.':'Proposamena baztertuta.');}
+ try{await agpRpc(changing?'agp_change_decide':'agp_decide',{p_id:id,p_accept:accept,p_reason:reason},accept);showToast(changing?(accept?'Data aldatu da.':'Aldaketa baztertuta. Jatorrizko data mantendu da.'):(accept?'Partida onartuta.':'Proposamena baztertuta.'));}
  catch(e){agp.error=agpError(e);}
  finally{agp.busy=false;await agpRefreshAdmin();}
 }
