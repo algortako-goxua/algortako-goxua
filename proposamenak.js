@@ -47,9 +47,9 @@ function agpNotice(){return agp.error?'<p role="alert" class="rounded-xl bg-red-
 function agpRenderPublic(c){
  let html=agpHeading('Partidua proposatu','agpBack()')+agpNotice();
  if(agp.enabled===null){c.innerHTML=html+'<p class="p-4">Kargatzen…</p>';return;}
- const tournaments=appState.tournaments.filter(t=>agp.enabled.includes(t.id));
+ const tournaments=agOpenTournaments().filter(t=>agp.enabled.includes(t.id));
  if(tournaments.length&&!tournaments.some(t=>t.id===agp.tid)){agp.tid=tournaments[0].id;agp.token='';agp.data=null;}
- if(!tournaments.length){c.innerHTML=html+'<div class="bg-white rounded-2xl border p-5">Ez dago proposamenik egiteko txapelketarik.<button onclick="agpOpen()" class="block mt-3 underline font-bold">Berritu</button></div>';return;}
+ if(!tournaments.length){agp.token='';agp.data=null;c.innerHTML=html+'<div class="bg-white rounded-2xl border p-5">Ez dago proposamenik egiteko txapelketarik.<button onclick="agpOpen()" class="block mt-3 underline font-bold">Berritu</button></div>';return;}
  html+='<div class="bg-white rounded-2xl border p-4 space-y-3"><label class="block font-bold">Txapelketa<select '+(agp.busy?'disabled':'')+' class="'+agpInput+'" onchange="agpChoose(this.value)">'+agpSelectOptions(tournaments,agp.tid)+'</select></label>';
  if(!agp.token || !agp.data){
   html+='<form onsubmit="agpLogin(event)" class="space-y-3"><p class="text-sm text-slate-600">Antolatzaileek emandako pasahitza sartu.</p><label class="block font-bold">Pasahitza<input id="agpPassword" type="password" maxlength="72" autocomplete="off" required class="'+agpInput+'"></label><button '+(agp.busy?'disabled':'')+' class="'+agpBtn+' w-full">'+(agp.busy?'Itxaron…':'Sartu')+'</button></form></div>';
@@ -123,6 +123,7 @@ function agpUpdateChoices(){
 }
 async function agpSubmit(e){
  e.preventDefault();if(agp.busy||!agp.token||!agp.mid||!agp.date||!agp.time)return;
+ if(!agOpenTournaments().some(t=>t.id===agp.tid)){agp.token='';agp.data=null;agpRender();return;}
  const match=agp.data?.matches?.find(m=>m.id===agp.mid);
  if(!match){agp.error=agpMessages.AG_MATCH;agpRender();return;}
  const args={p_tid:agp.tid,p_token:agp.token,p_match:agp.mid,p_date:agp.date,p_time:agp.time};
@@ -159,7 +160,7 @@ async function agpAdminOpen(tid){
 }
 async function agpRefreshAdmin(){
  if(!agpAdminActive())return;
- try{const [settings,list]=await Promise.all([agpRpc('agp_settings'),agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true})]);agp.settings=settings;agp.requests=list.requests;agp.adminReady=true;}
+ try{const [settings,list]=await Promise.all([agpRpc('agp_settings'),agpRpc('agp_list_v2',{p_tid:'',p_token:'',p_admin:true})]);if(!agpAdminActive())return;agp.settings=settings;agp.requests=list.requests;agp.adminReady=true;agPendingFromRows(list.requests);}
  catch(e){agp.error=agpError(e);}
  agpRender();
 }
