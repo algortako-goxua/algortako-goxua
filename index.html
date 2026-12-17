@@ -165,6 +165,40 @@
 .ag-feature-switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .16s}
 .ag-feature-switch:checked{background:#0a3622}.ag-feature-switch:checked::after{transform:translateX(18px)}.ag-feature-switch:focus-visible{outline:2px solid #d92b2b;outline-offset:3px}.ag-feature-switch:disabled{opacity:.5;cursor:default}
 </style>
+<style>
+/* Shared division navigation and compact tournament sections. */
+.ag-division-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.ag-division-filter button{padding:10px 15px;min-height:40px;border-radius:12px;border:1px solid #dfe5e2;background:white;color:#475569;font-size:13px;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.ag-division-filter button[aria-pressed="true"]{background:#0a3622;border-color:#0a3622;color:white}
+.ag-division-filter button:focus-visible,.ag-fold-toggle:focus-visible{outline:2px solid #d92b2b;outline-offset:3px}
+.ag-fold-list{display:grid;gap:10px;min-width:0}
+.ag-fold{background:#fff;border:1px solid #dfe5e2;border-radius:16px;box-shadow:0 1px 3px #0a362209;min-width:0;overflow:hidden}
+.ag-fold-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:14px 16px;text-align:left;background:#fff;color:#0a3622;cursor:pointer}
+.ag-fold-toggle strong{flex:1;min-width:0;font-size:16px;font-weight:850;overflow-wrap:anywhere}
+.ag-fold-toggle small{font-size:12px;font-weight:650;color:#64748b;flex-shrink:0}
+.ag-fold-chevron{width:18px;height:18px;flex-shrink:0;transition:transform .16s}
+.ag-fold-toggle[aria-expanded="true"] .ag-fold-chevron{transform:rotate(180deg)}
+.ag-fold-body{padding:14px 14px 16px;border-top:1px solid #e8edea;min-width:0}
+.ag-fold-body[hidden]{display:none!important}
+.ag-fold-playoff>.ag-fold-toggle{background:#0a3622;color:white}
+.ag-fold-playoff>.ag-fold-toggle small{color:#d4e7dc}
+.ag-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+.ag-group-card{min-width:0;background:#f5f7f6;border:1px solid #dfe5e2;border-radius:13px;padding:11px 10px}
+.ag-group-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding-bottom:8px;border-bottom:1px solid #dfe5e2}
+.ag-group-head strong{font-size:14px;font-weight:850;color:#0a3622;overflow-wrap:anywhere}
+.ag-group-head small{font-size:12px;color:#64748b;font-weight:600}
+.ag-group-member{min-width:0;padding:8px 0;font-size:12px;line-height:1.35;color:#1e293b;overflow-wrap:anywhere}
+.ag-group-member+.ag-group-member{border-top:1px solid #e2e8e4}
+.ag-group-member select{display:block;width:100%;min-width:0;max-width:100%;margin-top:5px;border:1px solid #d6e0d9;background:#fff;border-radius:7px;padding:6px;color:#0a3622;font-weight:650;font-size:12px}
+.ag-group-member select:focus-visible{outline:2px solid #15803d}
+.ag-group-admin-remove{font-size:11px;color:#b91c1c;min-height:28px;padding:3px 5px}
+.ag-group-member-name{font-weight:750;display:block;white-space:normal;overflow-wrap:anywhere}
+.ag-group-panel{padding:14px}
+.ag-group-title{flex-wrap:wrap;min-width:0}
+.ag-group-title input{width:min(100%,230px);min-width:0;max-width:100%}
+@media(min-width:640px){.ag-group-grid{gap:16px}.ag-group-card{padding:16px}.ag-group-member{font-size:14px;padding:10px 0}.ag-group-head strong{font-size:16px}.ag-group-panel{padding:20px}.ag-fold-body{padding:20px}}
+@media(prefers-reduced-motion:reduce){.ag-fold-chevron{transition:none}}
+</style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
@@ -1848,8 +1882,9 @@
         }
 
         function selectDivision(divId) {
+            const t=getActiveTournament();
+            if(!t?.divisions?.some(d=>d.id===divId))return;
             appState.selectedDivisionId = divId;
-            saveState();
             renderApp();
         }
 
@@ -2172,6 +2207,9 @@
             if (div && newName.trim()) {
                 div.name = newName.trim();
                 saveState();
+                document.querySelectorAll('.ag-division-filter [data-division-id]').forEach(button=>{
+                    if(button.dataset.divisionId===divId)button.textContent=div.name;
+                });
             }
         }
 
@@ -2589,6 +2627,7 @@
             }
 
             appState.selectedDivisionId = divId;
+            agOpenFolds.add(agFoldKey(t,t.divisions.find(d=>d.id===divId),'playoff'));
             saveState();
             closeModal('playoffWizardModal');
             renderApp();
@@ -3199,10 +3238,37 @@
         // ===================================================================
         // RENDER PESTAÑA NIVELES Y GRUPOS
         // ===================================================================
+        const agOpenFolds = new Set();
+        const agFoldKey=(t,d,kind,id='')=>JSON.stringify([t.id,d.id,kind,id]);
+        function agDivisionTabs(t,activeDiv){
+            return '<div class="ag-division-filter" role="group" aria-label="Mailak">'+t.divisions.map(d=>
+                '<button type="button" aria-pressed="'+(d.id===activeDiv?.id)+'" data-division-id="'+escapeHtml(d.id)+'" onclick="selectDivision(this.dataset.divisionId)">'+escapeHtml(d.name)+'</button>'
+            ).join('')+'</div>';
+        }
+        function agFoldHtml(key,title,meta,body,playoff=false){
+            const open=agOpenFolds.has(key),id='ag-fold-'+encodeURIComponent(key);
+            return '<section class="ag-fold'+(playoff?' ag-fold-playoff':'')+'" data-ag-fold="'+escapeHtml(key)+'">'+
+                '<button type="button" class="ag-fold-toggle" aria-expanded="'+open+'" aria-controls="'+escapeHtml(id)+'" onclick="agToggleFold(this)">'+
+                '<strong>'+escapeHtml(title)+'</strong>'+(meta?'<small>'+escapeHtml(meta)+'</small>':'')+
+                '<svg class="ag-fold-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
+                '<div id="'+escapeHtml(id)+'" class="ag-fold-body"'+(open?'':' hidden')+'>'+body+'</div></section>';
+        }
+        function agSetFoldOpen(fold,open){
+            if(!fold)return;
+            const key=fold.dataset.agFold;
+            if(open)agOpenFolds.add(key);else agOpenFolds.delete(key);
+            fold.querySelector('.ag-fold-toggle').setAttribute('aria-expanded',String(open));
+            fold.querySelector('.ag-fold-body').hidden=!open;
+        }
+        function agToggleFold(button){
+            const fold=button.closest('[data-ag-fold]');
+            agSetFoldOpen(fold,button.getAttribute('aria-expanded')!=='true');
+        }
         function renderGroupsTab(t, container) {
             const isAdmin = appState.isAdmin;
-
-            const divisionsHtml = t.divisions.map(function(div) {
+            const activeDiv=t.divisions.find(d=>d.id===appState.selectedDivisionId)||t.divisions[0];
+            const divisionTabsHtml=activeDiv?'<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">'+agDivisionTabs(t,activeDiv)+'</div>':'';
+            const divisionsHtml = t.divisions.filter(d=>d.id===activeDiv?.id).map(function(div) {
                 const divParticipants = t.participants.filter(function(p) { return p.divisionId === div.id; });
 
                 const groupsHtml = div.groups.map(function(grp) {
@@ -3210,11 +3276,11 @@
 
                     const membersListHtml = grpMembers.length === 0
                         ? '<div class="text-center py-4 text-xs text-slate-400">' + escapeHtml(tr('emptyGroup')) + '</div>'
-                        : '<div class="space-y-1.5">' + grpMembers.map(function(p) {
-                            return '<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 text-xs">' +
-                                '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
+                        : '<div>' + grpMembers.map(function(p) {
+                            return '<div class="ag-group-member">' +
+                                '<span class="ag-group-member-name">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
                                 (isAdmin
-                                    ? '<select onchange="assignParticipantGroup(\'' + p.id + '\', this.value)" class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 font-bold text-slate-600 shrink-0">' +
+                                    ? '<select aria-label="'+escapeHtml(p.name+' · Multzoa')+'" onchange="assignParticipantGroup(\'' + p.id + '\', this.value)">' +
                                           '<option value="">' + escapeHtml(tr('noGroupOption')) + '</option>' +
                                           div.groups.map(function(gOpt) {
                                               return '<option value="' + gOpt.id + '" ' + (gOpt.id === grp.id ? 'selected' : '') + '>' + escapeHtml(gOpt.name) + '</option>';
@@ -3224,10 +3290,10 @@
                             '</div>';
                         }).join('') + '</div>';
 
-                    return '<div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">' +
-                        '<div class="flex items-center justify-between">' +
-                            '<span class="font-extrabold text-sm text-slate-900">' + escapeHtml(grp.name) + ' <span class="text-xs font-semibold text-slate-400">(' + grpMembers.length + ')</span></span>' +
-                            (isAdmin ? '<button type="button" onclick="removeGroupFromDivision(\'' + div.id + '\', \'' + grp.id + '\')" class="text-[11px] text-slate-400 hover:text-[#d92b2b] font-bold">' + escapeHtml(tr('removeBtn')) + '</button>' : '') +
+                    return '<div class="ag-group-card">' +
+                        '<div class="ag-group-head">' +
+                            '<strong>' + escapeHtml(grp.name) + ' <small>(' + grpMembers.length + ')</small></strong>' +
+                            (isAdmin ? '<button type="button" onclick="removeGroupFromDivision(\'' + div.id + '\', \'' + grp.id + '\')" class="ag-group-admin-remove">' + escapeHtml(tr('removeBtn')) + '</button>' : '') +
                         '</div>' +
                         membersListHtml +
                     '</div>';
@@ -3253,9 +3319,9 @@
                       '</div>'
                     : '';
 
-                return '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">' +
+                return '<div class="ag-group-panel bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">' +
                     '<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">' +
-                        '<div class="flex items-center gap-2">' +
+                        '<div class="ag-group-title flex items-center gap-2">' +
                             (isAdmin
                                 ? '<input type="text" value="' + escapeHtml(div.name) + '" onchange="renameDivision(\'' + div.id + '\', this.value)" class="font-extrabold text-base text-slate-900 bg-slate-50 px-3 py-1 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-fronton-700">'
                                 : '<h3 class="font-extrabold text-base text-slate-900">' + escapeHtml(div.name) + '</h3>') +
@@ -3269,7 +3335,7 @@
                               '</div>'
                             : '') +
                     '</div>' +
-                    '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + groupsHtml + '</div>' +
+                    '<div class="ag-group-grid">' + groupsHtml + '</div>' +
                     unassignedHtml +
                 '</div>';
             }).join('');
@@ -3284,11 +3350,13 @@
                           '<input type="text" id="newDivisionName" required placeholder="' + escapeHtml(tr('divPlaceholder')) + '" class="flex-1 sm:w-56 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-fronton-700">' +
                           '<button type="submit" class="bg-[#0a3622] hover:bg-fronton-800 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl transition shrink-0">' + escapeHtml(tr('addDivBtn')) + '</button>' +
                       '</form>' +
-                  '</div>' +
-                  '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">' +
+                  '</div>'
+                : '';
+            const adminAssignment = isAdmin
+                ? '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">' +
                       '<h3 class="font-extrabold text-sm text-slate-900 mb-3">' + escapeHtml(tr('assignDivTitle')) + '</h3>' +
                       '<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">' +
-                      t.participants.map(function(p) {
+                      t.participants.filter(p=>p.divisionId===activeDiv?.id||!t.divisions.some(d=>d.id===p.divisionId)).map(function(p) {
                           return '<div data-quality-division="'+escapeHtml(p.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">' +
                               '<span class="font-bold text-slate-800 truncate">' + (p.seed ? '<span class="text-amber-500 mr-1">&#9733;</span>' : '') + rankedName(p,t,true) + '</span>' +
                               '<select onchange="assignParticipantDivision(\'' + p.id + '\', this.value)" class="text-[11px] bg-white border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-700 max-w-[140px]">' +
@@ -3304,9 +3372,11 @@
                 : '';
 
             container.innerHTML =
-                '<div class="space-y-6">' +
+                '<div class="space-y-4">' +
+                    divisionTabsHtml +
                     adminTopControls +
-                    divisionsHtml +
+                    (divisionsHtml||'<div class="bg-white rounded-2xl border border-slate-200 p-5 text-center text-sm text-slate-500">'+escapeHtml(tr('noDivisions'))+'</div>') +
+                    adminAssignment +
                 '</div>';
         }
 
@@ -3322,12 +3392,7 @@
 
             const activeDiv = t.divisions.find(function(d) { return d.id === appState.selectedDivisionId; }) || t.divisions[0];
 
-            const divTabsHtml = t.divisions.map(function(d) {
-                const active = d.id === activeDiv.id;
-                return '<button type="button" onclick="selectDivision(\'' + d.id + '\')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ' +
-                    (active ? 'bg-[#0a3622] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50') + '">' +
-                    escapeHtml(d.name) + '</button>';
-            }).join('');
+            const divTabsHtml = agDivisionTabs(t,activeDiv);
 
             const groupsSectionHtml = activeDiv.groups.map(function(grp) {
                 const standings = computeGroupStandings(t, activeDiv.id, grp.id);
@@ -3396,11 +3461,8 @@
                         '</div>';
                     }).join('') + '</div>';
 
-                return '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">' +
-                    '<div class="flex items-center justify-between border-b border-slate-100 pb-2.5">' +
-                        '<h3 class="font-extrabold text-base text-slate-900">' + escapeHtml(grp.name) + '</h3>' +
-                        (isAdmin ? '<button type="button" onclick="generateGroupMatches(\'' + activeDiv.id + '\', \'' + grp.id + '\')" class="text-xs font-bold text-[#0a3622] hover:bg-fronton-50 px-2.5 py-1 rounded-lg transition">' + escapeHtml(tr('regenerateMatchesBtn')) + '</button>' : '') +
-                    '</div>' +
+                const body='<div class="space-y-4 min-w-0">' +
+                    (isAdmin ? '<div class="flex justify-end"><button type="button" onclick="generateGroupMatches(\'' + activeDiv.id + '\', \'' + grp.id + '\')" class="text-xs font-bold text-[#0a3622] hover:bg-fronton-50 px-2.5 py-1 rounded-lg transition">' + escapeHtml(tr('regenerateMatchesBtn')) + '</button></div>' : '') +
 
                     '<div class="overflow-x-auto rounded-xl border border-slate-200">' +
                         '<table class="w-full text-left border-collapse">' +
@@ -3426,6 +3488,7 @@
                         matchesList +
                     '</div>' +
                 '</div>';
+                return agFoldHtml(agFoldKey(t,activeDiv,'group',grp.id),grp.name,standings.length+' '+(t.modality==='Binakakoa'?'bikote':'pilotari'),body);
             }).join('');
 
             const bracket = t.playoffs && t.playoffs[activeDiv.id] ? t.playoffs[activeDiv.id] : null;
@@ -3570,13 +3633,13 @@
                 : '';
 
             container.innerHTML =
-                '<div class="space-y-6">' +
+                '<div class="space-y-4">' +
                     '<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">' +
-                        '<div class="flex flex-wrap items-center gap-2">' + divTabsHtml + '</div>' +
+                        divTabsHtml +
                         adminActionBar +
                     '</div>' +
-                    '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' + groupsSectionHtml + '</div>' +
-                    playoffSectionHtml +
+                    '<div class="ag-fold-list">' + groupsSectionHtml + '</div>' +
+                    ((bracket||isAdmin)?agFoldHtml(agFoldKey(t,activeDiv,'playoff'),tr('playoffTitle'),'',playoffSectionHtml,true):'') +
                 '</div>';
         }
 
@@ -4086,7 +4149,7 @@ function qualityNavigate(index){
  const spec=a.type==='division'?'data-quality-division':a.type==='group'?'data-quality-group':a.type==='archive'?'data-quality-archive':'data-quality-match';
  const id=a.type==='archive'?a.did:a.id;
  const node=[...document.querySelectorAll('['+spec+']')].find(x=>x.getAttribute(spec)===id);
- if(node)qualityScroll(node);else window.scrollTo(0,0);
+ if(node){agSetFoldOpen(node.closest('[data-ag-fold]'),true);qualityScroll(node);}else window.scrollTo(0,0);
 }
 function bindQualityPage(c){c.querySelectorAll('[data-quality-filter]').forEach(b=>b.onclick=()=>qualitySetFilter(b.dataset.qualityFilter));c.querySelectorAll('[data-quality-action]').forEach(b=>b.onclick=()=>qualityNavigate(Number(b.dataset.qualityAction)));}
 
