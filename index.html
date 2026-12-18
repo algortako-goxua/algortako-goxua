@@ -264,6 +264,7 @@
                     <!-- Título, Modalidad y Reglamento perfectamente centrados -->
                     <div class="flex flex-col items-center text-center max-w-xl mx-auto">
                         <h2 id="innerTournamentTitle" class="font-black text-lg sm:text-2xl text-slate-900 leading-tight"></h2>
+                        <div id="agHistoricalControls" hidden class="mt-2 text-sm space-y-2"></div>
                         <details id="innerRulesDetails" class="mt-1.5 text-center text-xs sm:text-sm text-slate-500">
                             <summary class="cursor-pointer font-semibold inline-flex items-center gap-1 px-3 py-2 rounded-lg" style="list-style:none">Joko arauak <span aria-hidden="true" class="rules-chevron">⌄</span></summary>
                             <div id="innerRulesText" class="font-semibold leading-relaxed whitespace-pre-line pb-2"></div>
@@ -399,6 +400,10 @@
                     </div>
                 </div>
 
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" id="ntHistorical" onchange="agToggleNewHistorical()" class="w-5 h-5 mt-0.5 shrink-0 accent-[#0a3622]">
+                    <span><strong class="block text-sm text-[#0a3622]">Txapelketa historikoa</strong><small class="block mt-1 text-slate-600">Aurretik jokatutako edizioa berreskuratzeko. Ez ditu Oilartegiako puntuak edo Palmaresa aldatuko.</small></span>
+                </label>
                 <div id="ntAvailability"></div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -614,7 +619,7 @@
                 <p class="text-xs text-slate-500">Ez aurkeztua: 0 puntu. Bi aldiz huts eginez gero, txapelketatik kanpo.</p>
                 <div id="setAvailability"></div>
                 <div class="flex flex-wrap gap-2 items-center justify-between pt-3 border-t border-slate-100">
-                    <button type="button" class="text-sm font-bold text-[#0a3622] underline" onclick="agpOpenTournamentSettings()">Partiduen proposamenak</button>
+                    <button type="button" id="setProposalSettings" class="text-sm font-bold text-[#0a3622] underline" onclick="agpOpenTournamentSettings()">Partiduen proposamenak</button>
                     <button type="button" id="btnDeleteTournament" onclick="deleteCurrentTournament()" class="text-xs font-bold text-[#d92b2b] hover:underline">
                         Eliminar campeonato
                     </button>
@@ -1221,7 +1226,7 @@
         }
 
         // Persistencia online implementada en sync.js
-        function saveState() { if(!appState.isAdmin)return; normalizeIdentities(); const featured=agPublicHomeTournament(); for(const t of appState.tournaments)if(t.homeFeatured===true&&t!==featured)delete t.homeFeatured; auditChanges(); window.algortaSave?.(); }
+        function saveState(scope) { if(!appState.isAdmin)return; if(scope===undefined)scope=['tournament','agenda'].includes(appState.currentView)?getActiveTournament():null; normalizeIdentities(agHistoricalOnly(scope)?scope:null); const featured=agPublicHomeTournament(); for(const t of appState.tournaments)if(t.homeFeatured===true&&t!==featured)delete t.homeFeatured; auditChanges(); window.algortaSave?.(); }
         function loadState() { /* La carga se realiza en sync.js */ }
 
         function initDemoData() {
@@ -1659,13 +1664,23 @@
         // ===================================================================
         // CREACIÓN Y AJUSTES DE CAMPEONATOS
         // ===================================================================
+        function agHistoricalOnly(t){return t?.historicalOnly===true;}
+        function agToggleNewHistorical(){
+            document.getElementById('ntAvailability').hidden=document.getElementById('ntHistorical').checked;
+        }
+        // Avoid counting the exact same historical edition twice.
+        function agDuplicateHistorical(name,year,modality,exceptId=null,historical=false){
+            return appState.tournaments.some(t=>t.id!==exceptId&&(historical||agHistoricalOnly(t))&&t.modality===modality&&Number(t.year)===Number(year)&&rankingKey(t.name)===rankingKey(name));
+        }
         function openNewTournamentModal() {
             if (!appState.isAdmin) return;
             pendingNewTournamentLogo = null;
             document.getElementById('ntName').value = '';
             document.getElementById('ntYear').value = new Date().getFullYear();
             document.getElementById('ntLogoPreview').innerHTML = 'LOGO';
+            document.getElementById('ntHistorical').checked=false;
             agavRenderEditor('ntAvailability',null);
+            agToggleNewHistorical();
             openModal('newTournamentModal');
         }
 
@@ -1716,8 +1731,12 @@
             const lossPoints = parseInt(document.getElementById('ntLossPoints').value, 10);
 
             if (!name) return;
+            const historical=document.getElementById('ntHistorical').checked;
+            if(agDuplicateHistorical(name,year,modality,null,historical)){
+                showToast('Edizio hori dagoeneko erregistratuta dago.','error');return;
+            }
             let availability;
-            try { availability=agavReadEditor('ntAvailability'); }
+            try { availability=historical?null:agavReadEditor('ntAvailability'); }
             catch(e){alert(e.message);return;}
 
             const divisions = agStandardCategories.map(agMakeDivision);
@@ -1736,6 +1755,7 @@
                 matches: [],
                 playoffs: {},
                 calendar: [],
+                ...(historical ? {historicalOnly:true,historicalPublished:false} : {}),
                 ...(availability ? {availability} : {})
             };
 
@@ -1744,7 +1764,7 @@
             appState.activeTournamentId = newT.id;
             appState.selectedDivisionId = defaultDivId;
 
-            saveState();
+            saveState(newT);
             closeModal('newTournamentModal');
             renderApp();
             showToast(tr('toastSaved'));
@@ -1775,9 +1795,12 @@
             const active=agPublicHomeTournament(), archived=agFinishedTournament(t);
             const feature=document.getElementById('setHomeFeatured');
             settingsFeaturedInitial=active?.id===t.id&&!archived;
-            feature.checked=settingsFeaturedInitial;feature.disabled=archived;
-            document.getElementById('setFeaturedInfo').textContent=archived?'Amaitutako txapelketa':active?'Orain: '+active.name:'Ez dago txapelketarik aktibo.';
+            const historical=agHistoricalOnly(t);
+            feature.checked=historical?false:settingsFeaturedInitial;feature.disabled=archived||historical;
+            document.getElementById('setFeaturedInfo').textContent=historical?'Txapelketa historikoa · Ezin da aktibatu':archived?'Amaitutako txapelketa':active?'Orain: '+active.name:'Ez dago txapelketarik aktibo.';
             agavRenderEditor('setAvailability',t.availability||null);
+            document.getElementById('setAvailability').hidden=historical;
+            document.getElementById('setProposalSettings').hidden=historical;
             openModal('settingsModal');
         }
         async function saveTournamentSettings(event) {
@@ -1790,11 +1813,12 @@
             const val=id=>document.getElementById(id).value;
             const name=val('setName').trim(),year=Number(val('setYear')),target=Number(val('setTargetScore')),win=Number(val('setWinPoints')),loss=Number(val('setLossPoints'));
             if(!name||!Number.isInteger(year)||year<1950||year>2100||!Number.isInteger(target)||target<1||target>99||![win,loss].every(n=>Number.isInteger(n)&&n>=0&&n<=10)){showToast('Egiaztatu ezarpenak','error');return;}
+            if(agDuplicateHistorical(name,year,t.modality,t.id,agHistoricalOnly(t))){showToast('Edizio hori dagoeneko erregistratuta dago.','error');return;}
             const ruleChange=target!==Number(t.targetScore)||win!==Number(t.winPoints)||loss!==Number(t.lossPoints);
             const hasResults=(t.matches||[]).some(m=>m.score1!=null&&m.score1!==''&&m.score2!=null&&m.score2!=='')||Object.values(t.playoffs||{}).some(p=>JSON.stringify(p).match(/"score[12]":\s*\d/));
             if(ruleChange&&hasResults&&!confirm('Emaitzak badaude. Arau berriek sailkapenean eragina izan dezakete; gordetako emaitzak ez dira aldatuko. Jarraitu?'))return;
             let availability;
-            try{availability=agavReadEditor('setAvailability');}
+            try{availability=agHistoricalOnly(t)?t.availability||null:agavReadEditor('setAvailability');}
             catch(e){alert(e.message);return;}
             if(!agavEqual(availability,t.availability||null)){
                 const form=event.currentTarget, btn=form?.querySelector('[type=submit]');
@@ -1810,12 +1834,12 @@
             if(availability)t.availability=availability;
             else delete t.availability;
             if(changeFeature){
-                if(enableFeature&&!agFinishedTournament(t)){
+                if(enableFeature&&!agHistoricalOnly(t)&&!agFinishedTournament(t)){
                     for(const x of appState.tournaments)delete x.homeFeatured;
                     t.homeFeatured=true;
                 }else if(!enableFeature)delete t.homeFeatured;
             }
-            saveState(); closeModal('settingsModal'); renderApp(); showToast(tr('toastSaved'));
+            saveState(t); closeModal('settingsModal'); renderApp(); showToast(tr('toastSaved'));
         }
 
         function switchTournament(tournamentId) {
@@ -1823,7 +1847,7 @@
             appState.activeTournamentId = tournamentId;
             const t = getActiveTournament();
             appState.selectedDivisionId = (t && t.divisions.length > 0) ? t.divisions[0].id : null;
-            saveState();
+            saveState(t);
             renderApp();
         }
 
@@ -1836,13 +1860,16 @@
             const linkedHistory = h => h.source === 'auto' && h.tournamentId === t.id;
             const pointCount = rankingEntries().filter(linkedPoints).length;
             const historyCount = (appState.history || []).filter(linkedHistory).length;
-            const choice = prompt(t.name + '\n\n' + (eu
+            // Historical reconstruction is never allowed to delete pre-existing points or titles.
+            const historical=agHistoricalOnly(t);
+            const choice = historical?'2':prompt(t.name + '\n\n' + (eu
                 ? '1: Txapelketa eta lotutako puntuazioak eta txapeldunak ezabatu.\n2: Txapelketa ezabatu, historia mantenduz.\nUtzi: ez ezabatu ezer.\nEskuzko eta loturarik gabeko erregistroak mantenduko dira.'
                 : '1: Eliminar campeonato y sus puntos y campeones asociados.\n2: Eliminar campeonato conservando su historial.\nCancelar: no eliminar nada.\nLos registros manuales y sin vínculo se conservarán.') + '\n\nOilartegia: ' + pointCount + ' · Palmarés: ' + historyCount, '1');
             if (choice === null || !['1','2'].includes(choice.trim())) return;
-            if (!confirm((eu ? 'Txapelketa ezabatu? ' : '¿Confirmas eliminar el campeonato? ') + t.name)) return;
+            if (!confirm((eu ? 'Txapelketa ezabatu? ' : '¿Confirmas eliminar el campeonato? ') + t.name +
+                (historical?'\n\nPartidak eta haien estatistikak kenduko dira. Oilartegiako puntuak eta Palmaresa bere horretan mantenduko dira.':''))) return;
             if(!auditBase)auditBase=auditSnapshot();
-            if (choice.trim() === '1') {
+            if (!historical&&choice.trim() === '1') {
                 appState.rankingEntries = rankingEntries().filter(e => !linkedPoints(e));
                 appState.history = (appState.history || []).filter(h => !linkedHistory(h));
             }
@@ -1851,7 +1878,7 @@
             appState.activeTournamentId = appState.tournaments[0]?.id || null;
             appState.selectedDivisionId = appState.tournaments[0]?.divisions?.[0]?.id || null;
             appState.currentView = 'home';
-            saveState();
+            saveState(t);
             closeModal('settingsModal');
             renderApp();
             showToast(tr('toastSaved'));
@@ -2709,6 +2736,7 @@
             if (!appState.isAdmin) return;
             const t = getActiveTournament();
             if (!t) return;
+            if(agHistoricalOnly(t)){showToast('Txapelketa historikoa: Palmaresa ez da aldatuko.');return;}
             const div = t.divisions.find(function(d) { return d.id === divId; });
             if (!div) return;
             const rounds = t.playoffs?.[divId]?.rounds || [];
@@ -2848,6 +2876,9 @@
                 quickUploadBtn.classList.toggle('flex', isAdmin);
 
                 document.getElementById('innerTournamentTitle').textContent = t.name;
+                const historicalControls=document.getElementById('agHistoricalControls');
+                historicalControls.hidden=!isAdmin||!agHistoricalOnly(t);
+                historicalControls.innerHTML=historicalControls.hidden?'':agHistoricalControlHtml(t);
                 document.getElementById('innerRulesText').textContent = ['Partidak ' + t.targetScore + ' tantora', 'Garaipena: ' + t.winPoints + ' puntu', 'Porrota: ' + t.lossPoints + ' puntu', 'Ez aurkeztua: 0 puntu'].join('\n');
 
                 document.getElementById('tabLblMatches').textContent = tr('tabMatches');
@@ -2889,7 +2920,7 @@
 
             const selectorOptions = open.map(function(item) {
                 return '<option value="' + escapeHtml(item.id) + '" ' + (t && item.id === t.id ? 'selected' : '') + '>' +
-                    escapeHtml(item.name+(item.id===featured?.id?' · Aktiboa':'')) + '</option>';
+                    escapeHtml(item.name+(agHistoricalOnly(item)?' · Historikoa':item.id===featured?.id?' · Aktiboa':'')) + '</option>';
             }).join('')||'<option value="">Ez dago txapelketarik</option>';
 
             const orgLogoAdminControls = '';
@@ -3037,7 +3068,7 @@
                   '</div>'
                 : '';
 
-            const sorted = (global ? appState.tournaments.flatMap(source => (source.calendar || []).map(ev => ({...ev, source}))) : calendarList.slice()).sort(function(a, b) {
+            const sorted = (global ? appState.tournaments.filter(source=>isAdmin||!agHistoricalOnly(source)||agFinishedTournament(source)).flatMap(source => (source.calendar || []).map(ev => ({...ev, source}))) : calendarList.slice()).sort(function(a, b) {
                 const keyA = (a.date || '') + ' ' + (a.time || '');
                 const keyB = (b.date || '') + ' ' + (b.time || '');
                 return keyA.localeCompare(keyB);
@@ -3474,7 +3505,7 @@
                                   '<div class="text-xl sm:text-2xl font-black tracking-tight">' + escapeHtml(championName) + '</div>' +
                               '</div>' +
                           '</div>' +
-                          (isAdmin
+                          (isAdmin&&!agHistoricalOnly(t)
                               ? '<button type="button" onclick="archiveChampionToHistory(\'' + activeDiv.id + '\')" ' +
                                     'class="bg-[#062215] hover:bg-[#0a3622] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">' +
                                     '<span>&#128218;</span><span>' + escapeHtml(tr('archiveChampBtn')) + '</span>' +
@@ -3758,6 +3789,7 @@
         function awardRankingFromPlayoffs(divId, tournamentId) {
             if (!appState.isAdmin) return;
             const t=appState.tournaments.find(x=>x.id===(tournamentId || appState.rankingAwardTournamentId)) || getActiveTournament(); if (!t || !t.playoffs || !t.playoffs[divId]) return;
+            if(agHistoricalOnly(t)){showToast('Txapelketa historikoa: ez da punturik banatuko.');return;}
             const division=t.divisions.find(d=>d.id===divId);
             const category=historyCategory(division && division.name);
             if (!category) { alert('La división no tiene una categoría reconocida. / Maila ezezaguna.'); return; }
@@ -3838,9 +3870,10 @@
               '<label class="text-xs font-bold">'+(eu?'Txapelketa / Edizioa':'Campeonato / Edición')+' *<input id="rkTournament" required value="'+escapeHtml(t?t.name:'')+'" class="mt-1 block w-full border rounded-lg p-2"></label>'+
               '<label class="text-xs font-bold">'+(eu?'Puntuak':'Puntos')+' *<input id="rkPoints" required type="number" min="0" step="0.5" class="mt-1 block w-full border rounded-lg p-2" placeholder="17"></label>'+
               '<button type="submit" class="sm:col-span-2 bg-[#0a3622] text-white font-extrabold rounded-xl p-3">'+(eu?'Gorde puntuazioa':'Guardar puntuación')+'</button></form></details>':'';
-            const awardTournament=appState.tournaments.find(x=>x.id===appState.rankingAwardTournamentId)||t;
+            const awardTournaments=appState.tournaments.filter(x=>!agHistoricalOnly(x));
+            const awardTournament=awardTournaments.find(x=>x.id===appState.rankingAwardTournamentId)||awardTournaments.find(x=>x.id===t?.id)||awardTournaments[0];
             const awards=admin&&awardTournament?awardTournament.divisions.filter(d=>awardTournament.playoffs&&awardTournament.playoffs[d.id]).map(d=>'<button onclick="awardRankingFromPlayoffs(\''+d.id+'\',\''+awardTournament.id+'\')" class="text-left text-xs font-extrabold bg-[#e9f5ed] border border-[#a6c8b1] text-[#0a3622] px-3 py-2 rounded-xl">🏆 '+escapeHtml(d.name)+'</button>').join(''):'';
-            const awardSelector=admin?'<label class="block text-xs font-bold mb-3">'+(eu?'Txapelketa':'Campeonato')+'<select onchange="appState.rankingAwardTournamentId=this.value;renderApp()" class="mt-1 w-full border rounded-lg p-2 bg-white">'+appState.tournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(awardTournament&&x.id===awardTournament.id?'selected':'')+'>'+escapeHtml(x.name)+'</option>').join('')+'</select></label>':'';
+            const awardSelector=admin?'<label class="block text-xs font-bold mb-3">'+(eu?'Txapelketa':'Campeonato')+'<select onchange="appState.rankingAwardTournamentId=this.value;renderApp()" class="mt-1 w-full border rounded-lg p-2 bg-white">'+awardTournaments.map(x=>'<option value="'+escapeHtml(x.id)+'" '+(awardTournament&&x.id===awardTournament.id?'selected':'')+'>'+escapeHtml(x.name)+'</option>').join('')+'</select></label>':'';
             const heading=(gender==='all'&&modality==='all'&&category==='General')?(eu?'Sailkapen orokorra':'General histórica'):(eu?'Sailkapen iragazia':'Clasificación filtrada');
             container.innerHTML='<div class="w-full max-w-3xl mx-auto space-y-4"><div class="bg-[#0a3622] rounded-2xl p-6 text-center text-white"><h2 class="text-2xl font-black tracking-widest">SAILKAPEN OROKORRA</h2></div>'+filterBox+
               '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><div class="p-4 font-extrabold">'+heading+' <span class="text-xs font-medium text-slate-500">· '+rows.length+' '+(eu?'pilotari':'pelotaris')+'</span></div><div class="overflow-x-auto"><table class="w-full text-left"><thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="p-3">#</th><th class="p-3">'+(eu?'Pilotaria':'Pelotari')+'</th><th class="p-3 text-center">'+(eu?'Edizioak':'Ediciones')+'</th><th class="p-3 text-right">'+(eu?'Puntuak':'Puntos')+'</th></tr></thead><tbody>'+(tableRows||'<tr><td colspan="4" class="p-8 text-center text-sm text-slate-500">'+(eu?'Ez dago puntuaziorik iragazki hauekin.':'No hay puntuaciones con estos filtros.')+'</td></tr>')+'</tbody></table></div></div>'+
@@ -3979,7 +4012,7 @@ let adminSection='', spectator=false, auditBase=null;
 const officialAliases={'olaguenga':'Aingeru Olaguenaga','olaguenaga':'Aingeru Olaguenaga','ibon':'Ibon Antxia','jaime':'Jaime Zumalakarregi'};
 function registry(){return appState.players ||= [];}
 function identity(name,gender){let n=String(name||'').trim();if(!n)return null;let canonical=officialAliases[rankingKey(n)]||n;let found=registry().filter(p=>(!gender||p.gender===gender)&&[p.name,...(p.aliases||[])].some(a=>rankingKey(a)===rankingKey(canonical)||rankingKey(a)===rankingKey(n)));if(found.length===1){let p=found[0];if(n!==p.name&&!p.aliases.includes(n))p.aliases.push(n);return p;}if(found.length>1)return null;let p={id:uid('player'),name:canonical,gender:gender||'unknown',aliases:n===canonical?[]:[n]};registry().push(p);return p;}
-function normalizeIdentities(){registry().forEach(p=>p.aliases ||= []);for(const e of rankingEntries()){let p=registry().find(p=>p.id===e.playerId)||identity(e.name,rankingGender(e));if(p){e.playerId=p.id;e.name=p.name;}}for(const t of appState.tournaments){for(const x of t.participants||[]){let old=x.name;let names=rankingNames(x,t.modality);let gender=t.divisions?.find(d=>d.id===x.divisionId)?.name==='Emakumezkoak'?'female':undefined;let ps=names.map((n,i)=>registry().find(p=>p.id===x.playerIds?.[i])||identity(n,gender));if(ps.length&&ps.every(Boolean)){x.playerIds=ps.map(p=>p.id);x.name=ps.map(p=>p.name).join(' - ');for(const c of t.calendar||[])for(const k of Object.keys(c))if(typeof c[k]==='string'&&c[k]===old)c[k]=x.name;}}}for(const h of appState.history||[]){for(const k of ['champion','runner']){let names=String(h[k+'Name']||'').split(/\s+-\s+/).filter(n=>n&&n!=='—'&&n!=='-');let ps=names.map((n,i)=>registry().find(p=>p.id===h[k+'PlayerIds']?.[i])||identity(n,h.divisionName==='Emakumezkoak'?'female':'male'));if(ps.length&&ps.every(Boolean)){h[k+'PlayerIds']=ps.map(p=>p.id);h[k+'Name']=ps.map(p=>p.name).join(' - ');}}}}
+function normalizeIdentities(onlyHistorical=null){registry().forEach(p=>p.aliases ||= []);if(!onlyHistorical)for(const e of rankingEntries()){let p=registry().find(p=>p.id===e.playerId)||identity(e.name,rankingGender(e));if(p){e.playerId=p.id;e.name=p.name;}}for(const t of (onlyHistorical?appState.tournaments.filter(t=>t===onlyHistorical):appState.tournaments)){for(const x of t.participants||[]){let old=x.name;let names=rankingNames(x,t.modality);let gender=t.divisions?.find(d=>d.id===x.divisionId)?.name==='Emakumezkoak'?'female':undefined;let ps=names.map((n,i)=>registry().find(p=>p.id===x.playerIds?.[i])||identity(n,gender));if(ps.length&&ps.every(Boolean)){x.playerIds=ps.map(p=>p.id);x.name=ps.map(p=>p.name).join(' - ');for(const c of t.calendar||[])for(const k of Object.keys(c))if(typeof c[k]==='string'&&c[k]===old)c[k]=x.name;}}}if(!onlyHistorical)for(const h of appState.history||[]){for(const k of ['champion','runner']){let names=String(h[k+'Name']||'').split(/\s+-\s+/).filter(n=>n&&n!=='—'&&n!=='-');let ps=names.map((n,i)=>registry().find(p=>p.id===h[k+'PlayerIds']?.[i])||identity(n,h.divisionName==='Emakumezkoak'?'female':'male'));if(ps.length&&ps.every(Boolean)){h[k+'PlayerIds']=ps.map(p=>p.id);h[k+'Name']=ps.map(p=>p.name).join(' - ');}}}}
 function logoFingerprint(value){if(!value)return 'Lehenetsia';let h=2166136261;for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619);return String(h>>>0);}
 function auditSnapshot(){return JSON.parse(JSON.stringify({players:registry(),ranking:rankingEntries(),history:appState.history,tournaments:appState.tournaments,settings:[{id:'logos',menu:logoFingerprint(appState.customOrgLogo),ranking:logoFingerprint(appState.customRankingLogo),history:logoFingerprint(appState.customHistoryLogo)}]}));}
 let pendingImportSummary='',pendingImportRecord=null,pendingUndoSummary='';
@@ -4054,7 +4087,7 @@ function warnings(){
     if(m.p1Id==='BYE'||m.p2Id==='BYE')continue;
     const issue=qualityScoreIssue(m,target);if(issue)add('scores',issue.severity,name(m.p1Id)+' – '+name(m.p2Id)+' · '+scoreLabel(m),t.name+' · '+division.name+' · Kanporaketa · '+issue.reason,{type:'match',tid:t.id,did,id:m.id});
    }
-   if(!qualityFinal(final,target,parts))continue;
+   if(!qualityFinal(final,target,parts)||agHistoricalOnly(t))continue;
    const category=historyCategory(division.name);
    const completed=rounds.every(r=>(r.matches||[]).every(m=>m.p1Id==='BYE'||m.p2Id==='BYE'||qualityFinal(m,target,parts)));
    if(completed&&category){
@@ -4135,6 +4168,7 @@ function renderAuditHistory(){
     for(const [k,label] of [['name','Izena'],['year','Urtea'],['targetScore','Tantoak'],['winPoints','Garaipeneko puntuak'],['lossPoints','Porroteko puntuak']])if(b[k]!==d[k])add(date,'tournaments',label+' aldatuta',t.name+' · '+b[k]+' → '+d[k]);
     if(b.customLogo!==d.customLogo)add(date,'tournaments','Logoa aldatuta',t.name);
     if(!!b.homeFeatured!==!!d.homeFeatured)add(date,'tournaments',d.homeFeatured?'Menu nagusian aktibatuta':'Menu nagusitik kenduta',t.name);
+    if(agHistoricalOnly(d)&&b.historicalPublished!==d.historicalPublished&&d.historicalPublished===true)add(date,'tournaments','Txapelketa historikora gehituta',t.name);
     if(entries.length===count)add(date,'tournaments','Txapelketa eguneratuta',b.name===d.name?t.name:b.name+' → '+d.name);
    }
   }
@@ -4398,10 +4432,10 @@ function sheetConfirm(){
  for(const p of plan.newPlayers){const id=uid('player');registry().push({id,name:p.name,gender:p.gender,aliases:[]});ids.set(p.key,id);}
  if(t){for(const div of plan.divisions){const id=uid('div');t.divisions.push({id,name:div.name,groups:[{id:uid('grp'),name:'Grupo A'},{id:uid('grp'),name:'Grupo B'}]});divs.set(div.key,id);}
   for(const r of plan.enrollments){let name=r.people.map(p=>p.name).join(' - ');const p={id:uid('p'),name,playerIds:r.people.map(p=>ids.get(p.id)||p.id),oilartegiaRanks:captureGeneralRanks(name,t.modality),club:'',seed:false,divisionId:divs.get(r.divisionId)||r.divisionId,groupId:''};t.participants.push(p);createdParticipants.push(p.id);}}
- normalizeIdentities();
+ normalizeIdentities(agHistoricalOnly(t)?t:null);
  pendingImportRecord={version:1,id:uid('import'),tournamentId:t?.id||null,tournamentName:t?.name||'Pilotariak',players:importCopy(registry().filter(p=>[...ids.values()].includes(p.id))),participants:importCopy((t?.participants||[]).filter(p=>createdParticipants.includes(p.id))),divisions:importCopy((t?.divisions||[]).filter(p=>[...divs.values()].includes(p.id)))};
  pendingImportSummary=msg+(t?' · '+t.name:' · Pilotariak');
- saveState();resetSheetImport();sheetImport.done=msg;renderApp();showToast('Inportazioa eginda');
+ saveState(t);resetSheetImport();sheetImport.done=msg;renderApp();showToast('Inportazioa eginda');
 }
 // Import-specific undo: persist the exact created records in the existing synced audit log.
 function importUndoRecords(){return (appState.auditLog||[]).filter(a=>a.importRecord&&a.importRecord.version===1);}
@@ -4467,7 +4501,7 @@ function undoSheetImport(id){
  if(p.playerIds.size)appState.players=registry().filter(x=>!p.playerIds.has(x.id));
  r.undoneAt=new Date().toISOString();
  pendingUndoSummary=(r.tournamentName||'Pilotariak')+' · '+p.players+' pilotari · '+p.participants+' izen-emate · '+p.divisions+' maila';
- saveState();sheetImport.done='';sheetImport.notice='Inportazioa deseginda';renderApp();showToast('Inportazioa deseginda');
+ saveState(p.t);sheetImport.done='';sheetImport.notice='Inportazioa deseginda';renderApp();showToast('Inportazioa deseginda');
 }
 function renderImportHistory(){
  const e=v=>escapeHtml(String(v??'')),logs=importUndoRecords();
@@ -4507,8 +4541,10 @@ function renderImportPage(c){
 }
 
 // Historic classification is derived only from complete sporting records.
-// No new status flags, no automatic changes to Supabase or earlier data.
-function agFinishedTournament(t){
+// Imported historical editions require explicit publication and valid sporting results,
+ // but do not require new ranking awards or palmares records.
+function agFinishedTournament(t,checkHistoricalResults=false){
+ if(agHistoricalOnly(t)&&checkHistoricalResults!==true&&t.historicalPublished!==true)return false;
  const participants=t?.participants||[], divisions=t?.divisions||[];
  if(!participants.length||!divisions.length)return false;
  const divIds=new Set(divisions.map(d=>d.id));
@@ -4537,6 +4573,7 @@ function agFinishedTournament(t){
    if(m.p1Id==='BYE'||m.p2Id==='BYE')return !((m.p1Id==='BYE'&&byId.has(m.p2Id))||(m.p2Id==='BYE'&&byId.has(m.p1Id))||(m.p1Id==='BYE'&&m.p2Id==='BYE'));
    return !qualityFinal(m,target,byId);
   })))return false;
+  if(agHistoricalOnly(t))continue;
   const champion=byId.get(Number(final.score1)>Number(final.score2)?final.p1Id:final.p2Id);
   const runner=byId.get(Number(final.score1)>Number(final.score2)?final.p2Id:final.p1Id);
   const category=historyCategory(d.name);
@@ -4556,9 +4593,26 @@ function agFinishedTournament(t){
  return true;
 }
 function agOpenTournaments(){return appState.tournaments.filter(t=>!agFinishedTournament(t));}
+function agHistoricalControlHtml(t){
+ const complete=agFinishedTournament(t,true), published=agFinishedTournament(t);
+ if(published)return '<span class="inline-block bg-fronton-50 text-[#0a3622] px-3 py-1 rounded-full font-bold">Historikoan gordeta</span>';
+ return '<p class="font-bold text-[#0a3622]">Txapelketa historikoa</p><p class="text-xs text-slate-500">'+(complete?'Egiaztatu edizio osoko emaitzak.':'Osatu maila guztietako ligaxka eta azken fasea.')+'</p>'+
+ '<button type="button" onclick="agPublishHistorical()" '+(complete?'':'disabled')+' class="rounded-xl bg-[#0a3622] text-white text-xs font-bold px-4 py-2 disabled:opacity-40">Historikora gehitu</button>';
+}
+function agPublishHistorical(){
+ if(!appState.isAdmin)return;
+ const t=getActiveTournament();
+ if(!agHistoricalOnly(t)||agFinishedTournament(t)||!agFinishedTournament(t,true))return;
+ if(agDuplicateHistorical(t.name,t.year,t.modality,t.id,true)){showToast('Edizio hori dagoeneko erregistratuta dago.','error');return;}
+ if(!confirm(t.name+'\n\nMaila eta emaitza guztiak sartuta daude? Txapelketa historikora gehitu, puntuak eta Palmaresa aldatu gabe?'))return;
+ if(!auditBase)auditBase=auditSnapshot();
+ t.historicalPublished=true;
+ saveState(t);
+ renderApp();showToast('Txapelketa historikora gehitu da.');
+}
 function agPublicHomeTournament(){
  // Only a deliberate, saved administrator selection. Never infer it from dates, names or legacy lifecycle.
- return appState.tournaments.find(t=>t.homeFeatured===true&&!agFinishedTournament(t))||null;
+ return appState.tournaments.find(t=>t.homeFeatured===true&&!agHistoricalOnly(t)&&!agFinishedTournament(t))||null;
 }
 const agArchiveModalities=['Banakakoa','3 Muga','Binakakoa'];
 const agArchiveName=m=>m==='Banakakoa'?'Pilpira':m;
@@ -4664,7 +4718,7 @@ function agStatsCard(p){
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
-    <script src="proposamenak.js?v=20261217-1"></script>
+    <script src="proposamenak.js?v=20261218-1"></script>
     <script src="sync.js?v=20261211-2"></script>
     <script>
       if ("serviceWorker" in navigator) {
