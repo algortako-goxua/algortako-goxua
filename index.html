@@ -199,6 +199,76 @@
 @media(min-width:640px){.ag-group-grid{gap:16px}.ag-group-card{padding:16px}.ag-group-member{font-size:14px;padding:10px 0}.ag-group-head strong{font-size:16px}.ag-group-panel{padding:20px}.ag-fold-body{padding:20px}}
 @media(prefers-reduced-motion:reduce){.ag-fold-chevron{transition:none}}
 </style>
+
+<style>
+/* Readable match cards on phones, without duplicating any editable control. */
+.ag-match-name{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.ag-match-person{white-space:normal;overflow-wrap:anywhere}
+.ag-match-league{display:grid;grid-template-columns:minmax(0,1fr) auto 8px auto minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.ag-match-side{display:contents}
+.ag-match-team{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px;color:#334155;font-weight:600}
+.ag-match-team.is-winner{font-weight:800;color:#0f172a}
+.ag-match-side.red .ag-match-team{grid-column:1;grid-row:1;justify-content:flex-end;text-align:right}
+.ag-match-side.red .ag-match-dot{order:2}
+.ag-match-side.red .ag-match-scorebox{grid-column:2;grid-row:1}
+.ag-match-side.blue .ag-match-team{grid-column:5;grid-row:1}
+.ag-match-side.blue .ag-match-scorebox{grid-column:4;grid-row:1}
+.ag-match-colon{grid-column:3;grid-row:1;color:#94a3b8;text-align:center;font-weight:800;font-size:14px}
+.ag-match-dot{display:block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#d92b2b}
+.ag-match-dot.blue{background:#2563eb}
+.ag-match-scorebox{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+.ag-match-score{box-sizing:border-box;width:44px;height:38px;min-width:44px;text-align:center;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font-size:16px;font-weight:800;line-height:1;appearance:textfield;-moz-appearance:textfield;padding:0;flex-shrink:0;font-variant-numeric:tabular-nums}
+.ag-match-score::-webkit-inner-spin-button,.ag-match-score::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ag-match-score:disabled{opacity:.9}
+.ag-match-score.is-winner.red{background:#fef2f2;border-color:#d92b2b;color:#b91c1c}
+.ag-match-score.is-winner.blue{background:#eff6ff;border-color:#2563eb;color:#1d4ed8}
+.ag-match-score-read{display:grid;place-items:center}
+.ag-no-show-btn{box-sizing:border-box;display:grid;place-items:center;flex:none;width:36px;height:38px;border:1px solid #dfe5e2;border-radius:9px;color:#64748b;background:#fff;cursor:pointer}
+.ag-no-show-btn svg{width:19px;height:19px}
+.ag-no-show-btn[aria-pressed="true"]{background:#fff0d6;border-color:#f5bd68;color:#92400e}
+.ag-no-show-btn:disabled{opacity:.38;cursor:not-allowed}
+.ag-no-show-btn:focus-visible,.ag-match-score:focus-visible,.ag-ko-slot:focus-within{outline:2px solid #15803d;outline-offset:2px}
+.ag-match-absent{display:block;font-size:11px;color:#92400e;font-weight:750;margin-top:3px}
+.ag-ko-name{flex:1;min-width:0}
+.ag-ko-name .ag-match-person{display:block}
+.ag-ko-name .ag-match-sep{display:none}
+.ag-ko-slot{position:relative;display:flex;align-items:center;gap:4px;min-width:0;cursor:pointer;border-radius:5px}
+.ag-ko-slot .ag-ko-arrow{flex:none;color:#64748b;width:12px;height:12px}
+.ag-ko-slot select{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;cursor:pointer;font-size:16px}
+.ag-calendar-mobile-score,.ag-calendar-mobile-meta{display:none}
+@media(min-width:640px){
+ .ag-match-side.red .ag-no-show-btn{order:-1}
+}
+@media(max-width:639px){
+ .ag-match-person{display:block}
+ .ag-match-sep{display:none}
+ .ag-match-league{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .ag-match-side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 0}
+ .ag-match-side.blue{border-top:1px solid #e2e8f0}
+ .ag-match-side.red .ag-match-team,.ag-match-side.blue .ag-match-team{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left}
+ .ag-match-side.red .ag-match-dot{order:0}
+ .ag-match-side.red .ag-match-scorebox,.ag-match-side.blue .ag-match-scorebox{grid-column:2;grid-row:1}
+ .ag-match-colon{display:none}
+ .ag-no-show-btn{width:38px;height:44px}
+ .ag-match-score{height:44px}
+ .ag-match-team{font-size:14px}
+ .ag-calendar-layout{grid-template-columns:5px minmax(0,1fr) 44px!important;gap:7px 9px!important;padding-top:12px!important;padding-bottom:12px!important}
+ .ag-calendar-layout .ag-calendar-name{font-size:14px;text-align:left!important}
+ .ag-calendar-layout .ag-calendar-name.red{grid-column:2;grid-row:2}
+ .ag-calendar-layout .ag-calendar-name.blue{grid-column:2;grid-row:3}
+ .ag-calendar-layout .ag-calendar-stripe{width:4px;height:100%;min-height:26px;border-radius:3px;grid-column:1}
+ .ag-calendar-layout .ag-calendar-stripe.red{grid-row:2}
+ .ag-calendar-layout .ag-calendar-stripe.blue{grid-row:3}
+ .ag-calendar-layout .ag-calendar-middle{display:none}
+ .ag-calendar-mobile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1;grid-row:1;padding-bottom:4px;font-size:12px;font-weight:800;color:#475569}
+ .ag-calendar-mobile-score{display:grid;place-items:center;grid-column:3;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:#334155}
+ .ag-calendar-mobile-score.red{grid-row:2}
+ .ag-calendar-mobile-score.blue{grid-row:3}
+ .ag-calendar-mobile-score.red.is-winner{color:#b91c1c}
+ .ag-calendar-mobile-score.blue.is-winner{color:#1d4ed8}
+ .ag-calendar-layout.is-pending{grid-template-columns:5px minmax(0,1fr)!important}
+}
+</style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
@@ -2094,9 +2164,18 @@
                 return (html?escapeHtml(n):n)+(rank?(html?' <span class="text-slate-400 text-[0.85em] font-medium">('+rank+')</span>':' ('+rank+')'):'');
             }).join(' - ');
         }
+        function agReadableMatchName(p,t,fallback='---') {
+            const name=p?p.name:fallback;
+            const names=rankingNames({name},t.modality);
+            const people=names.length?names:[name||fallback];
+            return '<span class="ag-match-name">'+people.map((n,i)=>{
+                const rank=p&&Array.isArray(p.oilartegiaRanks)?p.oilartegiaRanks[i]:null;
+                return '<span class="ag-match-person">'+escapeHtml(n)+(rank?' <span class="text-slate-400 text-[0.85em] font-medium">('+escapeHtml(rank)+')</span>':'')+'</span>';
+            }).join('<span class="ag-match-sep"> - </span>')+'</span>';
+        }
         function rankedCalendarName(name,t) {
             const p=t.participants.find(p=>rankingKey(p.name)===rankingKey(name));
-            return p?rankedName(p,t,true):escapeHtml(name||'');
+            return agReadableMatchName(p,t,name||'—');
         }
         function addSingleParticipant(event) {
             event.preventDefault();
@@ -2408,7 +2487,7 @@
             const excludedCounts = getNoShowStatus(t, match.divisionId, match.groupId);
             if ((excludedCounts[match.p1Id] || 0) >= 2 || (excludedCounts[match.p2Id] || 0) >= 2) return;
             if (match.noShowSide) {
-                alert(appState.lang === 'eu' ? 'Lehenik, aldatu emaitza mota «Jokatua» aukerara.' : 'Primero cambia el tipo de resultado a «Partido disputado».');
+                alert(appState.lang === 'eu' ? 'Lehenik, kendu ez-agertzea ikonoa sakatuta.' : 'Primero anula la ausencia pulsando su icono.');
                 renderApp();
                 return;
             }
@@ -2441,6 +2520,7 @@
             if (!m) return;
             const side = Number(rawSide);
             if (side !== 0 && side !== 1 && side !== 2) return;
+            if (side === (m.noShowSide || 0)) return;
             const counts = getNoShowStatus(t, m.divisionId, m.groupId);
             const absentId = side === 1 ? m.p1Id : m.p2Id;
             const absent = t.participants.find(function(p) { return p.id === absentId; });
@@ -2457,6 +2537,16 @@
                 renderApp();
                 return;
             }
+            if (!becomesExcluded) {
+                const eu = appState.lang === 'eu';
+                const oldAbsent=t.participants.find(p=>p.id===(m.noShowSide===1?m.p1Id:m.p2Id));
+                const target=Number(t.targetScore)||22;
+                const subject=absent?absent.name:'';
+                const message=side===0
+                    ? (eu?'Ez-agertzea kendu: ':'Anular ausencia: ')+(oldAbsent?.name||'')+(eu?'? Emaitza automatikoa ezabatu eta partida jokatzeke geratuko da.':'? Se borrará el marcador automático y el partido quedará pendiente.')
+                    : (eu?'Ez aurkeztua: ':'No presentado: ')+subject+(eu?'? Emaitza '+target+'–0 izango da aurkariaren alde.':'? Se registrará un '+target+'–0 a favor del contrario.')+(m.noShowSide?(eu?' Aurreko ez-agertzea ordezkatuko da.':' Se sustituirá la ausencia anterior.'):(m.score1!=null||m.score2!=null)?(eu?' Gordetako emaitza ordezkatuko da.':' Se sustituirá el resultado guardado.'):'');
+                if(!confirm(message)){return;}
+            }
             m.noShowSide = side || null;
             if (side === 1) { m.score1 = 0; m.score2 = Number(t.targetScore) || 22; }
             else if (side === 2) { m.score1 = Number(t.targetScore) || 22; m.score2 = 0; }
@@ -2464,6 +2554,14 @@
             saveState();
             renderApp();
             showToast(appState.lang === 'eu' ? 'Ez-agertzea eguneratuta' : 'Ausencia actualizada');
+        }
+
+        function agToggleGroupAbsence(button) {
+            if(!appState.isAdmin)return;
+            const m=getActiveTournament()?.matches.find(x=>x.id===button.dataset.matchId);
+            const side=Number(button.dataset.side);
+            if(!m||![1,2].includes(side))return;
+            setGroupMatchNoShow(m.id,m.noShowSide===side?0:side);
         }
 
         function computeGroupStandings(t, divId, groupId) {
@@ -3101,12 +3199,14 @@
                             ? '<div class="flex justify-end gap-3 pb-2 text-[11px] font-bold"><button type="button" class="text-[#0a3622] underline" onclick="startAgendaEdit(\'' + escapeHtml(encodeURIComponent(source.id)) + '\',\'' + escapeHtml(encodeURIComponent(ev.id)) + '\')">' + escapeHtml(tr('calEditAction')) + '</button><button type="button" class="text-[#d92b2b] underline" onclick="deleteAgendaEvent(\'' + escapeHtml(encodeURIComponent(source.id)) + '\',\'' + escapeHtml(encodeURIComponent(ev.id)) + '\')">' + escapeHtml(tr('calDeleteAction')) + '</button></div>'
                             : '';
                         return '<div '+(global?'data-ag-calendar-match="'+escapeHtml(calendarSearchText(ev,source))+'" ':'')+'class="border-b border-slate-100 last:border-b-0">' +
-                            '<div class="grid grid-cols-[minmax(0,1fr)_4px_74px_4px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_5px_94px_5px_minmax(0,1fr)] items-center gap-2 sm:gap-3 py-4">' +
-                                '<div class="min-w-0 text-right text-sm sm:text-base font-semibold leading-snug break-words ' + (finished && Number(ev.score1) > Number(ev.score2) ? 'text-slate-950 font-extrabold' : 'text-slate-800') + '">' + rankedCalendarName(ev.p1Name,source) + '</div>' +
-                                '<div class="w-1 sm:w-[5px] h-14 bg-[#d92b2b]"></div>' +
-                                '<div class="text-center min-w-0">' + middle + '<div class="text-[10px] text-slate-400 mt-0.5">' + (finished ? escapeHtml(ev.time || '') : '') + '</div></div>' +
-                                '<div class="w-1 sm:w-[5px] h-14 bg-[#1674bd]"></div>' +
-                                '<div class="min-w-0 text-left text-sm sm:text-base font-semibold leading-snug break-words ' + (finished && Number(ev.score2) > Number(ev.score1) ? 'text-slate-950 font-extrabold' : 'text-slate-800') + '">' + rankedCalendarName(ev.p2Name,source) + '</div>' +
+                            '<div class="ag-calendar-layout '+(finished?'':'is-pending')+' grid grid-cols-[minmax(0,1fr)_4px_74px_4px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_5px_94px_5px_minmax(0,1fr)] items-center gap-2 sm:gap-3 py-4">' +
+                                '<div class="ag-calendar-mobile-meta"><span>'+escapeHtml(ev.time||'--:--')+'</span>'+(finished?'<span class="text-emerald-700">Amaituta</span>':'')+'</div>' +
+                                '<div class="ag-calendar-name red min-w-0 text-right text-sm sm:text-base font-semibold leading-snug break-words ' + (finished && Number(ev.score1) > Number(ev.score2) ? 'text-slate-950 font-extrabold' : 'text-slate-800') + '">' + rankedCalendarName(ev.p1Name,source) + '</div>' +
+                                '<div class="ag-calendar-stripe red w-1 sm:w-[5px] h-14 bg-[#d92b2b]"></div>' +
+                                '<div class="ag-calendar-middle text-center min-w-0">' + middle + '<div class="text-[10px] text-slate-400 mt-0.5">' + (finished ? escapeHtml(ev.time || '') : '') + '</div></div>' +
+                                '<div class="ag-calendar-stripe blue w-1 sm:w-[5px] h-14 bg-[#1674bd]"></div>' +
+                                '<div class="ag-calendar-name blue min-w-0 text-left text-sm sm:text-base font-semibold leading-snug break-words ' + (finished && Number(ev.score2) > Number(ev.score1) ? 'text-slate-950 font-extrabold' : 'text-slate-800') + '">' + rankedCalendarName(ev.p2Name,source) + '</div>' +
+                                (finished?'<span class="ag-calendar-mobile-score red '+(Number(ev.score1)>Number(ev.score2)?'is-winner':'')+'">'+escapeHtml(ev.score1)+'</span><span class="ag-calendar-mobile-score blue '+(Number(ev.score2)>Number(ev.score1)?'is-winner':'')+'">'+escapeHtml(ev.score2)+'</span>':'')+
                             '</div>' +
                             ((global || ev.stage || ev.court) ? '<div class="text-center text-[10px] text-slate-500 -mt-2 mb-2">' + escapeHtml([global ? source.name : '', ev.stage, ev.court].filter(Boolean).join(' · ')) + '</div>' : '') +
                             adminActions + '</div>';
@@ -3409,36 +3509,26 @@
                         const p2Won = m.score1 !== null && m.score2 !== null && m.score2 > m.score1;
                         const cancelled = (noShowCounts[m.p1Id] || 0) >= 2 || (noShowCounts[m.p2Id] || 0) >= 2;
                         const statusHtml = cancelled
-                            ? '<div class="text-[10px] font-bold text-red-700 mt-1">' + (appState.lang === 'eu' ? 'Sailkapenerako baliogabea · Kanporatzea' : 'No computa · Exclusión') + '</div>'
-                            : (m.noShowSide ? '<div class="text-[10px] font-bold text-amber-700 mt-1">' + (appState.lang === 'eu' ? 'Ez da aurkeztu' : 'No presentado') + '</div>' : '');
-                        const noShowSelect = isAdmin ? '<div class="mt-2"><select aria-label="Tipo de resultado" onchange="setGroupMatchNoShow(\'' + m.id + '\', this.value)" class="w-full max-w-xs text-[11px] font-bold bg-white border border-slate-300 rounded-lg p-1.5">' +
-                            '<option value="0" ' + (!m.noShowSide ? 'selected' : '') + '>' + (appState.lang === 'eu' ? 'Partida jokatua / jokatzeke' : 'Partido disputado / pendiente') + '</option>' +
-                            '<option value="1" ' + (m.noShowSide === 1 ? 'selected' : '') + '>' + escapeHtml(p1Name) + (appState.lang === 'eu' ? ' · Ez da aurkeztu' : ' · No presentado') + '</option>' +
-                            '<option value="2" ' + (m.noShowSide === 2 ? 'selected' : '') + '>' + escapeHtml(p2Name) + (appState.lang === 'eu' ? ' · Ez da aurkeztu' : ' · No presentado') + '</option></select></div>' : '';
-
-                        return '<div data-quality-match="'+escapeHtml(m.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1">' + '<div class="flex items-center justify-between gap-2">' +
-                            '<div class="flex items-center gap-2 flex-1 min-w-0 justify-end text-right">' +
-                                '<span class="text-xs sm:text-sm truncate ' + (p1Won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700') + '">' + (p1?rankedName(p1,t,true):escapeHtml(p1Name)) + '</span>' +
-                                '<span class="w-2.5 h-2.5 rounded-full bg-[#d92b2b] shrink-0"></span>' +
-                            '</div>' +
-
-                            '<div class="flex items-center gap-1.5 shrink-0">' +
-                                '<input type="number" min="0" max="99" value="' + (m.score1 !== null ? m.score1 : '') + '" placeholder="-" ' +
-                                    (!isAdmin || m.noShowSide || cancelled ? 'disabled' : '') + ' ' +
-                                    'onchange="updateGroupMatchScore(\'' + m.id + '\', 1, this.value)" ' +
-                                    'class="w-11 h-8 text-center font-extrabold text-sm rounded-lg border ' + (p1Won ? 'border-[#d92b2b] bg-colorado-50 text-colorado-700' : 'border-slate-300 bg-white') + ' disabled:opacity-90 focus:outline-none focus:ring-2 focus:ring-fronton-700">' +
-                                '<span class="text-xs font-bold text-slate-400">:</span>' +
-                                '<input type="number" min="0" max="99" value="' + (m.score2 !== null ? m.score2 : '') + '" placeholder="-" ' +
-                                    (!isAdmin || m.noShowSide || cancelled ? 'disabled' : '') + ' ' +
-                                    'onchange="updateGroupMatchScore(\'' + m.id + '\', 2, this.value)" ' +
-                                    'class="w-11 h-8 text-center font-extrabold text-sm rounded-lg border ' + (p2Won ? 'border-urdina-600 bg-urdina-50 text-urdina-700' : 'border-slate-300 bg-white') + ' disabled:opacity-90 focus:outline-none focus:ring-2 focus:ring-fronton-700">' +
-                            '</div>' +
-
-                            '<div class="flex items-center gap-2 flex-1 min-w-0">' +
-                                '<span class="w-2.5 h-2.5 rounded-full bg-urdina-600 shrink-0"></span>' +
-                                '<span class="text-xs sm:text-sm truncate ' + (p2Won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700') + '">' + (p2?rankedName(p2,t,true):escapeHtml(p2Name)) + '</span>' +
-                            '</div></div>' + statusHtml + noShowSelect +
-                        '</div>';
+                            ? '<div class="text-[10px] font-bold text-red-700 mt-1">' + (appState.lang === 'eu' ? 'Sailkapenerako baliogabea · Kanporatzea' : 'No computa · Exclusión') + '</div>' : '';
+                        const sideHtml=(side,p,name,won)=>{
+                            const color=side===1?'red':'blue';
+                            const score=m['score'+side];
+                            const absent=m.noShowSide===side;
+                            const label=(absent?'Ez-agertzea kendu':'Ez aurkeztua')+' · '+name;
+                            const inputClass='ag-match-score '+color+(won?' is-winner':'');
+                            const scoreHtml=isAdmin
+                                ? '<input type="number" inputmode="numeric" min="0" max="99" value="'+escapeHtml(score==null?'':score)+'" placeholder="–" aria-label="'+escapeHtml(name+' · Tantoak')+'" '+(m.noShowSide||cancelled?'disabled ':'')+
+                                  'data-match-id="'+escapeHtml(m.id)+'" onchange="updateGroupMatchScore(this.dataset.matchId,'+side+',this.value)" class="'+inputClass+'">'
+                                : '<span class="'+inputClass+' ag-match-score-read">'+escapeHtml(score==null?'–':score)+'</span>';
+                            const button=isAdmin?'<button type="button" class="ag-no-show-btn" aria-pressed="'+absent+'" aria-label="'+escapeHtml(label)+'" title="'+escapeHtml(label)+'" data-match-id="'+escapeHtml(m.id)+'" data-side="'+side+'" onclick="agToggleGroupAbsence(this)" '+(cancelled&&!m.noShowSide?'disabled':'')+'>'+
+                                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M17 9l5 5m0-5-5 5"/></svg></button>':'';
+                            return '<div class="ag-match-side '+color+'"><div class="ag-match-team'+(won?' is-winner':'')+'"><span class="ag-match-dot '+color+'"></span>'+
+                                '<div class="min-w-0">'+agReadableMatchName(p,t,name)+(absent?'<span class="ag-match-absent">Ez aurkeztua</span>':'')+'</div></div>'+
+                                '<div class="ag-match-scorebox">'+scoreHtml+button+'</div></div>';
+                        };
+                        return '<div data-quality-match="'+escapeHtml(m.id)+'" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 ag-match-card"><div class="ag-match-league">'+
+                            sideHtml(1,p1,p1Name,p1Won)+'<span class="ag-match-colon" aria-hidden="true">:</span>'+sideHtml(2,p2,p2Name,p2Won)+
+                            '</div>'+statusHtml+'</div>';
                     }).join('') + '</div>';
 
                 const body='<div class="space-y-4 min-w-0">' +
@@ -3529,18 +3619,15 @@
                         };
 
                         const renderSlotControl = function(side, currentId, won) {
-                            if (!isAdmin) {
-                                return '<span class="text-xs truncate ' + (won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700') + '">' +
-                                    escapeHtml(getParticipantLabel(currentId)) + '</span>';
-                            }
-                            const opts = '<option value="">' + escapeHtml(tr('tbdOption')) + '</option>' +
-                                '<option value="BYE" ' + (currentId === 'BYE' ? 'selected' : '') + '>' + escapeHtml(tr('byeOption')) + '</option>' +
-                                t.participants.map(function(part) {
-                                    return '<option value="' + part.id + '" ' + (part.id === currentId ? 'selected' : '') + '>' + escapeHtml(rankedName(part,t)) + '</option>';
-                                }).join('');
-                            return '<select onchange="updatePlayoffSlot(\'' + activeDiv.id + '\', ' + rIdx + ', ' + mIdx + ', ' + side + ', this.value)" ' +
-                                'class="w-full bg-transparent text-xs ' + (won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700') + ' focus:outline-none truncate">' +
-                                opts + '</select>';
+                            const found=t.participants.find(p=>p.id===currentId);
+                            const fallback=currentId==='BYE'?tr('byeOption'):tr('tbdOption');
+                            const nameHtml='<div class="ag-ko-name text-xs '+(won?'font-extrabold text-slate-900':'font-semibold text-slate-700')+'">'+agReadableMatchName(found,t,fallback)+'</div>';
+                            if(!isAdmin)return nameHtml;
+                            const opts = '<option value="">'+escapeHtml(tr('tbdOption'))+'</option>'+
+                                '<option value="BYE" '+(currentId==='BYE'?'selected':'')+'>'+escapeHtml(tr('byeOption'))+'</option>'+
+                                t.participants.map(part=>'<option value="'+escapeHtml(part.id)+'" '+(part.id===currentId?'selected':'')+'>'+escapeHtml(rankedName(part,t))+'</option>').join('');
+                            return '<div class="ag-ko-slot flex-1">'+nameHtml+'<svg class="ag-ko-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'+
+                                '<select aria-label="'+escapeHtml((side===1?'Gorria':'Urdina')+' · '+getParticipantLabel(currentId))+'" onchange="updatePlayoffSlot(\''+activeDiv.id+'\', '+rIdx+', '+mIdx+', '+side+', this.value)">'+opts+'</select></div>';
                         };
 
                         return '<div data-quality-match="'+escapeHtml(m.id)+'" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">' +
@@ -3554,10 +3641,10 @@
                                     '<span class="w-2.5 h-2.5 rounded-full bg-[#d92b2b] shrink-0"></span>' +
                                     renderSlotControl(1, m.p1Id, p1Won) +
                                 '</div>' +
-                                '<input type="number" min="0" max="99" value="' + (m.score1 !== null ? m.score1 : '') + '" placeholder="-" ' +
+                                '<input type="number" inputmode="numeric" aria-label="'+escapeHtml(getParticipantLabel(m.p1Id)+' · Tantoak')+'" min="0" max="99" value="' + (m.score1 !== null ? m.score1 : '') + '" placeholder="-" ' +
                                     ((!isAdmin || !m.p1Id || !m.p2Id || isByeMatch) ? 'disabled' : '') + ' ' +
                                     'onchange="updatePlayoffScore(\'' + activeDiv.id + '\', ' + rIdx + ', ' + mIdx + ', 1, this.value)" ' +
-                                    'class="w-11 h-8 text-center font-extrabold text-sm rounded-lg border ' + (p1Won ? 'border-[#d92b2b] bg-white text-colorado-700' : 'border-slate-200 bg-slate-50') + ' disabled:opacity-70 focus:outline-none focus:ring-2 focus:ring-fronton-700">' +
+                                    'class="ag-match-score red ' + (p1Won ? 'is-winner' : '') + '">' +
                             '</div>' +
 
                             '<div class="p-2.5 flex items-center justify-between gap-2 ' + (p2Won ? 'bg-urdina-50/70' : '') + '">' +
@@ -3565,10 +3652,10 @@
                                     '<span class="w-2.5 h-2.5 rounded-full bg-urdina-600 shrink-0"></span>' +
                                     renderSlotControl(2, m.p2Id, p2Won) +
                                 '</div>' +
-                                '<input type="number" min="0" max="99" value="' + (m.score2 !== null ? m.score2 : '') + '" placeholder="-" ' +
+                                '<input type="number" inputmode="numeric" aria-label="'+escapeHtml(getParticipantLabel(m.p2Id)+' · Tantoak')+'" min="0" max="99" value="' + (m.score2 !== null ? m.score2 : '') + '" placeholder="-" ' +
                                     ((!isAdmin || !m.p1Id || !m.p2Id || isByeMatch) ? 'disabled' : '') + ' ' +
                                     'onchange="updatePlayoffScore(\'' + activeDiv.id + '\', ' + rIdx + ', ' + mIdx + ', 2, this.value)" ' +
-                                    'class="w-11 h-8 text-center font-extrabold text-sm rounded-lg border ' + (p2Won ? 'border-urdina-600 bg-white text-urdina-700' : 'border-slate-200 bg-slate-50') + ' disabled:opacity-70 focus:outline-none focus:ring-2 focus:ring-fronton-700">' +
+                                    'class="ag-match-score blue ' + (p2Won ? 'is-winner' : '') + '">' +
                             '</div>' +
                         '</div>';
                     }).join('');
